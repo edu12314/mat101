@@ -1,3 +1,4 @@
+
 :root{
   --bg:#fbfaf7; --card:#fff; --ink:#191919; --dim:#6d6d72; --line:#e7e4de;
   --accent:#1d6f5c; --accent-soft:#e9f2ee; --warm:#b4691f; --warm-soft:#fbf0e4;
@@ -153,6 +154,83 @@ footer{margin-top:38px; padding-top:16px; border-top:1px solid var(--line); colo
 .nextprev{display:flex; gap:9px; justify-content:space-between; margin:26px 0 0; font-size:14.5px}
 .nextprev a{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:11px 13px; flex:1}
 .nextprev a:only-child{flex:0 0 auto}
+
+/* ---------------- course page ---------------- */
+.course-head{margin:0 0 18px}
+.course-head h1{margin:0 0 4px}
+.player-wrap{background:#0f1210; border-radius:var(--radius); overflow:hidden; margin:0 0 10px}
+.player-wrap.empty{display:none}
+.player-wrap video{display:block; width:100%; height:auto; background:#0f1210}
+.player-bar{display:flex; align-items:center; gap:10px; padding:10px 12px; background:#fff;
+  border:1px solid var(--line); border-top:0; border-radius:0 0 var(--radius) var(--radius); margin:-10px 0 18px; font-size:13.5px; color:var(--dim)}
+.player-bar .now{color:var(--ink); font-weight:600}
+.player-bar .spacer{margin-left:auto}
+.parts{list-style:none; margin:0 0 20px; padding:0; border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:var(--card)}
+.parts li+li{border-top:1px solid var(--line)}
+.part{display:flex; align-items:center; gap:11px; width:100%; text-align:left; background:none; border:0;
+  font:inherit; padding:13px 14px; cursor:pointer; color:var(--ink)}
+.part:hover{background:#fbfaf7}
+.part .pnum{flex:0 0 26px; height:26px; line-height:26px; text-align:center; border-radius:8px;
+  background:#f1efea; color:var(--dim); font-size:12.5px; font-weight:700}
+.part.active .pnum{background:var(--accent); color:#fff}
+.part.active{background:var(--accent-soft)}
+.part .ptitle{display:block; font-weight:600; font-size:15px; text-align:left}
+.part .psub{display:block; font-weight:400; font-size:12.5px; color:var(--dim); margin-top:1px}
+.part .ptime{margin-left:auto; font-size:12.5px; color:var(--dim); font-variant-numeric:tabular-nums}
+.fallback{display:none; border:1px solid var(--line); border-radius:var(--radius); background:var(--card); padding:14px 16px; margin:0 0 18px}
+.fallback.on{display:block}
+.fallback h3{margin-top:0}
+.fallback .fl{display:flex; gap:10px; padding:7px 0; border-top:1px solid var(--line); direction:ltr; text-align:left}
+.fallback .fl:first-of-type{border-top:0}
+.fallback .fl .n{flex:0 0 22px; color:var(--dim); font-size:12px; padding-top:4px}
+.fallback .fl .m{flex:1; min-width:0; overflow-x:auto}
+.fallback .fl .cap{display:block; direction:rtl; text-align:right; color:var(--dim); font-size:13px; margin-top:4px}
+
+
+/* ---------------- course player ---------------- */
+.player{position:relative; background:#0d0f0e; border-radius:var(--radius); overflow:hidden; margin:0 0 0}
+.player video{display:block; width:100%; aspect-ratio:4/5; max-height:78vh; background:#0d0f0e; object-fit:contain}
+.player.native video{aspect-ratio:auto}
+.bigplay{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:76px; height:76px;
+  border-radius:50%; border:0; background:rgba(255,255,255,.92); color:#0d0f0e; font-size:26px;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; padding-left:4px;
+  box-shadow:0 6px 24px rgba(0,0,0,.35); transition:opacity .18s, transform .18s}
+.bigplay:hover{transform:translate(-50%,-50%) scale(1.05)}
+.bigplay.hidden{opacity:0; pointer-events:none}
+.player.native .bigplay,.player.native .chrome{display:none}
+@media (min-width:720px){
+  .player{max-width:520px; margin-left:auto; margin-right:auto}
+  .player video{max-height:66vh}
+}
+.chrome{position:absolute; left:0; right:0; bottom:0; padding:8px 10px 10px;
+  background:linear-gradient(transparent,rgba(0,0,0,.72)); opacity:0; transition:opacity .2s}
+.player:hover .chrome,.player:focus-within .chrome,.player.paused .chrome{opacity:1}
+.seek{position:relative; height:14px; display:flex; align-items:center; cursor:pointer; margin-bottom:6px}
+.seek::before{content:""; position:absolute; left:0; right:0; height:4px; border-radius:2px; background:rgba(255,255,255,.28)}
+.buffer{position:absolute; left:0; height:4px; border-radius:2px; background:rgba(255,255,255,.45); width:0}
+.played{position:absolute; left:0; height:4px; border-radius:2px; background:var(--accent); width:0}
+.knob{position:absolute; width:12px; height:12px; border-radius:50%; background:#fff; left:0; transform:translateX(-50%); box-shadow:0 0 0 3px rgba(29,111,92,.35)}
+.ctl-row{display:flex; align-items:center; gap:6px; color:#fff}
+.ctl-row button{background:rgba(255,255,255,.12); color:#fff; border:0; border-radius:8px;
+  font:inherit; font-size:12.5px; padding:6px 9px; cursor:pointer; white-space:nowrap}
+.ctl-row button:hover{background:rgba(255,255,255,.22)}
+.ctl-row .t{font-size:12px; color:rgba(255,255,255,.85); font-variant-numeric:tabular-nums; margin-left:4px}
+.ctl-row .spacer{margin-left:auto}
+.ctl-row input[type=range]{width:70px; accent-color:var(--accent)}
+.menu{display:none; position:absolute; right:10px; bottom:52px; background:rgba(18,20,19,.97);
+  border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:8px; min-width:150px; z-index:5}
+.menu.open{display:block}
+.menu-group{padding:4px 0}
+.menu-group+.menu-group{border-top:1px solid rgba(255,255,255,.12); margin-top:4px}
+.menu-label{display:block; font-size:11px; color:rgba(255,255,255,.55); padding:2px 8px 4px; text-transform:uppercase; letter-spacing:.5px}
+.menu-item{display:block; width:100%; text-align:left; background:none; border:0; color:#fff;
+  font:inherit; font-size:13px; padding:6px 10px; border-radius:6px; cursor:pointer}
+.menu-item:hover{background:rgba(255,255,255,.1)}
+.menu-item.sel{color:#8fd8c3; font-weight:600}
+.player.failed video{display:none}
+.player-bar button{background:var(--accent-soft); color:var(--accent); border:1px solid #cfe3db;
+  border-radius:8px; font:inherit; font-size:12.5px; font-weight:600; padding:5px 10px; cursor:pointer}
+
 @media (max-width:430px){
   body{font-size:16px}
   h1{font-size:22px} h1.home{font-size:26px}
