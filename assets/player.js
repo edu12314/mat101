@@ -2,10 +2,20 @@
    Media paths live in ONE place: MEDIA below. To move the videos to Drive,
    change MEDIA.src and leave the rest alone. */
 (function () {
+  var DRIVE = {
+    'ch1': {1080:'1IlYhct562IjjNqTjP-cJ6IuNM2qUJOPN', 720:'1TdKz3i1xZ2MSWh3K1eCiAoX5jYCrDmrI', 480:'15qp4e7PazBjaTrCRPDXrud2wdbaX25h9'},
+    'ch2': {1080:'1idDFJfI8ah9MvUwPUbQKciYSjZfZ5cos', 720:'1Bs1G7ep83FmT9ewOraXM_eHpUCWqf8Fx', 480:'1NXlV8jhBoh0hTeTjojXfc8lkeNrlIqN1'},
+    'ch3': {1080:'12wifuD4a2iVJ1x_0kdAkGxnVOPl-9bOY', 720:'1jXObb1SRwvhp7KWwpKI2O3eU6KLoF_Em', 480:'1c31KP0ByAYppF98uXPwuZy4ozjku5qoa'},
+    'ch4': {1080:'1Ht0izXRy8t5SkqcLrknt6VqktcBAFfbs', 720:'1I4_slTL2Pbhspow0gNyuYsQ5BhhrIbQJ', 480:'1cOkqMT-xJMmfT8cCiCxWKmxA0PTVzJ88'},
+    'ch5': {1080:'1r_6pN-N_WyqCmkJO25f2uYpbuJzKhj9J', 720:'1y7yyVK9FDxnIRL-ycVNfFVBO7HNeIldi', 480:'154bSGgifguNE8Y2OEohsVgPFSUEa-YFD'}
+  };
+
   var MEDIA = {
     base: 'audio/course',
     qualities: [1080, 720, 480],
     src: function (slug, q) {
+      var ids = DRIVE[slug];
+      if (ids && ids[q]) return 'https://drive.google.com/uc?export=download&id=' + ids[q];
       return MEDIA.base + '/' + slug + '/' + slug + '-' + q + '.mp4';
     }
   };
