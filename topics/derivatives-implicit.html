@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>Implicit differentiation and inverse functions — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 4 — Differential calculus</p><h1>Implicit differentiation and inverse functions</h1><p class="sub">Chapter 4.7</p></header><div class="stage" id="stage" data-slug="derivatives-implicit"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 5</span></div></div><script type="application/json" id="stepdata">[{"add": ["x^{2}+y^{2}=25"], "say": "Here y is not on its own, so I cannot just differentiate normally. I differentiate both sides as they stand, and treat y as a function of x."}, {"add": ["2x+2y\\,y'=0"], "say": "x squared gives two x. y squared gives two y, but then times y prime, because y is a function of x. That extra factor is the whole idea."}, {"add": ["y'=-\\frac{x}{y}"], "say": "Rearrange and solve for y prime. Minus x over y."}, {"add": ["\\left(f^{-1}\\right)'(x)=\\frac{1}{f'\\left(f^{-1}(x)\\right)}"], "say": "The same technique gives the inverse function rule, which is how we get the inverse trig derivatives."}, {"add": ["\\frac{d}{dx}\\left(\\sin^{-1}x\\right)=\\frac{1}{\\sqrt{1-x^{2}}}"], "say": "So the derivative of arc sine is one over root one minus x squared. Worth memorising, it turns up in exams."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">If the equation is not written as \(y=\ldots\), but \(x\) and \(y\) are mixed together, such as \(x^{2}+y^{2}=25\), you do not isolate \(y\). You differentiate both sides and treat \(y\) as a function of \(x\).</p>
+<p>Every time you differentiate a term containing \(y\), multiply by \(y'\) afterwards. That is the chain rule: \(y\) depends on \(x\).</p>
+<div class="katex-display">\[\frac{d}{dx}\left(y^{2}\right)=2y\,y'\]</div>
+<div class="example"><span class="tag">The standard one</span><div class="q">Find \(y'\) from \(x^{2}+y^{2}=25\).</div><ol class="steps"><li>Differentiate both sides with respect to \(x\).<span class="why"></span></li><li>\(x^{2}\to 2x\).<span class="why"></span></li><li>\(y^{2}\to 2y\\,y'\).<span class="why">Not just \(2y\). The \(y'\) is essential.</span></li><li>\(25\to 0\).<span class="why"></span></li><li>\(2x+2y\\,y'=0\).<span class="why"></span></li><li>\(y'=-\dfrac{x}{y}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=-\dfrac{x}{y}\)</p></div>
+<div class="example"><span class="tag">With a product</span><div class="q">Find \(y'\) from \(xy+y^{2}=3\).</div><ol class="steps"><li>\(xy\) is a product, so use the product rule.<span class="why"></span></li><li>\(\frac{d}{dx}(xy)=y+xy'\).<span class="why"></span></li><li>\(y^{2}\to 2yy'\).<span class="why"></span></li><li>\(y+xy'+2yy'=0\).<span class="why"></span></li><li>Collect \(y'\): \(y'(x+2y)=-y\).<span class="why"></span></li><li>\(y'=-\dfrac{y}{x+2y}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=-\dfrac{y}{x+2y}\)</p></div>
+<h3>Inverse functions</h3>
+<p>If \(y=f^{-1}(x)\) then \(x=f(y)\). Differentiating implicitly gives the inverse function rule:</p>
+<div class="katex-display">\[\left(f^{-1}\right)'(x)=\frac{1}{f'\left(f^{-1}(x)\right)}\]</div>
+<div class="katex-display">\[\frac{d}{dx}\left(\sin^{-1}x\right)=\frac{1}{\sqrt{1-x^{2}}} \qquad \frac{d}{dx}\left(\tan^{-1}x\right)=\frac{1}{1+x^{2}}\]</div>
+<div class="example"><span class="tag">Inverse trig</span><div class="q">Differentiate \(y=\sin^{-1}(2x)\).</div><ol class="steps"><li>Outside: arc sine. Inside: \(2x\). Chain rule applies.<span class="why"></span></li><li>\(\frac{d}{du}\sin^{-1}u=\frac{1}{\sqrt{1-u^{2}}}\).<span class="why"></span></li><li>\(y'=\dfrac{1}{\sqrt{1-(2x)^{2}}}\cdot 2\).<span class="why"></span></li><li>\(y'=\dfrac{2}{\sqrt{1-4x^{2}}}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=\dfrac{2}{\sqrt{1-4x^{2}}}\)</p></div>
+<div class="note"><b>Careful:</b> \(\sin^{-1}x\) is not \(\frac{1}{\sin x}\). It is the inverse function, arc sine. The reciprocal is \(\csc x\).</div>
+<div class="practice"><div class="q"><b>1.</b> \(x^{2}+y^{2}=16\)</div><details><summary></summary><div class="answer">\(y'=-\dfrac{x}{y}\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \(x^{3}+y^{3}=1\)</div><details><summary></summary><div class="answer">\(y'=-\dfrac{x^{2}}{y^{2}}\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \(y=\tan^{-1}x\)</div><details><summary></summary><div class="answer">\(\dfrac{1}{1+x^{2}}\).</div></details></div>
+<div class="practice"><div class="q"><b>4.</b> \(y=\tan^{-1}(3x)\)</div><details><summary></summary><div class="answer">\(\dfrac{3}{1+9x^{2}}\).</div></details></div><div class="nextprev"><a href="derivatives-log-exp.html">&#8592; Exponentials, logarithms and logarithmic differentiation</a><a href="derivatives-hyperbolic.html">Hyperbolic functions and their derivatives &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

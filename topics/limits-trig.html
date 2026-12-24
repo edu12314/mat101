@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>Standard trigonometric limits — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 3 — Limits</p><h1>Standard trigonometric limits</h1><p class="sub">Chapter 3.7</p></header><div class="stage" id="stage" data-slug="limits-trig"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 5</span></div></div><script type="application/json" id="stepdata">[{"add": ["\\lim\\limits_{x\\to 0}\\frac{\\sin x}{x}=1"], "say": "Two trig limits you simply have to know. The first: sine x over x, as x goes to zero, is one."}, {"add": ["\\lim\\limits_{x\\to 0}\\frac{1-\\cos x}{x}=0"], "say": "The second: one minus cos x over x is zero."}, {"add": ["\\lim\\limits_{x\\to 0}\\frac{\\sin 5x}{x}"], "say": "So here, substitute and you get zero over zero. But the rule needs the angle and the denominator to match, and they do not."}, {"add": ["=5\\cdot\\frac{\\sin 5x}{5x}"], "say": "So I multiply and divide by five. That changes nothing, and now the angle and the bottom are both five x."}, {"add": ["=5\\cdot 1=5"], "say": "The rule applies, that piece is one, and the answer is five."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">Two limits to memorise, because every trig limit reduces to them.</p>
+<div class="katex-display">\[\lim\limits_{x\to 0}\frac{\sin x}{x}=1 \qquad \lim\limits_{x\to 0}\frac{1-\cos x}{x}=0\]</div>
+<p>The condition matters: the angle inside the sine has to be <b>exactly</b> what is underneath, and both go to zero. If they differ, multiply and divide by whatever makes them match.</p>
+<div class="example"><span class="tag">Worked example</span><div class="q">Find \( \lim\limits_{x\to 0}\dfrac{\sin 5x}{x} \).</div><ol class="steps"><li>Substitute: \(\frac{0}{0}\).<span class="why"></span></li><li>The rule needs \(\frac{\sin u}{u}\), so the bottom must be \(5x\), not \(x\).<span class="why">Angle and denominator must match.</span></li><li>Multiply and divide by 5: \(5\cdot\dfrac{\sin 5x}{5x}\).<span class="why">Multiplying by \(\frac{5}{5}=1\).</span></li><li>The fraction is 1, so the answer is \(5\cdot 1=5\).<span class="why"></span></li></ol><p><b>Answer:</b> \(5\)</p></div>
+<div class="example"><span class="tag">With tan</span><div class="q">Find \( \lim\limits_{x\to 0}\dfrac{\tan 3x}{\sin 2x} \).</div><ol class="steps"><li>Substitute: \(\frac{0}{0}\).<span class="why"></span></li><li>Write tangent as sine over cosine: \(\dfrac{\sin 3x}{\cos 3x\\,\sin 2x}\).<span class="why">Always turn tan into sine over cosine.</span></li><li>Build \(\frac{\sin 3x}{3x}\) and \(\frac{2x}{\sin 2x}\): \(\dfrac{\sin 3x}{3x}\cdot\dfrac{1}{\cos 3x}\cdot\dfrac{2x}{\sin 2x}\cdot\dfrac{3}{2}\).<span class="why">The \(3\) and the \(2\) balance out.</span></li><li>Each limit is 1, so the answer is \(\dfrac{3}{2}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(\dfrac{3}{2}\)</p></div>
+<div class="note"><b>Also useful:</b> \( \lim\limits_{x\to 0}\frac{\tan x}{x}=1 \). It follows from the same idea, since \(\tan x=\frac{\sin x}{\cos x}\) and \(\cos x\to 1\).</div>
+<div class="practice"><div class="q"><b>1.</b> \( \lim\limits_{x\to 0}\dfrac{\sin 4x}{x} \)</div><details><summary></summary><div class="answer">\(4\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \( \lim\limits_{x\to 0}\dfrac{\sin 3x}{\sin 5x} \)</div><details><summary></summary><div class="answer">\(\dfrac{3}{5}\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \( \lim\limits_{x\to 0}\dfrac{\sin 7x}{4x} \)</div><details><summary></summary><div class="answer">\(\dfrac{7}{4}\).</div></details></div>
+<div class="practice"><div class="q"><b>4.</b> \( \lim\limits_{x\to 0}\dfrac{1-\cos x}{x} \)</div><details><summary></summary><div class="answer">\(0\), straight from the second standard limit.</div></details></div><div class="nextprev"><a href="limits-absolute.html">&#8592; Absolute value and one-sided limits</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

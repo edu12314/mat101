@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>Absolute value and one-sided limits — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 3 — Limits</p><h1>Absolute value and one-sided limits</h1><p class="sub">Chapter 3.6</p></header><div class="stage" id="stage" data-slug="limits-absolute"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 5</span></div></div><script type="application/json" id="stepdata">[{"add": ["|u|=\\begin{cases}u & u\\ge 0\\\\ -u & u<0\\end{cases}"], "say": "Absolute value is not one rule, it is two. Positive inside, it comes out unchanged. Negative inside, it comes out with a minus in front."}, {"add": ["\\lim\\limits_{x\\to 2}\\frac{|x-2|}{x-2}"], "say": "So any limit with an absolute value gets split into two sides. There is no way around it."}, {"add": ["x>2:\\ \\frac{x-2}{x-2}=1"], "say": "Coming from the right, x is bigger than two, so x minus two is already positive and the bars do nothing. The fraction is one."}, {"add": ["x<2:\\ \\frac{-(x-2)}{x-2}=-1"], "say": "Coming from the left, x minus two is negative, so the bars flip the sign. The fraction is minus one."}, {"add": ["1\\ne -1\\ \\Rightarrow\\ \\text{limit does not exist}"], "say": "One is not minus one, so the two-sided limit does not exist. Each side existed. They just did not agree."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">Any limit containing \(|x-a|\) has to be handled in two pieces, because the definition of absolute value changes sign at \(a\).</p>
+<div class="katex-display">\[|u|=\begin{cases}u & u\ge 0\\ -u & u<0\end{cases}\]</div>
+<p>So \(|x-2|\) equals \(x-2\) when \(x\ge 2\), and \(-(x-2)\) when \(x<2\).</p>
+<h3>The routine</h3>
+<ol class="steps"><li>Identify the expression inside the bars and where it changes sign.<span class="why">That decides the two sides.</span></li><li>Take the limit from the right, using the correct version of the definition.<span class="why"></span></li><li>Take the limit from the left the same way.<span class="why"></span></li><li>Compare: equal means the limit exists, different means it does not.<span class="why">This is the test from the first lesson.</span></li></ol>
+<div class="example"><span class="tag">Worked example</span><div class="q">Find \( \lim\limits_{x\to 2}\dfrac{|x-2|}{x-2} \).</div><ol class="steps"><li>Substitute: \(\frac{0}{0}\).<span class="why">Cannot substitute straight in.</span></li><li>Inside the bars is \(x-2\), which is zero at 2, so split there.<span class="why"></span></li><li>Right \((x>2)\): \(|x-2|=x-2\), so the fraction is \(1\).<span class="why">The right limit is \(1\).</span></li><li>Left \((x<2)\): \(|x-2|=-(x-2)\), so the fraction is \(-1\).<span class="why">The left limit is \(-1\).</span></li><li>\(1\ne -1\), so the limit does not exist.<span class="why"></span></li></ol><p><b>Answer:</b> Does not exist: right limit \(1\), left limit \(-1\).</p></div>
+<div class="example"><span class="tag">One side only</span><div class="q">Find \( \lim\limits_{x\to 3^{+}}\dfrac{x^{2}-9}{|x-3|} \).</div><ol class="steps"><li>We are coming from the right, so \(x>3\) and \(|x-3|=x-3\).<span class="why">Only one side asked for, so only one version of the bars.</span></li><li>The fraction becomes \(\dfrac{x^{2}-9}{x-3}\).<span class="why"></span></li><li>Factor: \((x-3)(x+3)\).<span class="why"></span></li><li>Cancel: \(x+3\).<span class="why"></span></li><li>Substitute: \(3+3=6\).<span class="why"></span></li></ol><p><b>Answer:</b> \(6\)</p></div>
+<div class="practice"><div class="q"><b>1.</b> \( \lim\limits_{x\to 5^-}\dfrac{|x-5|}{x-5} \)</div><details><summary></summary><div class="answer">Left: \(|x-5|=-(x-5)\), so \(-1\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \( \lim\limits_{x\to 0^+}\dfrac{|x|}{x} \)</div><details><summary></summary><div class="answer">Right: \(|x|=x\), so \(1\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \( \lim\limits_{x\to 4}\dfrac{|x-4|}{x^{2}-16} \)</div><details><summary></summary><div class="answer">Right gives \(\frac{1}{8}\), left gives \(-\frac{1}{8}\). Different, so the limit does not exist.</div></details></div><div class="nextprev"><a href="limits-rationalizing.html">&#8592; Limits by rationalising</a><a href="limits-trig.html">Standard trigonometric limits &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>The product and quotient rules — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 4 — Differential calculus</p><h1>The product and quotient rules</h1><p class="sub">Chapter 4.3</p></header><div class="stage" id="stage" data-slug="derivatives-product-quotient"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 5</span></div></div><script type="application/json" id="stepdata">[{"add": ["(fg)'=f'g+fg'"], "say": "Two functions multiplied. You may not differentiate them separately and multiply. The product rule: first differentiated times second untouched, plus first untouched times second differentiated."}, {"add": ["\\left(\\frac{f}{g}\\right)'=\\frac{f'g-fg'}{g^{2}}"], "say": "For a quotient: top differentiated times bottom, minus top times bottom differentiated, all over the bottom squared. Order matters here, unlike the product."}, {"add": ["y=(x^{2}+1)(x^{3}-2)"], "say": "So here, f is x squared plus one, g is x cubed minus two."}, {"add": ["y'=2x(x^{3}-2)+(x^{2}+1)(3x^{2})"], "say": "Two x times x cubed minus two, plus x squared plus one times three x squared."}, {"add": ["=5x^{4}+3x^{2}-4x"], "say": "Multiply out, collect like terms. Five x to the fourth, plus three x squared, minus four x."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">If two functions are multiplied, you may not differentiate each one and multiply. There is a rule.</p>
+<div class="katex-display">\[(fg)'=f'g+fg'\]</div>
+<div class="katex-display">\[\left(\frac{f}{g}\right)'=\frac{f'g-fg'}{g^{2}}\]</div>
+<div class="note"><b>Memory hook:</b> product: first differentiated times second untouched, plus first untouched times second differentiated. Quotient: bottom times derivative of top, minus top times derivative of bottom, over bottom squared. In the quotient the order matters.</div>
+<div class="example"><span class="tag">Product</span><div class="q">Differentiate \(y=(x^{2}+1)(x^{3}-2)\).</div><ol class="steps"><li>\(f=x^{2}+1\), \(g=x^{3}-2\).<span class="why">Name the two parts first.</span></li><li>\(f'=2x\), \(g'=3x^{2}\).<span class="why"></span></li><li>\(y'=f'g+fg'=2x(x^{3}-2)+(x^{2}+1)(3x^{2})\).<span class="why"></span></li><li>\(=2x^{4}-4x+3x^{4}+3x^{2}\).<span class="why">Multiply out.</span></li><li>\(=5x^{4}+3x^{2}-4x\).<span class="why">Collect like terms.</span></li></ol><p><b>Answer:</b> \(y'=5x^{4}+3x^{2}-4x\)</p></div>
+<div class="example"><span class="tag">Quotient</span><div class="q">Differentiate \(y=\dfrac{x^{2}+1}{x-1}\).</div><ol class="steps"><li>\(f=x^{2}+1\), \(g=x-1\).<span class="why"></span></li><li>\(f'=2x\), \(g'=1\).<span class="why"></span></li><li>\(y'=\dfrac{2x(x-1)-(x^{2}+1)}{(x-1)^{2}}\).<span class="why">Order matters: derivative of top times bottom, minus top times derivative of bottom.</span></li><li>Top: \(2x^{2}-2x-x^{2}-1=x^{2}-2x-1\).<span class="why"></span></li><li>\(y'=\dfrac{x^{2}-2x-1}{(x-1)^{2}}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=\dfrac{x^{2}-2x-1}{(x-1)^{2}}\)</p></div>
+<div class="example"><span class="tag">Simplify first</span><div class="q">Differentiate \(y=x\sqrt{x}\).</div><ol class="steps"><li>Two routes: the product rule, or simplify first.<span class="why">Simplifying is usually faster.</span></li><li>\(x\cdot x^{1/2}=x^{3/2}\).<span class="why"></span></li><li>Power rule: \(\frac{3}{2}x^{1/2}\).<span class="why"></span></li><li>\(y'=\dfrac{3\sqrt{x}}{2}\).<span class="why">The product rule gives the same answer, more slowly.</span></li></ol><p><b>Answer:</b> \(y'=\dfrac{3\sqrt{x}}{2}\)</p></div>
+<div class="practice"><div class="q"><b>1.</b> \(y=(x+2)(x^{2}-3)\)</div><details><summary></summary><div class="answer">\(y'=(x^{2}-3)+(x+2)(2x)=3x^{2}+4x-3\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \(y=\dfrac{x}{x+1}\)</div><details><summary></summary><div class="answer">\(y'=\dfrac{(x+1)-x}{(x+1)^{2}}=\dfrac{1}{(x+1)^{2}}\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \(y=\dfrac{x^{2}}{x-2}\)</div><details><summary></summary><div class="answer">\(y'=\dfrac{2x(x-2)-x^{2}}{(x-2)^{2}}=\dfrac{x^{2}-4x}{(x-2)^{2}}\).</div></details></div>
+<div class="practice"><div class="q"><b>4.</b> \(y=(2x+1)(3x-4)\)</div><details><summary></summary><div class="answer">\(y'=2(3x-4)+3(2x+1)=12x-5\).</div></details></div><div class="nextprev"><a href="derivatives-rules.html">&#8592; Constant, power and sum rules</a><a href="derivatives-chain.html">The chain rule &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

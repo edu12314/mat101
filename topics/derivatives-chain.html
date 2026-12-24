@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>The chain rule — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 4 — Differential calculus</p><h1>The chain rule</h1><p class="sub">Chapter 4.4</p></header><div class="stage" id="stage" data-slug="derivatives-chain"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 5</span></div></div><script type="application/json" id="stepdata">[{"add": ["\\frac{d}{dx}f\\big(g(x)\\big)=f'\\big(g(x)\\big)\\cdot g'(x)"], "say": "A function inside a function, like three x plus one all to the fifth. Differentiate the outside, leave the inside alone, then multiply by the derivative of the inside."}, {"add": ["y=(3x+1)^{5}"], "say": "So: outside is the fifth power, inside is three x plus one."}, {"add": ["y'=5(3x+1)^{4}"], "say": "Differentiate the outside: five, times three x plus one, to the fourth. The inside is untouched in this step."}, {"add": ["y'=5(3x+1)^{4}\\cdot 3"], "say": "And now multiply by the derivative of the inside, which is three."}, {"add": ["=15(3x+1)^{4}"], "say": "Fifteen, times three x plus one, all to the fourth. Forgetting that last factor is the most common mistake in the whole chapter."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">Use the chain rule when one function sits <b>inside</b> another: \((3x+1)^{5}\), \(\sqrt{x^{2}+4}\), \(\sin(3x^{2})\). You cannot differentiate the outside and leave the inside untouched.</p>
+<div class="katex-display">\[\frac{d}{dx}f\big(g(x)\big)=f'\big(g(x)\big)\cdot g'(x)\]</div>
+<p>In words: differentiate the outside, leave the inside as it is, then multiply by the derivative of the inside.</p>
+<div class="example"><span class="tag">The standard one</span><div class="q">Differentiate \(y=(3x+1)^{5}\).</div><ol class="steps"><li>Outside: the fifth power. Inside: \(3x+1\).<span class="why">Identify both layers.</span></li><li>Outside differentiated: \(5(3x+1)^{4}\).<span class="why">The power comes down and drops by one; the inside stays.</span></li><li>Inside differentiated: \(3\).<span class="why"></span></li><li>Multiply: \(15(3x+1)^{4}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=15(3x+1)^{4}\)</p></div>
+<div class="example"><span class="tag">With a square root</span><div class="q">Differentiate \(y=\sqrt{x^{2}+4}\).</div><ol class="steps"><li>Rewrite: \(y=(x^{2}+4)^{1/2}\).<span class="why"></span></li><li>Outside differentiated: \(\frac{1}{2}(x^{2}+4)^{-1/2}\).<span class="why"></span></li><li>Inside differentiated: \(2x\).<span class="why"></span></li><li>Multiply: \(\frac{1}{2}(x^{2}+4)^{-1/2}\cdot 2x=x(x^{2}+4)^{-1/2}\).<span class="why"></span></li><li>\(y'=\dfrac{x}{\sqrt{x^{2}+4}}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=\dfrac{x}{\sqrt{x^{2}+4}}\)</p></div>
+<div class="note"><b>Quick test:</b> a bracket raised to a power, a root, or a trig function whose angle is not just \(x\) means there is a chain. Do not forget the factor from the inside.</div>
+<div class="practice"><div class="q"><b>1.</b> \(y=(5x-2)^{3}\)</div><details><summary></summary><div class="answer">\(15(5x-2)^{2}\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \(y=\sqrt{3x+1}\)</div><details><summary></summary><div class="answer">\(\dfrac{3}{2\sqrt{3x+1}}\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \(y=(x^{3}-x)^{4}\)</div><details><summary></summary><div class="answer">\(4(x^{3}-x)^{3}(3x^{2}-1)\).</div></details></div>
+<div class="practice"><div class="q"><b>4.</b> \(y=\dfrac{1}{(x+1)^{2}}\)</div><details><summary></summary><div class="answer">\(-\dfrac{2}{(x+1)^{3}}\).</div></details></div><div class="nextprev"><a href="derivatives-product-quotient.html">&#8592; The product and quotient rules</a><a href="derivatives-trig.html">Derivatives of trigonometric functions &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

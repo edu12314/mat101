@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>Limits by rationalising — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 3 — Limits</p><h1>Limits by rationalising</h1><p class="sub">Chapter 3.5</p></header><div class="stage" id="stage" data-slug="limits-rationalizing"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 6</span></div></div><script type="application/json" id="stepdata">[{"add": ["\\lim\\limits_{x\\to 0}\\frac{\\sqrt{x+4}-2}{x}"], "say": "Here is a square root, so factoring is not going to help. Substitute: root four minus two is zero, over zero."}, {"add": ["\\left(\\sqrt{x+4}-2\\right)\\left(\\sqrt{x+4}+2\\right)"], "say": "Zero over zero with a root means multiply by the conjugate. Same expression, sign flipped on the second part."}, {"add": ["\\frac{\\sqrt{x+4}-2}{x}\\cdot\\frac{\\sqrt{x+4}+2}{\\sqrt{x+4}+2}"], "say": "I multiply top and bottom by that conjugate, which is the same as multiplying by one, so the value does not change."}, {"add": ["\\text{top: } (x+4)-4=x"], "say": "On top the root disappears, because a difference times a sum is a difference of squares. Left with x plus four, minus four, which is just x."}, {"add": ["\\frac{x}{x\\left(\\sqrt{x+4}+2\\right)}=\\frac{1}{\\sqrt{x+4}+2}"], "say": "The x cancels with the x on the bottom, and I am left with one over root x plus four, plus two."}, {"add": ["=\\frac{1}{4}"], "say": "Substitute zero: one over two plus two. One quarter. Done."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">If substitution gives \(\frac{0}{0}\) and there is a <b>square root</b>, factoring will not help. Multiply top and bottom by the conjugate instead.</p>
+<h3>What a conjugate is</h3>
+<p>The conjugate of \(\sqrt{A}-B\) is \(\sqrt{A}+B\). Multiplying them gives a difference of squares, and the root disappears.</p>
+<div class="katex-display">\[\left(\sqrt{A}-B\right)\left(\sqrt{A}+B\right)=A-B^{2}\]</div>
+<p>Multiplying by \(\frac{\text{same}}{\text{same}}\) is multiplying by 1, so the fraction keeps its value.</p>
+<div class="example"><span class="tag">The standard one</span><div class="q">Find \( \lim\limits_{x\to 0}\dfrac{\sqrt{x+4}-2}{x} \).</div><ol class="steps"><li>Substitute: \(\sqrt{4}-2=0\) on top, \(0\) on the bottom.<span class="why">Zero over zero, with a root.</span></li><li>The conjugate of \(\sqrt{x+4}-2\) is \(\sqrt{x+4}+2\).<span class="why">Only the sign between the two parts changes.</span></li><li>Multiply top and bottom by it.<span class="why">Multiplying by 1, so nothing is broken.</span></li><li>Top: \((x+4)-4=x\).<span class="why">The root is gone.</span></li><li>Bottom: \(x\left(\sqrt{x+4}+2\right)\).<span class="why"></span></li><li>Cancel \(x\): \(\dfrac{1}{\sqrt{x+4}+2}\).<span class="why"></span></li><li>Substitute: \(\dfrac{1}{2+2}=\dfrac{1}{4}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(\dfrac{1}{4}\)</p></div>
+<div class="example"><span class="tag">Root on the bottom</span><div class="q">Find \( \lim\limits_{x\to 9}\dfrac{x-9}{\sqrt{x}-3} \).</div><ol class="steps"><li>Substitute: \(0\) on top, \(3-3=0\) on the bottom.<span class="why">Zero over zero.</span></li><li>The root is on the bottom, so the conjugate goes there too: \(\sqrt{x}+3\).<span class="why">Conjugate the part with the root.</span></li><li>Bottom: \(\left(\sqrt{x}\right)^{2}-3^{2}=x-9\).<span class="why"></span></li><li>Cancel \((x-9)\), leaving \(\sqrt{x}+3\).<span class="why"></span></li><li>Substitute: \(3+3=6\).<span class="why"></span></li></ol><p><b>Answer:</b> \(6\)</p></div>
+<div class="example"><span class="tag">One more</span><div class="q">Find \( \lim\limits_{x\to 4}\dfrac{\sqrt{x}-2}{x-4} \).</div><ol class="steps"><li>Substitute: \(2-2=0\) over \(0\).<span class="why"></span></li><li>Multiply by \(\sqrt{x}+2\).<span class="why"></span></li><li>Top becomes \(x-4\).<span class="why"></span></li><li>Cancel with the bottom: \(\dfrac{1}{\sqrt{x}+2}\).<span class="why"></span></li><li>Substitute: \(\dfrac{1}{4}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(\dfrac{1}{4}\)</p></div>
+<div class="note"><b>Sign watch:</b> the conjugate of \(\sqrt{A}+B\) is \(\sqrt{A}-B\), and the conjugate of \(A-\sqrt{B}\) is \(A+\sqrt{B}\). Change the sign between the two parts, nothing else.</div>
+<div class="practice"><div class="q"><b>1.</b> \( \lim\limits_{x\to 0}\dfrac{\sqrt{x+9}-3}{x} \)</div><details><summary></summary><div class="answer">Conjugate: \(\frac{1}{\sqrt{x+9}+3}\to \frac{1}{6}\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \( \lim\limits_{x\to 1}\dfrac{\sqrt{x}-1}{x-1} \)</div><details><summary></summary><div class="answer">\(\frac{1}{\sqrt{x}+1}\to \frac{1}{2}\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \( \lim\limits_{x\to 0}\dfrac{\sqrt{1+x}-1}{x} \)</div><details><summary></summary><div class="answer">\(\frac{1}{\sqrt{1+x}+1}\to \frac{1}{2}\).</div></details></div><div class="nextprev"><a href="limits-fractions.html">&#8592; Common denominators and long division</a><a href="limits-absolute.html">Absolute value and one-sided limits &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

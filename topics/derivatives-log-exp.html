@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>Exponentials, logarithms and logarithmic differentiation — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 4 — Differential calculus</p><h1>Exponentials, logarithms and logarithmic differentiation</h1><p class="sub">Chapter 4.6</p></header><div class="stage" id="stage" data-slug="derivatives-log-exp"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 7</span></div></div><script type="application/json" id="stepdata">[{"add": ["\\frac{d}{dx}\\left(e^{x}\\right)=e^{x}"], "say": "e to the x is the nicest function to differentiate: it is its own derivative."}, {"add": ["\\frac{d}{dx}\\left(\\ln x\\right)=\\frac{1}{x}"], "say": "Natural log gives one over x."}, {"add": ["\\frac{d}{dx}\\left(\\ln u\\right)=\\frac{u'}{u}"], "say": "And with a chain inside: derivative of the inside, over the inside."}, {"add": ["y=x^{x}"], "say": "Now this one. x in the base and x in the power, so neither the power rule nor the exponential rule applies."}, {"add": ["\\ln y=x\\ln x"], "say": "So I take the log of both sides. Log of y equals x log x, and now the power has come down where I can reach it."}, {"add": ["\\frac{y'}{y}=\\ln x+1"], "say": "Differentiate both sides: y prime over y on the left, and on the right, product rule gives log x plus one."}, {"add": ["y'=x^{x}\\left(\\ln x+1\\right)"], "say": "Multiply by y, put x to the x back in. Done."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">\(e^{x}\) differentiates to itself. \(\ln x\) differentiates to \(\frac{1}{x}\). Those two are worth knowing cold.</p>
+<div class="katex-display">\[\frac{d}{dx}\left(e^{x}\right)=e^{x} \qquad \frac{d}{dx}\left(e^{u}\right)=e^{u}u'\]</div>
+<div class="katex-display">\[\frac{d}{dx}\left(\ln x\right)=\frac{1}{x} \qquad \frac{d}{dx}\left(\ln u\right)=\frac{u'}{u}\]</div>
+<div class="katex-display">\[\frac{d}{dx}\left(a^{x}\right)=a^{x}\ln a\]</div>
+<h3>Logarithmic differentiation</h3>
+<p>When the function is a messy product, quotient, or a power with \(x\) in it, like \(y=x^{x}\), take \(\ln\) of both sides first. Logs turn products into sums and powers into multipliers.</p>
+<ol class="steps"><li>Take \(\ln\) of both sides.<span class="why">This is the move that makes the rest easy.</span></li><li>Expand using the log laws.<span class="why"></span></li><li>Differentiate both sides. On the left you get \(\frac{y'}{y}\).<span class="why">That is a chain rule on \(\ln y\).</span></li><li>Multiply by \(y\) and put the original function back.<span class="why"></span></li></ol>
+<div class="example"><span class="tag">Worked example</span><div class="q">Differentiate \(y=e^{3x}\).</div><ol class="steps"><li>Outside: exponential. Inside: \(3x\).<span class="why"></span></li><li>Rule: \(e^{u}\cdot u'\).<span class="why"></span></li><li>\(y'=e^{3x}\cdot 3=3e^{3x}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=3e^{3x}\)</p></div>
+<div class="example"><span class="tag">With a log</span><div class="q">Differentiate \(y=\ln(x^{2}+1)\).</div><ol class="steps"><li>Rule: \(\frac{u'}{u}\).<span class="why"></span></li><li>\(u'=2x\), \(u=x^{2}+1\).<span class="why"></span></li><li>\(y'=\dfrac{2x}{x^{2}+1}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=\dfrac{2x}{x^{2}+1}\)</p></div>
+<div class="example"><span class="tag">Logarithmic differentiation</span><div class="q">Differentiate \(y=x^{x}\) for \(x>0\).</div><ol class="steps"><li>Power rule needs a constant power, exponential rule needs a constant base. Neither applies.<span class="why">So go round it with logs.</span></li><li>Take logs: \(\ln y=x\ln x\).<span class="why"></span></li><li>Differentiate both sides: \(\frac{y'}{y}=\ln x+x\cdot\frac{1}{x}\).<span class="why">Product rule on the right.</span></li><li>\(\frac{y'}{y}=\ln x+1\).<span class="why"></span></li><li>Multiply by \(y\): \(y'=x^{x}(\ln x+1)\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=x^{x}(\ln x+1)\)</p></div>
+<div class="practice"><div class="q"><b>1.</b> \(y=e^{5x}\)</div><details><summary></summary><div class="answer">\(5e^{5x}\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \(y=\ln(3x+2)\)</div><details><summary></summary><div class="answer">\(\dfrac{3}{3x+2}\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \(y=e^{x^{2}}\)</div><details><summary></summary><div class="answer">\(2xe^{x^{2}}\).</div></details></div>
+<div class="practice"><div class="q"><b>4.</b> \(y=x\ln x\)</div><details><summary></summary><div class="answer">\(\ln x+1\).</div></details></div><div class="nextprev"><a href="derivatives-trig.html">&#8592; Derivatives of trigonometric functions</a><a href="derivatives-implicit.html">Implicit differentiation and inverse functions &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

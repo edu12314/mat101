@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>Common denominators and long division — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 3 — Limits</p><h1>Common denominators and long division</h1><p class="sub">Chapter 3.4</p></header><div class="stage" id="stage" data-slug="limits-fractions"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 6</span></div></div><script type="application/json" id="stepdata">[{"add": ["\\lim\\limits_{x\\to 3}\\frac{\\frac{1}{x}-\\frac{1}{3}}{x-3}"], "say": "This looks messy, but it is the same story. Substitute first: one third minus one third is zero on top, three minus three is zero on the bottom."}, {"add": ["\\frac{1}{x}-\\frac{1}{3}=\\frac{3-x}{3x}"], "say": "So zero over zero. The top is a fraction inside a fraction, so before anything else I put it over one common denominator. Three minus x, over three x."}, {"add": ["\\frac{\\frac{3-x}{3x}}{x-3}=\\frac{3-x}{3x(x-3)}"], "say": "Now the whole thing: three minus x, over three x, times x minus three underneath. Dividing by a fraction is multiplying by its flip."}, {"add": ["3-x=-(x-3)"], "say": "And here is the move that saves it: three minus x is minus x minus three. Flip the order, put a minus in front."}, {"add": ["=\\frac{-1}{3x}"], "say": "The x minus three cancels and I am left with minus one over three x."}, {"add": ["=-\\frac{1}{9}"], "say": "Substitute three. Minus one over nine. That is the answer."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">Two shapes that catch people out: fractions inside the fraction, and a top of higher degree than the bottom. Each has its own tool.</p>
+<h3>Common denominators</h3>
+<p>If the top of your fraction is itself two fractions subtracted, like \(\frac{1}{x}-\frac{1}{a}\), combine them first. Combining produces a factor of \((x-a)\) on top, which then cancels with the bottom.</p>
+<div class="example"><span class="tag">Worked example</span><div class="q">Find \( \lim\limits_{x\to 3}\dfrac{\frac{1}{x}-\frac{1}{3}}{x-3} \).</div><ol class="steps"><li>Substitute: \(\frac{1}{3}-\frac{1}{3}=0\) on top, \(3-3=0\) on the bottom.<span class="why">Zero over zero.</span></li><li>Combine the top: \(\dfrac{1}{x}-\dfrac{1}{3}=\dfrac{3-x}{3x}\).<span class="why">Common denominator \(3x\).</span></li><li>The fraction becomes \(\dfrac{\frac{3-x}{3x}}{x-3}=\dfrac{3-x}{3x(x-3)}\).<span class="why">Dividing by \((x-3)\) is multiplying by its reciprocal.</span></li><li>Use \(3-x=-(x-3)\).<span class="why">This is the step that makes it work.</span></li><li>\(=\dfrac{-(x-3)}{3x(x-3)}=\dfrac{-1}{3x}\).<span class="why">The factor cancels.</span></li><li>Substitute: \(\dfrac{-1}{9}\).<span class="why"></span></li></ol><p><b>Answer:</b> \(-\dfrac{1}{9}\)</p></div>
+<h3>Long division</h3>
+<p>If the top has higher degree than the bottom and there is no obvious factor, divide. The division gives a polynomial plus a remainder, and the remainder carries the factor that is creating the zero.</p>
+<div class="example"><span class="tag">Worked example</span><div class="q">Find \( \lim\limits_{x\to 1}\dfrac{x^{3}-x^{2}+x-1}{x-1} \).</div><ol class="steps"><li>Substitute: \(1-1+1-1=0\) on top, \(0\) on the bottom.<span class="why">Zero over zero, so \((x-1)\) is a factor.</span></li><li>Divide \(x^{3}-x^{2}+x-1\) by \(x-1\).<span class="why"></span></li><li>\(x^{3}\div x=x^{2}\). Multiply back: \(x^{3}-x^{2}\). Subtract: \(0\).<span class="why"></span></li><li>Bring down \(+x-1\). \(x\div x=1\). Multiply: \(x-1\). Subtract: \(0\).<span class="why"></span></li><li>So \(x^{3}-x^{2}+x-1=(x-1)(x^{2}+1)\).<span class="why">Exact division, no remainder.</span></li><li>Cancel \((x-1)\), leaving \(x^{2}+1\).<span class="why"></span></li><li>Substitute: \(1+1=2\).<span class="why"></span></li></ol><p><b>Answer:</b> \(2\)</p></div>
+<div class="note"><b>Check first:</b> long division only helps when the top is also zero. If the top is not zero, the limit is infinite and division changes nothing.</div>
+<div class="practice"><div class="q"><b>1.</b> \( \lim\limits_{x\to 2}\dfrac{\frac{1}{x}-\frac{1}{2}}{x-2} \)</div><details><summary></summary><div class="answer">\(\frac{2-x}{2x}\), then \(2-x=-(x-2)\), so \(\frac{-1}{2x}\to -\frac{1}{4}\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \( \lim\limits_{h\to 0}\dfrac{\frac{1}{x+h}-\frac{1}{x}}{h} \)</div><details><summary></summary><div class="answer">Combine: \(\frac{-h}{x(x+h)}\), divide by \(h\): \(\frac{-1}{x(x+h)}\to -\frac{1}{x^{2}}\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \( \lim\limits_{x\to 3}\dfrac{x^{2}-9}{x^{2}-3x} \)</div><details><summary></summary><div class="answer">\(\frac{(x-3)(x+3)}{x(x-3)}=\frac{x+3}{x}\to 2\).</div></details></div><div class="nextprev"><a href="limits-factoring.html">&#8592; Limits by factoring</a><a href="limits-rationalizing.html">Limits by rationalising &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

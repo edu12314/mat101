@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>Hyperbolic functions and their derivatives — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 4 — Differential calculus</p><h1>Hyperbolic functions and their derivatives</h1><p class="sub">Chapter 4.8</p></header><div class="stage" id="stage" data-slug="derivatives-hyperbolic"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 5</span></div></div><script type="application/json" id="stepdata">[{"add": ["\\sinh x=\\frac{e^{x}-e^{-x}}{2} \\qquad \\cosh x=\\frac{e^{x}+e^{-x}}{2}"], "say": "Hyperbolic functions look like trig functions, but they are built from exponentials. That is why their derivatives come out slightly different."}, {"add": ["\\frac{d}{dx}(\\sinh x)=\\cosh x"], "say": "The derivative of sinh is cosh. Same as the trig version."}, {"add": ["\\frac{d}{dx}(\\cosh x)=\\sinh x"], "say": "But the derivative of cosh is plus sinh. No minus. That is the one difference that matters, and it comes from the plus sign in the definition."}, {"add": ["y=\\cosh(2x)"], "say": "So here, with a chain: cosh of two x gives sinh of two x, times two."}, {"add": ["y'=2\\sinh(2x)"], "say": "Two sinh two x. Done."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">Hyperbolic functions behave like trig functions, except there is no minus in the derivative of cosh. That single difference is the thing to hold on to.</p>
+<div class="katex-display">\[\sinh x=\frac{e^{x}-e^{-x}}{2} \qquad \cosh x=\frac{e^{x}+e^{-x}}{2}\]</div>
+<div class="katex-display">\[\frac{d}{dx}(\sinh x)=\cosh x \qquad \frac{d}{dx}(\cosh x)=\sinh x\]</div>
+<div class="katex-display">\[\frac{d}{dx}(\tanh x)=\operatorname{sech}^{2}x\]</div>
+<p>Compare with \(\cos\): the derivative of \(\cos\) is \(-\sin\), but the derivative of \(\cosh\) is \(+\sinh\). The plus sign in the definition is the reason.</p>
+<div class="example"><span class="tag">Worked example</span><div class="q">Differentiate \(y=\cosh(2x)\).</div><ol class="steps"><li>Outside: \(\cosh\). Inside: \(2x\).<span class="why"></span></li><li>\(\cosh u\to\sinh u\).<span class="why">No minus.</span></li><li>\(y'=\sinh(2x)\cdot 2\).<span class="why"></span></li><li>\(y'=2\sinh(2x)\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=2\sinh(2x)\)</p></div>
+<div class="example"><span class="tag">With a power inside</span><div class="q">Differentiate \(y=\sinh(x^{2})\).</div><ol class="steps"><li>\(\sinh u\to\cosh u\).<span class="why"></span></li><li>Inside derivative: \(2x\).<span class="why"></span></li><li>\(y'=2x\cosh(x^{2})\).<span class="why"></span></li></ol><p><b>Answer:</b> \(y'=2x\cosh(x^{2})\)</p></div>
+<div class="practice"><div class="q"><b>1.</b> \(y=\sinh(5x)\)</div><details><summary></summary><div class="answer">\(5\cosh(5x)\).</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \(y=\cosh x-\sinh x\)</div><details><summary></summary><div class="answer">\(\sinh x-\cosh x\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> \(y=\tanh(x^{2})\)</div><details><summary></summary><div class="answer">\(2x\operatorname{sech}^{2}(x^{2})\).</div></details></div><div class="nextprev"><a href="derivatives-implicit.html">&#8592; Implicit differentiation and inverse functions</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
