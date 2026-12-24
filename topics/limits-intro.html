@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>What a limit is, and one-sided limits — MAT 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><p class="crumbs"><a href="../index.html">All topics</a> · Chapter 3 — Limits</p><h1>What a limit is, and one-sided limits</h1><p class="sub">Chapter 3.1</p></header><div class="stage" id="stage" data-slug="limits-intro"><div class="board" id="board"></div><div class="caption" id="caption"></div><div class="controls"><button type="button" id="back" aria-label="Previous step">&#8592;</button><button type="button" class="play" id="play">Play the walkthrough</button><button type="button" id="fwd" aria-label="Next step">&#8594;</button><span class="counter" id="counter">1 / 5</span></div></div><script type="application/json" id="stepdata">[{"add": ["\\lim\\limits_{x\\to a} f(x) = L"], "say": "A limit is not asking what the function equals at the point. It is asking what the function is heading towards as x gets close."}, {"add": ["\\lim\\limits_{x\\to a^-} f(x) \\quad \\lim\\limits_{x\\to a^+} f(x)"], "say": "Two one-sided versions. From the left, coming up from smaller numbers. From the right, coming down from bigger ones."}, {"add": ["\\lim\\limits_{x\\to a} f(x)=L \\iff \\lim\\limits_{x\\to a^-}f(x)=L \\ \\text{ and } \\ \\lim\\limits_{x\\to a^+}f(x)=L"], "say": "And this is the test they ask for. The limit exists only if both one-sided limits exist and are equal."}, {"add": ["f(x)=-1\\ (x<2), \\quad f(x)=1\\ (x>2)"], "say": "Take this function. Minus one on the left of two, plus one on the right. Different pieces, so I take each side separately."}, {"add": ["\\lim\\limits_{x\\to 2^-}f(x)=-1, \\quad \\lim\\limits_{x\\to 2^+}f(x)=1"], "say": "Left gives minus one, right gives plus one. They are not equal, so the limit does not exist."}]</script><p class="stage-note" id="stagenote">Walkthrough: tap through the working one line at a time. Narration for this lesson is coming.</p><p class="lead">A limit asks what the function is doing <b>near</b> a point, not <b>at</b> it. That difference is the whole chapter.</p>
+<p>When we write \( \lim\limits_{x \to a} f(x) = L \), we mean: as \(x\) gets closer and closer to \(a\), without ever being equal to it, the values of \(f\) get closer to \(L\). What \(f(a)\) actually is does not matter. The function may not even be defined there, and the limit can still exist.</p>
+<p>Here is the function we will use for the rest of the chapter:</p>
+<div class="katex-display">\[f(x)=\frac{x^{2}-3x+2}{x-2}\]</div>
+<p>Put \(x=2\) in and the bottom is zero, so the fraction becomes \(\frac{0}{0}\). The function is undefined at 2. That does not mean the limit fails. We are not asking about 2. We are asking about the numbers either side of 2.</p>
+<h3>One-sided limits</h3>
+<p>\( \lim\limits_{x \to a^-} f(x) \) means \(x\) approaches \(a\) from below, from the smaller numbers. \( \lim\limits_{x \to a^+} f(x) \) means from above.</p>
+<div class="note"><b>The rule that gets examined:</b> the two-sided limit exists only if both one-sided limits exist <b>and are equal</b>. If they disagree, the limit does not exist, even when each side on its own is perfectly fine.</div>
+<div class="katex-display">\[\lim\limits_{x\to a}f(x)=L \iff \lim\limits_{x\to a^-}f(x)=L \ \text{ and } \ \lim\limits_{x\to a^+}f(x)=L\]</div>
+<div class="example"><span class="tag">Worked example</span><div class="q">A function is \(-1\) for \(x<2\) and \(1\) for \(x>2\). Find \( \lim\limits_{x\to 2}f(x) \).</div><ol class="steps"><li>I am not substituting into the whole function at once, because it is in two pieces at 2.<span class="why">Two rules, so I split the work.</span></li><li>Left: \(x<2\), so I am in the piece worth \(-1\). Therefore \( \lim\limits_{x\to 2^-}f(x)=-1 \).<span class="why">Take the right piece of the definition.</span></li><li>Right: \(x>2\), so I am in the piece worth \(1\). Therefore \( \lim\limits_{x\to 2^+}f(x)=1 \).<span class="why"></span></li><li>Compare: \(-1 \ne 1\).<span class="why">The equality condition fails.</span></li><li>So \( \lim\limits_{x\to 2}f(x) \) <b>does not exist</b>.<span class="why">Not zero, not undefined. Not existing.</span></li></ol><p><b>Answer:</b> Does not exist: the left limit is \(-1\), the right limit is \(1\).</p></div>
+<div class="practice"><div class="q"><b>1.</b> \(f(x)=3\) for \(x<1\) and \(f(x)=3\) for \(x>1\). Find \( \lim\limits_{x\to 1}f(x) \).</div><details><summary></summary><div class="answer">Both sides give \(3\), so the limit is \(3\). The value at 1 itself is irrelevant.</div></details></div>
+<div class="practice"><div class="q"><b>2.</b> \(f(x)=x+1\) for \(x<0\) and \(f(x)=x^{2}+1\) for \(x\ge 0\). Find \( \lim\limits_{x\to 0}f(x) \).</div><details><summary></summary><div class="answer">Left: \(0+1=1\). Right: \(0+1=1\). Equal, so the limit is \(1\).</div></details></div>
+<div class="practice"><div class="q"><b>3.</b> What is the difference between \(f(a)\) and \( \lim\limits_{x\to a}f(x) \)?</div><details><summary></summary><div class="answer">\(f(a)\) is the value at the point. The limit describes the behaviour around the point. A function can be undefined at \(a\) and still have a limit there.</div></details></div><div class="nextprev"><a href="limits-laws.html">Limit laws and direct substitution &#8594;</a></div><footer>MAT 101 — Mathematics I · Faculty of Science, first year. Built from the course notes.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>
