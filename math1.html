@@ -3,6 +3,7 @@
 <head>
 <script src="ui.js"></script>
 <script src="cursor.js" defer></script>
+<script src="i18n.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math 1 · Eto.Edu</title>
@@ -20,20 +21,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#F6F3EC">
-<meta name="description" content="كورس Math 1: الفصول الخمسة مشروحة، وفيها 250 مسألة محلولة، وكل القوانين في ورقة واحدة.">
+<meta name="description" content="كورس Math 1: الفصول الخمسة مشروحة، وفيها 250 مسألة محلولة، وكل القوانين في ورقة واحدة." data-i18n-meta="m1.desc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eto.Edu">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://edu12314.github.io/mat101/math1.html">
 <meta property="og:title" content="Math 1 · Eto.Edu">
-<meta property="og:description" content="كورس Math 1: الفصول الخمسة مشروحة، وفيها 250 مسألة محلولة، وكل القوانين في ورقة واحدة.">
+<meta property="og:description" content="كورس Math 1: الفصول الخمسة مشروحة، وفيها 250 مسألة محلولة، وكل القوانين في ورقة واحدة." data-i18n-meta="m1.desc">
 <meta property="og:image" content="https://edu12314.github.io/mat101/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Eto.Edu · Mathematics — الدوال والمشتقات">
+<meta property="og:image:alt" content="Eto.Edu · Mathematics — الدوال والمشتقات" data-i18n-meta="og.alt">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Math 1 · Eto.Edu">
-<meta name="twitter:description" content="كورس Math 1: الفصول الخمسة مشروحة، وفيها 250 مسألة محلولة، وكل القوانين في ورقة واحدة.">
+<meta name="twitter:description" content="كورس Math 1: الفصول الخمسة مشروحة، وفيها 250 مسألة محلولة، وكل القوانين في ورقة واحدة." data-i18n-meta="m1.desc">
 <meta name="twitter:image" content="https://edu12314.github.io/mat101/share.png">
 
 <style>
@@ -215,65 +216,65 @@ html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
   <header class="head">
     <div>
       <div class="kicker">Eto.Edu · Mathematics</div>
-      <h1>Math 1<em class="ar">الدوال والمشتقات</em></h1>
-      <p class="lede">خمسة فصول، وفيها 250 مسألة، بالترتيب اللي تمشي بيه: ابدأ بالشرح، وبعده الحل، والقوانين قدامك في الآخر.</p>
+      <h1>Math 1<em class="ar" data-i18n="m1.h1em">الدوال والمشتقات</em></h1>
+      <p class="lede" data-i18n="m1.lede">خمسة فصول، وفيها 250 مسألة، بالترتيب اللي تمشي بيه: ابدأ بالشرح، وبعده الحل، والقوانين قدامك في الآخر.</p>
     </div>
   </header>
 
   <div class="find">
-    <input id="m101search" type="search" autocomplete="off" placeholder="ابحث في الكورس: مشتقة، limit، مسألة 12…" aria-label="ابحث في الكورس">
+    <input id="m101search" type="search" autocomplete="off" placeholder="ابحث في الكورس: مشتقة، limit، مسألة 12…" aria-label="ابحث في الكورس" data-i18n-ph="m1.searchPh" data-i18n-aria="m1.searchAria">
     <div class="findres" id="m101find" hidden></div>
   </div>
 
   <div class="prog" id="m101prog" data-mode="full" hidden></div>
-  <p class="mlink"><a href="mistakes.html"><span>أخطائي ←</span><span class="msub">الأسئلة اللي غلطت فيها</span></a></p>
+  <p class="mlink"><a href="mistakes.html"><span data-i18n="mistakes.link">أخطائي ←</span><span class="msub" data-i18n="mistakes.linkSub">الأسئلة اللي غلطت فيها</span></a></p>
 
   <div class="entries">
     <a class="entry" href="explain.html">
       <span class="shot"><img src="thumbs/home-explain.png" alt=""></span>
       <div class="txt">
-        <h3>شرح<span>Explained</span></h3>
-        <p>كل قاعدة متبرهنة قبل ما تستخدم، سطر بسطر على السبورة.</p>
+        <h3 data-i18n="m1.e1">شرح<span>Explained</span></h3>
+        <p data-i18n="m1.e1p">كل قاعدة متبرهنة قبل ما تستخدم، سطر بسطر على السبورة.</p>
         <div class="meta" dir="ltr">5 chapters · 2:20</div>
-        <span class="go">افتح الشرح</span>
+        <span class="go" data-i18n="m1.e1go">افتح الشرح</span>
       </div>
     </a>
     <a class="entry" href="solve.html">
       <span class="shot"><img src="thumbs/home-solve.png" alt=""></span>
       <div class="txt">
-        <h3>حل<span>Worked</span></h3>
-        <p>خمسون مسألة في كل فصل، محلولة بالصوت لآخر سطر.</p>
+        <h3 data-i18n="m1.e2">حل<span>Worked</span></h3>
+        <p data-i18n="m1.e2p">خمسون مسألة في كل فصل، محلولة بالصوت لآخر سطر.</p>
         <div class="meta" dir="ltr">250 problems · 1:37</div>
-        <span class="go">افتح الحل</span>
+        <span class="go" data-i18n="m1.e2go">افتح الحل</span>
       </div>
     </a>
     <a class="entry" href="formulas.html">
       <span class="shot"><img src="thumbs/formulas.png" alt=""></span>
       <div class="txt">
-        <h3>قوانين<span>Formula sheet</span></h3>
-        <p>كل قوانين الفصول الخمسة في ورقة واحدة، تطبعها وتاخدها معاك.</p>
+        <h3 data-i18n="m1.e3">قوانين<span>Formula sheet</span></h3>
+        <p data-i18n="m1.e3p">كل قوانين الفصول الخمسة في ورقة واحدة، تطبعها وتاخدها معاك.</p>
         <div class="meta" dir="ltr">5 chapters · A4</div>
-        <span class="go">افتح القوانين</span>
+        <span class="go" data-i18n="m1.e3go">افتح القوانين</span>
       </div>
     </a>
   </div>
 
   <div class="quizban">
-    <div><b>مراجعة الليلة</b><span>مراجعة 6 دقايق لكل فصل، خطة على الوقت اللي فاضلك، ورسم بياني تفاعلي بيوريك المشتقة.</span></div>
-    <a class="qgo" href="review.html">مراجعة سريعة ←</a>
-    <a class="qgo ghost" href="plan.html">خطة الليلة ←</a>
-    <a class="qgo ghost" href="graph.html">الرسم البياني ←</a>
+    <div><b data-i18n="m1.rev.b">مراجعة الليلة</b><span data-i18n="m1.rev.d">مراجعة 6 دقايق لكل فصل، خطة على الوقت اللي فاضلك، ورسم بياني تفاعلي بيوريك المشتقة.</span></div>
+    <a class="qgo" href="review.html" data-i18n="m1.rev.1">مراجعة سريعة ←</a>
+    <a class="qgo ghost" href="plan.html" data-i18n="m1.rev.2">خطة الليلة ←</a>
+    <a class="qgo ghost" href="graph.html" data-i18n="m1.rev.3">الرسم البياني ←</a>
   </div>
 
   <div class="quizban">
-    <div><b>الامتحان المتوقع لبكرة</b><span>17 سؤال اختياري + 3 أسئلة مقالية، بنموذج إجابة ودرجات لكل خطوة — على شكل ورقة بكرة.</span></div>
-    <a class="qgo" href="expected.html">ابدأ الامتحان المتوقع ←</a>
+    <div><b data-i18n="m1.exp.b">الامتحان المتوقع لبكرة</b><span data-i18n="m1.exp.d">17 سؤال اختياري + 3 أسئلة مقالية، بنموذج إجابة ودرجات لكل خطوة — على شكل ورقة بكرة.</span></div>
+    <a class="qgo" href="expected.html" data-i18n="m1.exp.1">ابدأ الامتحان المتوقع ←</a>
   </div>
 
   <div class="quizban">
-    <div><b>امتحن نفسك</b><span>امتحان تجريبي: 20 سؤال في 30 دقيقة، تصحيح في الآخر. أو 10 أسئلة على فصل واحد بتصحيح فوري.</span></div>
-    <a class="qgo" href="exam.html">امتحان تجريبي ←</a>
-    <a class="qgo ghost" href="quiz.html">امتحن نفسك ←</a>
+    <div><b data-i18n="m1.tst.b">امتحن نفسك</b><span data-i18n="m1.tst.d">امتحان تجريبي: 20 سؤال في 30 دقيقة، تصحيح في الآخر. أو 10 أسئلة على فصل واحد بتصحيح فوري.</span></div>
+    <a class="qgo" href="exam.html" data-i18n="m1.tst.1">امتحان تجريبي ←</a>
+    <a class="qgo ghost" href="quiz.html" data-i18n="m1.tst.2">امتحن نفسك ←</a>
   </div>
 
   <footer class="fsite">
