@@ -345,6 +345,8 @@ function player(L){
   loadScene(0);
   window.__fit=fit;   /* PATCH: let the data layer refit after the caption band appears */
   window.__seek=(i,ms)=>{if(i!==S.i)loadScene(i);setTimeout(()=>jump(ms),150)};   /* PATCH: deep link */
+  window.__goHash=function(){var m=/^#p(\d+)/.exec(location.hash||'');if(!m)return false;var i=+m[1]-1;var L=window.__L||{};var sc=L.scenes||[];if(!(i>=0&&i<sc.length))return false;window.__seek(i,0);return true};
+  addEventListener('load',function(){setTimeout(function(){window.__goHash()},400)});
 }
 })();
 
