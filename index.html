@@ -517,18 +517,7 @@ var COURSES = [
     if (track) track.setAttribute('aria-valuenow', p);
   })();
 
-  /* track switch — same store track.js owns; a change reloads into that track */
-  var cur = null;
-  try { cur = localStorage.getItem('mat101.track'); } catch (e) {}
-  var chips = [].slice.call(document.querySelectorAll('[data-track]'));
-  for (var c = 0; c < chips.length; c++) {
-    chips[c].setAttribute('aria-pressed', chips[c].getAttribute('data-track') === (cur || 'ar') ? 'true' : 'false');
-    chips[c].addEventListener('click', function () {
-      var v = this.getAttribute('data-track');
-      if (v === (cur || 'ar')) return;
-      if (window.MAT101Track && window.MAT101Track.set) window.MAT101Track.set(v);
-    });
-  }
+  /* track switch state and clicks live in site-tools.js so every page shares one path */
 
   /* rail search (site-tools.js wires #m101search / #m101find wherever they are) */
   var sb = document.getElementById('rsearchbtn'), rf = document.getElementById('rfind');
