@@ -152,6 +152,18 @@
   .mscore{font:800 13px/1.4 Cairo;color:var(--ink)}
   @media (max-width:640px){.opts{margin-inline-start:0}.mwhy{margin-inline-start:0}}
 
+  /* typeset maths: KaTeX sets the symbols, the page keeps its rhythm */
+  .mstem .katex{font-size:1.06em}
+  .opt .ov .katex{font-size:1.04em}
+  .mwhy .rt .katex{font-size:1em}
+  .expr .katex{font-size:1.18em}
+  .expr .katex-display{margin:0}
+  .essay .part h3 .katex{font-size:1.05em}
+  .ansrow label.math .katex{font-size:1.04em}
+  .intervals .katex{font-size:.95em}
+  .mcq .katex{direction:ltr}
+  @media (max-width:640px){.opt .ov{overflow-x:auto;overflow-y:hidden;padding-bottom:2px}}
+
 /* the Arabic track: the stems, the maths and the sign charts stay LTR, so the
    signs, the intervals and the (a)/(b) labels do not flip. The paper's own
    copy stays RTL. */
