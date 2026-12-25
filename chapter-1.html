@@ -122,7 +122,7 @@ main{justify-content:stretch}
 .fx-drop{animation:fx-dropin .8s cubic-bezier(.3,1.4,.5,1) both}
 @media (prefers-reduced-motion:reduce){.fx-flip,.fx-drop,.fx-draw polyline.curve,.fx-sweep line.ray,.fx-sweep line.seg,.fx-shade rect.shade{animation:none!important}.shade{opacity:1}}
 /* =================== end chapter-1 animation layer =================== */
-</style>
+#content svg{max-width:22em}</style>
 </head>
 <body>
 <script>
@@ -213,7 +213,7 @@ function player(L){
     const pb2=sbh?sbh+6:(parseFloat(cs.paddingBottom)||0);
     if(Math.abs((parseFloat(cs.paddingBottom)||0)-pb2)>0.5)s.style.paddingBottom=pb2+'px';
     const aw=s.clientWidth-pl-pr,ah=s.clientHeight-pt-pb2;
-    const sw=Math.min(aw,ah*16/9),sh=Math.min(ah,aw*9/16);
+    const tall=aw<520;const sw=Math.min(aw,ah*16/9),sh=tall?ah:Math.min(ah,aw*9/16);
     const k=Math.min(2.4,sw*.98/f.offsetWidth,sh*.98/f.offsetHeight);
     f.style.transform=`scale(${k})`;S.fit=k;
   }
