@@ -74,6 +74,7 @@ h1 em{display:block;font:600 clamp(14px,2.1vw,19px)/1.3 Fraunces,Georgia,serif;f
 .opt:hover{border-color:#C9BFAB;background:#FFFDF8}
 .opt .k{flex:none;width:24px;height:24px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font:800 11.5px/1 Cairo;color:var(--mute)}
 .opt .v{unicode-bidi:plaintext}
+.opt .ar,.qtext .ar{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.16em;font-weight:700;padding:0 .16em;unicode-bidi:isolate;font-style:normal;display:inline-block;line-height:1.3;vertical-align:-.03em}
 .opt[aria-pressed="true"]{border-color:var(--ink);background:#F3EFE4}
 .opt[aria-pressed="true"] .k{background:var(--ink);border-color:var(--ink);color:#fff}
 .opt.ok{border-color:#9CD3B8;background:var(--okbg)}
@@ -202,11 +203,11 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
     var it = qs[i];
     $('#qn').textContent = 'سؤال ' + (i + 1) + ' من ' + TOTAL;
     $('#qbar').style.width = Math.round(i / TOTAL * 100) + '%';
-    $('#qtext').innerHTML = it.q.t;
+    $('#qtext').innerHTML = it.q.t.replace(/أو/g, '<span class="ar">أو</span>');
     $('#opts').innerHTML = it.order.map(function (orig, pos) {
       var on = ans[i] === orig;
       return '<button class="opt" type="button" data-o="' + orig + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
-        '<span class="k">' + 'ABCD'[pos] + '</span><span class="v">' + it.q.o[orig] + '</span></button>';
+        '<span class="k">' + 'ABCD'[pos] + '</span><span class="v">' + it.q.o[orig].replace(/أو/g, '<span class="ar">أو</span>') + '</span></button>';
     }).join('');
     [].forEach.call($('#opts').querySelectorAll('.opt'), function (b) {
       b.onclick = function () {
