@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الامتحان المتوقع · MAT 101 — Eto.Edu</title>
+<script src="track.js"></script>
+<script src="search-index.js"></script>
+<script src="questions.js"></script>
+<script src="site-tools.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="description" content="امتحان متوقع على منهج MAT 101 بشكل ورقة بكرة: 17 سؤال اختياري + 3 أسئلة مقالية، بنموذج إجابة وتصحيح لنفسك.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eto.Edu">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://edu12314.github.io/mat101/expected.html">
+<meta property="og:title" content="الامتحان المتوقع · MAT 101 — Eto.Edu">
+<meta property="og:description" content="17 سؤال اختياري + 3 مقالي بنموذج إجابة — ورقة متوقعة، مش الرسمية.">
+<meta property="og:image" content="https://edu12314.github.io/mat101/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --paper:#F6F3EC;--ink:#1C2430;--mute:#6B6558;--line:#E2DCCD;--hi:#2446D6;--card:#FFFDF8;
+  --ok:#0E7A4F;--okbg:#E8F4EE;--no:#B3261E;--nobg:#FBEAE8;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --edge:clamp(20px,4vw,48px);--gutter:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.wrap{max-width:860px;margin:0 auto;padding:var(--edge) var(--gutter) var(--s8)}
+.kicker{font:700 11.5px/1 Cairo;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.kicker .brand{color:var(--ink);font-weight:800;letter-spacing:.02em}
+.head{display:flex;align-items:flex-start;gap:var(--s4);flex-wrap:wrap}
+h1{margin:var(--s3) 0 0;font-size:clamp(28px,5vw,46px);line-height:1.05;font-weight:800;letter-spacing:-.015em}
+h1 em{display:block;font:600 clamp(14px,2.1vw,19px)/1.3 Fraunces,Georgia,serif;font-style:normal;color:var(--mute);letter-spacing:0;margin-top:var(--s2);direction:ltr}
+.lede{max-width:32em;margin:var(--s4) 0 0;font-size:clamp(14px,1.7vw,16px);line-height:1.72;color:#4C4740}
+html[data-theme="dark"] .lede{color:#C9C3B7}
+.back{margin-inline-start:auto;flex:none;font:700 12.5px/1 Cairo;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 15px}
+.back:hover{border-color:#C9BFAB}
+
+.card{margin-top:var(--s5);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3.2vw,34px);
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 24px 48px -34px rgba(28,36,48,.5)}
+.rules{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s2)}
+.rules li{display:flex;gap:var(--s3);font:600 14px/1.6 Cairo;color:#4C4740}
+html[data-theme="dark"] .rules li{color:#C9C3B7}
+.rules b{font:800 12px/1.9 Cairo;color:var(--hi);flex:none}
+.btn{font:800 14px/1 Cairo;border-radius:999px;padding:14px 22px;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn:hover{background:var(--hi);border-color:var(--hi)}
+.btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:none;border-color:#C9BFAB}
+.acts{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s5)}
+
+.timer{display:none;align-items:center;gap:var(--s2);font:800 15px/1 Cairo;font-variant-numeric:tabular-nums;
+  background:var(--ink);color:#fff;border-radius:999px;padding:10px 16px;margin-inline-start:auto;flex:none}
+.timer.on{display:inline-flex}
+.timer.warn{background:#B3261E}
+.bar{flex:1;height:5px;border-radius:999px;background:#EDE7DA;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--hi);border-radius:999px;transition:width .3s ease}
+.qtop{display:flex;align-items:center;gap:var(--s3);font:700 12px/1 Cairo;color:var(--mute)}
+.qtop .qn{font-variant-numeric:tabular-nums;flex:none}
+.qtext{margin:var(--s4) 0 0;font-size:clamp(17px,2.4vw,21px);line-height:1.6;font-weight:700}
+.qtext .m{font-family:Fraunces,Georgia,serif;font-weight:600;direction:ltr;unicode-bidi:isolate;display:inline-block;padding:0 2px}
+.opts{display:grid;gap:var(--s2);margin-top:var(--s5)}
+.opt{display:flex;align-items:center;gap:var(--s3);text-align:start;font:600 15px/1.5 Cairo;color:var(--ink);
+  background:#FFF;border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;transition:border-color .15s,background .15s}
+.opt:hover{border-color:#C9BFAB;background:#FFFDF8}
+.opt .k{flex:none;width:24px;height:24px;border-radius:999px;border:1px solid var(--line);display:grid;place-items:center;font:800 11.5px/1 Cairo;color:var(--mute)}
+.opt .v{unicode-bidi:plaintext}
+.opt .ar,.qtext .ar{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.16em;font-weight:700;padding:0 .16em;unicode-bidi:isolate;font-style:normal;display:inline-block;line-height:1.3;vertical-align:-.03em}
+.opt[aria-pressed="true"]{border-color:var(--ink);background:#F3EFE4}
+.opt[aria-pressed="true"] .k{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt.ok{border-color:#9CD3B8;background:var(--okbg)}
+.opt.ok .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.no{border-color:#E8B4AF;background:var(--nobg)}
+.opt.no .k{background:var(--no);border-color:var(--no);color:#fff}
+.nav{display:flex;gap:var(--s3);margin-top:var(--s5);flex-wrap:wrap;align-items:center}
+.nav .cnt{margin-inline-start:auto;font:600 12.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
+
+.result{display:none}
+.result.show{display:block}
+.score{display:flex;align-items:baseline;gap:var(--s3);margin-top:var(--s3);flex-wrap:wrap}
+.score b{font:800 clamp(34px,7vw,54px)/1 Cairo;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.score span{font:600 13px/1 Cairo;color:var(--mute)}
+.meta2{display:flex;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);font:700 12.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
+.chap{margin-top:var(--s5)}
+.chap h3{margin:0 0 var(--s3);font:800 14px/1.3 Cairo}
+.crow{display:flex;align-items:center;gap:var(--s3);padding:7px 0;font:600 13px/1.4 Cairo}
+.crow .cn{flex:none;font:800 11.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
+.crow .bar{max-width:220px}
+.crow em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:800;flex:none}
+.review{margin-top:var(--s5)}
+.review h3{margin:0;font:800 15px/1.3 Cairo}
+.review ul{list-style:none;margin:var(--s3) 0 0;padding:0;display:grid;gap:var(--s2)}
+.review li{display:flex;align-items:center;gap:var(--s3);background:#FFF;border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:600 13.5px/1.4 Cairo;flex-wrap:wrap}
+.review li .n{font:800 11.5px/1 Cairo;color:var(--mute);flex:none}
+.review li span:nth-child(2){flex:1;min-width:0}
+.review li a{margin-inline-start:var(--s3);flex:none;font:800 12px/1 Cairo;color:var(--hi)}
+.review li a:hover{text-decoration:underline;text-underline-offset:3px}
+footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);font:600 12.5px/1 Cairo;color:var(--mute);display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+@media (max-width:560px){.head{gap:var(--s2)}.back{margin-inline-start:0}.timer{margin-inline-start:0;order:-1}}
+@media print{@page{size:A4;margin:12mm}.acts,.back,footer{display:none!important}}
+</style>
+<style>
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:var(--s4);font:800 11.5px/1 Cairo;letter-spacing:.06em;
+  background:#FFF4D6;color:#7A5200;border:1px solid #EBD9A6;border-radius:999px;padding:9px 14px}
+.badge i{width:6px;height:6px;border-radius:99px;background:#C99A2E;display:block}
+.opt .ar,.qtext .ar{font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1.16em;font-weight:700;
+  padding:0 .16em;unicode-bidi:isolate;font-style:normal;display:inline-block;line-height:1.3;vertical-align:-.03em}
+.ehead{display:flex;align-items:center;gap:var(--s3);font:700 12px/1 Cairo;color:var(--mute);flex-wrap:wrap}
+.ehead .tag{font:800 11px/1 Cairo;color:#fff;background:var(--ink);border-radius:999px;padding:6px 10px}
+.eq{margin:var(--s4) 0 0;font:700 clamp(17px,2.4vw,21px)/1.65 Cairo}
+.eq .m{font-family:Fraunces,Georgia,serif;font-weight:600;direction:ltr;unicode-bidi:isolate;display:inline-block;padding:0 2px}
+.hint{margin:var(--s3) 0 0;font:600 13px/1.7 Cairo;color:var(--mute)}
+.sheetbox{margin-top:var(--s4);border:1px dashed var(--line);border-radius:14px;padding:var(--s4);background:transparent}
+.sheetbox b{display:block;font:800 12.5px/1.5 Cairo;color:var(--ink)}
+.sheetbox span{display:block;margin-top:6px;font:600 12.5px/1.7 Cairo;color:var(--mute)}
+.es{list-style:none;margin:var(--s4) 0 0;padding:0;display:grid;gap:var(--s2)}
+.es li{display:flex;align-items:flex-start;gap:var(--s3);font:600 13.5px/1.7 Cairo;background:#FFF;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.es li .mk{flex:none;font:800 11.5px/1.7 Cairo;color:var(--hi);font-variant-numeric:tabular-nums}
+.es li .st{flex:1;min-width:0}
+.es li .st .m{font-family:Fraunces,Georgia,serif;font-weight:600;direction:ltr;unicode-bidi:isolate;display:inline-block;padding:0 2px}
+.es .q{display:block;font:800 12.5px/1.5 Cairo;color:var(--mute);margin-bottom:2px}
+.selfmark{display:flex;align-items:center;gap:var(--s3);margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line);flex-wrap:wrap}
+.selfmark label{font:800 12.5px/1 Cairo;color:var(--ink)}
+.selfmark input{width:84px;font:800 15px/1 Cairo;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;text-align:center;font-variant-numeric:tabular-nums}
+.selfmark input:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.selfmark em{font:600 12px/1 Cairo;color:var(--mute);font-style:normal}
+.total{margin-top:var(--s5);padding:var(--s4) var(--s5);border:1px solid var(--line);border-radius:16px;background:var(--card);
+  display:flex;align-items:baseline;gap:var(--s3);flex-wrap:wrap}
+.total b{font:800 clamp(26px,5vw,38px)/1 Cairo;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.total span{font:700 13px/1.4 Cairo;color:var(--mute)}
+.total .parts{font:600 12.5px/1.6 Cairo;color:var(--mute);margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.bonuslab{font:800 11px/1 Cairo;color:#7A5200;background:#FFF4D6;border:1px solid #EBD9A6;border-radius:999px;padding:6px 10px}
+.essayblock{margin-top:var(--s5)}
+.essayblock h3{margin:0 0 var(--s3);font:800 15px/1.3 Cairo}
+@media (max-width:560px){.total .parts{margin-inline-start:0;flex-basis:100%}}
+html[data-theme="dark"] .badge{background:#2A2416;color:#EBCE8A;border-color:#463B21}
+html[data-theme="dark"] .es li{background:#1E242D;border-color:#2B313B}
+html[data-theme="dark"] .total{background:#191E26;border-color:#2B313B}
+html[data-theme="dark"] .bonuslab{background:#2A2416;color:#EBCE8A;border-color:#463B21}
+@media print{.badge{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="kicker"><b class="brand">Eto.Edu</b> · MAT 101</div>
+      <h1>الامتحان المتوقع<em>17 MCQ · 3 written + bonus · 50 marks (54 with the bonus)</em></h1>
+      <div class="badge"><i></i>ورقة متوقعة — مش الامتحان الرسمي</div>
+      <p class="lede">مبني على شكل ورقة بكرة: 17 سؤال اختياري و3 أسئلة مقالية، موزّعين على الخمس فصول وبتقل على الفصول الأخيرة زي ما بيتقال. التصحيح في الآخر، والمقالي بتصححه انت من نموذج الإجابة.</p>
+    </div>
+    <div class="timer" id="timer"><span>⏱</span><span id="tleft">90:00</span></div>
+    <a class="back" dir="ltr" href="math1.html">← Math 1</a>
+  </header>
+
+  <section class="card" id="intro">
+    <ul class="rules">
+      <li><b>01</b><span>17 سؤال اختياري (درجتين لكل سؤال = 34 درجة) + 3 أسئلة مقالية (16 درجة) = 50.</span></li>
+      <li><b>02</b><span>الوقت المقترح 90 دقيقة. العدّاد بيبدأ مع أول سؤال وبيوقف لوحده في الآخر.</span></li>
+      <li><b>03</b><span>مفيش تصحيح أثناء الامتحان: تختار وتكمّل.</span></li>
+      <li><b>04</b><span>في الآخر: النتيجة، تقسيم الفصول، ونموذج إجابة لكل مقالي بدرجات كل خطوة — بتكتب درجتك بنفسك.</span></li>
+      <li><b>05</b><span>وفي الآخر سؤال بونص 4 درجات — أصعب من الباقي، وممكن يطلع مجموعك لـ 54.</span></li>
+    </ul>
+    <div class="acts">
+      <button class="btn" id="begin" type="button">ابدأ الامتحان المتوقع</button>
+      <a class="btn ghost" href="exam.html">عايز الامتحان التجريبي العادي؟</a>
+    </div>
+  </section>
+
+  <section class="card" id="qcard" hidden>
+    <div class="qtop"><span class="qn" id="qn">سؤال 1 من 17</span><span class="bar"><i id="qbar" style="width:0%"></i></span></div>
+    <p class="qtext" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="btn" id="next" type="button">التالي ←</button>
+      <button class="btn ghost" id="prev" type="button">→ السابق</button>
+      <span class="cnt" id="answered">0 / 17 اتجاوب</span>
+    </div>
+  </section>
+
+  <section class="card" id="ecard" hidden>
+    <div class="ehead"><span class="tag" id="etag">مقالي 1</span><span id="emeta">5 درجات</span><span class="cnt" id="ecnt">من 3</span></div>
+    <p class="eq" id="eq"></p>
+    <p class="hint" id="ehint"></p>
+    <div class="sheetbox"><b>اكتب على الورق</b><span>الخطوات هي اللي بتاخد الدرجات — اكتب الـ domain، الاشتقاق، وجدول الإشارة. نموذج الإجابة بيظهر بعد التسليم.</span></div>
+    <div class="nav">
+      <button class="btn" id="enext" type="button">التالي ←</button>
+      <button class="btn ghost" id="eprev" type="button">→ السابق</button>
+    </div>
+  </section>
+
+  <section class="card result" id="result">
+    <h2 style="margin:0;font:800 clamp(20px,3.4vw,26px)/1.2 Cairo" id="rtitle">النتيجة</h2>
+    <div class="score"><b id="rscore">0</b><span id="rof">من 17</span></div>
+    <div class="meta2"><span id="rtime">الوقت: 0:00</span><span id="rpass"></span></div>
+    <div class="total"><b id="tot">–</b><span>من 50</span><span class="bonuslab">+4 بونص (لحد 54)</span><span class="parts" id="totparts">الاختياري — / 34 · المقالي — / 16 · البونص — / 4</span></div>
+    <div class="chap" id="chapters"></div>
+    <div class="review" id="review"></div>
+    <div class="essayblock" id="essays"></div>
+    <div class="acts">
+      <button class="btn" id="again" type="button">امتحان جديد</button>
+      <a class="btn ghost" href="math1.html">رجوع للكورس</a>
+    </div>
+  </section>
+
+  <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
+</div>
+<script>
+(function () {
+  var Q = [{"ch":1,"topic":"absolute value inequalities","p":47,"sc":12,"t":"مجموعة حل <span class=\"m\">|2x − 5| &lt; 7</span> هي إيه؟","o":["−1 &lt; x &lt; 6","x &lt; 6","x &gt; −1","−6 &lt; x &lt; 1"],"a":0,"w":"الـ absolute value inequality: |A| &lt; b معناها −b &lt; A &lt; b. يعني −7 &lt; 2x − 5 &lt; 7، نجمع 5 على الكل: −2 &lt; 2x &lt; 12، نقسم على 2: −1 &lt; x &lt; 6."},{"ch":1,"topic":"exponent laws","p":14,"sc":3,"t":"قيمة <span class=\"m\">27^(2/3)</span>؟","o":["9","18","3","81"],"a":0,"w":"27^(2/3) = (∛27)² = 3² = 9. الأس المكسور معناه جذر بعدين أس."},{"ch":2,"topic":"inverse function","p":30,"sc":6,"t":"لو <span class=\"m\">f(x) = 2x + 3</span>، فالـ <span class=\"m\">inverse</span> <span class=\"m\">f⁻¹(x)</span> = ؟","o":["(x − 3)/2","(x + 3)/2","2x − 3","1/(2x + 3)"],"a":0,"w":"y = 2x + 3 → 2x = y − 3 → x = (y − 3)/2، وبنبدّل الحرفين: f⁻¹(x) = (x − 3)/2."},{"ch":2,"topic":"range","p":15,"sc":7,"t":"الـ <span class=\"m\">range</span> بتاع <span class=\"m\">f(x) = x² + 4</span>؟","o":["[4, ∞[","ℝ","[0, ∞[","]−∞, 4]"],"a":0,"w":"x² ≥ 0 دايمًا، فـ x² + 4 ≥ 4. الـ range بيبدأ من 4."},{"ch":3,"topic":"limits at infinity","p":37,"sc":5,"t":"قيمة <span class=\"m\">lim(x→∞) (3x² + 5)/(2x² − x)</span>؟","o":["3/2","0","∞","1"],"a":0,"w":"اقسم البسط والمقام على x²: (3 + 5/x²)/(2 − 1/x). كل الحدود اللي فيها 1/x بتروح صفر، فالباقي 3/2. الدرجة فوق زي تحت، فالـ limit نسبة المعاملين."},{"ch":3,"topic":"0/0 by factoring","p":7,"sc":7,"t":"قيمة <span class=\"m\">lim(x→3) (x² − 9)/(x − 3)</span>؟","o":["6","0","3","∞"],"a":0,"w":"direct substitution بتدي 0/0. حلّل: (x − 3)(x + 3)/(x − 3) = x + 3، وبعدين عوّض: 3 + 3 = 6."},{"ch":3,"topic":"continuity","p":45,"sc":14,"t":"<span class=\"m\">f(x) = (x² − 4)/(x − 2)</span> عند <span class=\"m\">x = 2</span>: نوع الانكسار إيه؟","o":["removable discontinuity (فجوة)","jump discontinuity","infinite discontinuity","الدالة continuous عند 2"],"a":0,"w":"الـ limit موجود ويساوي 4، بس f(2) مش معرّفة. فجوة تنشال لو عرّفنا f(2) = 4، وده removable discontinuity."},{"ch":4,"topic":"chain rule","p":29,"sc":10,"t":"مشتقة <span class=\"m\">y = (3x + 1)⁵</span>؟","o":["15(3x + 1)⁴","5(3x + 1)⁴","15(3x + 1)⁵","3(3x + 1)⁴"],"a":0,"w":"chain rule: 5(3x + 1)⁴ × مشتقة الداخل 3 = 15(3x + 1)⁴."},{"ch":4,"topic":"implicit differentiation","p":0,"sc":14,"t":"لو <span class=\"m\">x² + y² = 25</span>، فالـ <span class=\"m\">dy/dx</span> = ؟","o":["−x/y","x/y","−2x","2y"],"a":0,"w":"اشتق الطرفين بالنسبة لـ x وy دالة في x: 2x + 2y·y′ = 0، فـ y′ = −x/y."},{"ch":4,"topic":"product rule","p":15,"sc":7,"t":"مشتقة <span class=\"m\">y = x² eˣ</span>؟","o":["eˣ(x² + 2x)","2x eˣ","x² eˣ","eˣ(x² − 2x)"],"a":0,"w":"(uv)′ = u′v + uv′: 2x·eˣ + x²·eˣ = eˣ(x² + 2x)."},{"ch":4,"topic":"derivative of ln","p":44,"sc":9,"t":"مشتقة <span class=\"m\">y = ln(5x)</span>؟","o":["1/x","5/x","1/(5x)","5 ln x"],"a":0,"w":"ln(5x) = ln 5 + ln x، ومشتقة الثابت صفر، فالباقي 1/x. وبالـ chain rule: (1/(5x))·5 = 1/x."},{"ch":4,"topic":"tangent slope","p":6,"sc":1,"t":"ميل الـ <span class=\"m\">tangent</span> للدالة <span class=\"m\">f(x) = x³ − 2x</span> عند <span class=\"m\">x = 1</span>؟","o":["1","3","−1","5"],"a":0,"w":"الميل هو المشتقة عند النقطة: f′(x) = 3x² − 2، فـ f′(1) = 3 − 2 = 1."},{"ch":5,"topic":"l'Hôpital's rule","p":0,"sc":2,"t":"قيمة <span class=\"m\">lim(x→0) (eˣ − 1 − x)/x²</span>؟","o":["1/2","1","0","∞"],"a":0,"w":"0/0. l'Hôpital مرة: (eˣ − 1)/(2x)، لسه 0/0. مرة تانية: eˣ/2، وبالتعويض 1/2."},{"ch":5,"topic":"first derivative test","p":36,"sc":13,"t":"<span class=\"m\">f(x) = x³ − 3x</span> عند <span class=\"m\">x = 1</span>: النقطة دي إيه؟","o":["local minimum","local maximum","inflection point","مش critical point خالص"],"a":0,"w":"f′(x) = 3x² − 3 = 0 عند x = ±1. عند x = 1 المشتقة بتتغير من سالب لموجب، فدي local minimum."},{"ch":5,"topic":"inflection point","p":28,"sc":14,"t":"<span class=\"m\">f(x) = x³ − 3x²</span>: نقطة الـ <span class=\"m\">inflection</span> عند؟","o":["x = 1","x = 0","x = 2","x = 3"],"a":0,"w":"f″(x) = 6x − 6 = 0 → x = 1. والتقعر بيتغير حوالينها، فدي inflection point."},{"ch":5,"topic":"increasing interval","p":19,"sc":12,"t":"<span class=\"m\">f(x) = x² − 4x</span> بتزيد (<span class=\"m\">increasing</span>) على أنهي interval؟","o":["]2, ∞[","]−∞, 2[","ℝ","[0, 4]"],"a":0,"w":"f′(x) = 2x − 4. الدالة بتزيد لما f′ &gt; 0 → x &gt; 2."},{"ch":5,"topic":"optimisation","p":48,"sc":20,"t":"مستطيل محيطه <span class=\"m\">20 cm</span>. أكبر مساحة ممكنة؟","o":["25 cm²","20 cm²","16 cm²","50 cm²"],"a":0,"w":"x + y = 10، فـ y = 10 − x. المساحة A = x(10 − x) = 10x − x². A′ = 10 − 2x = 0 → x = 5، وA = 25 cm² (مربع)."}];
+  var ESS = [{"ch":2,"sc":6,"marks":4,"tag":"مقالي 1","q":"الدالة <span class=\"m\">f(x) = (3x − 1)/(x + 2)</span>.<br>(أ) أوجد الـ <span class=\"m\">domain</span>. (ب) أوجد <span class=\"m\">f⁻¹(x)</span> بالخطوات. (ج) أثبت إن <span class=\"m\">f(f⁻¹(x)) = x</span>.","hint":"اكتب الخطوات كلها. الدرجات على الخطوات مش على الناتج بس.","steps":[{"p":1,"s":"الـ domain: المقام ما ينفعش يبقى صفر → x + 2 ≠ 0 → x ≠ −2. الـ domain = ℝ − {−2}."},{"p":1,"s":"اكتب y = (3x − 1)/(x + 2)، وبعدين اضرب الطرفين في (x + 2): y(x + 2) = 3x − 1 → yx + 2y = 3x − 1."},{"p":1,"s":"اجمع حدود x في ناحية: yx − 3x = −1 − 2y → x(y − 3) = −(1 + 2y) → x = (2y + 1)/(3 − y)."},{"p":1,"s":"بدّل الحرفين: <span class=\"m\">f⁻¹(x) = (2x + 1)/(3 − x)</span>، وx ≠ 3. التحقق: f(f⁻¹(x)) = [3(2x + 1)/(3 − x) − 1] ÷ [(2x + 1)/(3 − x) + 2] = (6x + 3 − 3 + x)/(2x + 1 + 6 − 2x) = 7x/7 = x ✓"}]},{"ch":4,"sc":14,"marks":7,"tag":"مقالي 2","q":"المنحنى <span class=\"m\">x² + xy + y² = 7</span>.<br>(أ) أوجد <span class=\"m\">dy/dx</span> بالـ <span class=\"m\">implicit differentiation</span>. (ب) أوجد معادلة الـ <span class=\"m\">tangent</span> عند النقطة <span class=\"m\">(1, 2)</span>.","hint":"y دالة في x، فكل حد فيه y محتاج chain rule، والحد xy محتاج product rule.","steps":[{"p":1,"s":"d/dx(x²) = 2x."},{"p":2,"s":"d/dx(xy) بالـ product rule = y + x·y′."},{"p":1,"s":"d/dx(y²) بالـ chain rule = 2y·y′."},{"p":1,"s":"نجمع: 2x + y + x·y′ + 2y·y′ = 0 → y′(x + 2y) = −(2x + y) → <span class=\"m\">y′ = −(2x + y)/(x + 2y)</span>."},{"p":1,"s":"عند (1, 2): y′ = −(2 + 2)/(1 + 4) = <span class=\"m\">−4/5</span>. (اتأكد إن النقطة على المنحنى: 1 + 2 + 4 = 7 ✓)"},{"p":1,"s":"الـ tangent: y − 2 = −4/5 (x − 1) → 5y − 10 = −4x + 4 → <span class=\"m\">4x + 5y = 14</span>."}]},{"ch":5,"sc":13,"marks":5,"tag":"مقالي 3","q":"<span class=\"m\">f(x) = x³ − 3x² − 9x + 5</span>.<br>(أ) أوجد الـ <span class=\"m\">critical points</span>. (ب) استخدم الـ <span class=\"m\">first derivative test</span> وحدد فترات التزايد والتناقص. (ج) أوجد الـ <span class=\"m\">local extrema</span> وقيمتها. (د) أوجد نقطة الـ <span class=\"m\">inflection</span> واتجاه التقعر.","hint":"اشتق، حلّل المشتقة، اعمل جدول إشارة، وبعدين المشتقة التانية للتقعر.","steps":[{"p":1,"s":"f′(x) = 3x² − 6x − 9 = 3(x² − 2x − 3) = 3(x − 3)(x + 1)."},{"p":1,"s":"f′(x) = 0 → <span class=\"m\">x = 3</span> و<span class=\"m\">x = −1</span> (الـ critical points)."},{"p":1,"s":"جدول الإشارة: f′ &gt; 0 على ]−∞, −1[ و]3, ∞[ (تزايد)، وf′ &lt; 0 على ]−1, 3[ (تناقص)."},{"p":1,"s":"local maximum عند x = −1: f(−1) = <span class=\"m\">10</span>، وlocal minimum عند x = 3: f(3) = <span class=\"m\">−22</span>."},{"p":1,"s":"f″(x) = 6x − 6 = 0 → <span class=\"m\">x = 1</span>، وf(1) = 1 − 3 − 9 + 5 = −6. التقعر لأسفل (concave down) قبل x = 1 ولأعلى (concave up) بعده، فنقطة الانعكاس (1, −6)."}]},{"ch":5,"sc":20,"marks":4,"bonus":1,"tag":"بونص","q":"نصف دايرة نصف قطرها <span class=\"m\">5</span>، ومستطيل قاعدته على القطر ورأسه على القوس.<br>(أ) اكتب المساحة <span class=\"m\">A(x)</span> بدلالة نصف القاعدة x. (ب) أوجد أكبر مساحة ممكنة. (ج) أثبت إنها أكبر مساحة.","hint":"فيثاغورس بيدي الارتفاع، والمساحة حاصل ضرب — اشتقها وقارن الإشارة حوالين النقطة الحرجة.","steps":[{"p":1,"s":"لو نصف القاعدة x، فالارتفاع y = √(25 − x²) من فيثاغورس، والمساحة <span class=\"m\">A(x) = 2x·√(25 − x²)</span>، و0 &lt; x &lt; 5."},{"p":1,"s":"بالـ product rule والـ chain rule: A′(x) = 2√(25 − x²) + 2x·(−x/√(25 − x²)) = (50 − 4x²)/√(25 − x²)."},{"p":1,"s":"A′(x) = 0 → 50 − 4x² = 0 → x² = 12.5 → x = 5/√2 ≈ 3.54، والارتفاع 5/√2، فالمساحة <span class=\"m\">A = 2·(5/√2)·(5/√2) = 25</span>."},{"p":1,"s":"الإثبات: A′ موجبة قبل x = 5/√2 وسالبة بعدها (أو A″ &lt; 0)، فدي قمة — والمستطيل اللي بيدي أكبر مساحة مربع ضلعه 5/√2."}]}];
+  var CH = [{"n":1,"ar":"الأساسيات الجبرية","en":"Algebra basics"},{"n":2,"ar":"الدوال","en":"Functions"},{"n":3,"ar":"النهايات والاتصال","en":"Limits & continuity"},{"n":4,"ar":"المشتقات","en":"Derivatives"},{"n":5,"ar":"تطبيقات المشتقة","en":"Applications"}];
+  var QMARK = 2, TOTAL = Q.length, MCMARKS = TOTAL * QMARK;
+  var ESSAYS = ESS.filter(function (e) { return !e.bonus; });
+  var BONUS = ESS.filter(function (e) { return e.bonus; });
+  var ESSTOTAL = ESSAYS.reduce(function (s, e) { return s + e.marks; }, 0);
+  var BONUST = BONUS.reduce(function (s, e) { return s + e.marks; }, 0);
+  var EKEY = 'mat101.expected.v1';
+  var LIMIT = 90 * 60;
+  var m = /[?&]mins=(\d+)/.exec(location.search); if (m) LIMIT = Math.max(1, parseInt(m[1], 10)) * 60;
+  var ms = /[?&]secs=(\d+)/.exec(location.search); if (ms) LIMIT = Math.max(3, parseInt(ms[1], 10));
+
+  var $ = function (s) { return document.querySelector(s); };
+  var order = [], ans = [], i = 0, ei = 0, left = LIMIT, tick = null, started = 0, done = false, phase = 'mcq';
+  var self = ESS.map(function () { return -1; });
+
+  function shuffle(a) {
+    for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var t = a[k]; a[k] = a[j]; a[j] = t; }
+    return a;
+  }
+  function build() {
+    order = Q.map(function (q, k) { return { q: q, k: k, o: shuffle(q.o.map(function (_, x) { return x; })) }; });
+    ans = Q.map(function () { return -1; });
+  }
+  function fmt(s) { s = Math.max(0, s | 0); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
+  function answered() { return ans.filter(function (a) { return a >= 0; }).length; }
+
+  function paintQ() {
+    var it = order[i];
+    $('#qn').textContent = 'سؤال ' + (i + 1) + ' من ' + TOTAL;
+    $('#qbar').style.width = Math.round(i / TOTAL * 100) + '%';
+    $('#qtext').innerHTML = it.q.t;
+    $('#opts').innerHTML = it.o.map(function (orig, pos) {
+      var on = ans[i] === orig;
+      return '<button class="opt" type="button" data-o="' + orig + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="k">' + 'ABCD'[pos] + '</span><span class="v">' + it.q.o[orig] + '</span></button>';
+    }).join('');
+    [].forEach.call($('#opts').querySelectorAll('.opt'), function (b) {
+      b.onclick = function () {
+        ans[i] = +b.getAttribute('data-o');
+        [].forEach.call($('#opts').querySelectorAll('.opt'), function (x) {
+          x.setAttribute('aria-pressed', +x.getAttribute('data-o') === ans[i] ? 'true' : 'false');
+        });
+        $('#answered').textContent = answered() + ' / ' + TOTAL + ' اتجاوب';
+      };
+    });
+    $('#answered').textContent = answered() + ' / ' + TOTAL + ' اتجاوب';
+    $('#next').textContent = (i + 1 < TOTAL) ? 'التالي ←' : 'الأسئلة المقالية ←';
+  }
+
+  function paintE() {
+    var e = ESS[ei];
+    $('#etag').textContent = e.tag;
+    $('#emeta').textContent = e.marks + ' درجات';
+    $('#ecnt').textContent = 'من ' + ESS.length;
+    $('#eq').innerHTML = e.q;
+    $('#ehint').textContent = e.hint;
+    $('#enext').textContent = (ei + 1 < ESS.length) ? 'السؤال المقالي التالي ←' : 'سلّم الامتحان ✓';
+  }
+
+  function start() {
+    build(); i = 0; ei = 0; phase = 'mcq'; done = false; left = LIMIT; started = Date.now();
+    self = ESS.map(function () { return -1; });
+    $('#intro').hidden = true; $('#result').classList.remove('show');
+    $('#ecard').hidden = true; $('#qcard').hidden = false;
+    $('#timer').classList.add('on'); $('#timer').classList.remove('warn');
+    $('#tleft').textContent = fmt(left);
+    paintQ();
+    clearInterval(tick);
+    tick = setInterval(function () {
+      left--;
+      $('#tleft').textContent = fmt(left);
+      if (left <= 120) $('#timer').classList.add('warn');
+      if (left <= 0) { clearInterval(tick); finish(true); }
+    }, 1000);
+  }
+
+  function finish(auto) {
+    if (done) return;
+    done = true;
+    clearInterval(tick);
+    var used = Math.min(LIMIT, Math.round((Date.now() - started) / 1000));
+    var per = {}, right = 0;
+    CH.forEach(function (c) { per[c.n] = { got: 0, of: 0 }; });
+    var wrong = [];
+    order.forEach(function (it, k) {
+      per[it.q.ch].of++;
+      if (ans[k] === it.q.a) { per[it.q.ch].got++; right++; }
+      else wrong.push({ it: it, k: k });
+    });
+
+    var MKEY = 'mat101.mistakes.v1', mm = {};
+    try { mm = JSON.parse(localStorage.getItem(MKEY) || '{}') || {}; } catch (e) { mm = {}; }
+    order.forEach(function (it, k) {
+      var q = it.q, key = 900 + (k + 1);
+      if (ans[k] === q.a) {
+        if (mm[q.ch]) { delete mm[q.ch][key]; if (!Object.keys(mm[q.ch]).length) delete mm[q.ch]; }
+        return;
+      }
+      mm[q.ch] = mm[q.ch] || {};
+      mm[q.ch][key] = { topic: q.topic, sc: q.sc, p: q.p || 0, t: Date.now() };
+    });
+    try { localStorage.setItem(MKEY, JSON.stringify(mm)); } catch (e) {}
+    try { localStorage.setItem(EKEY, JSON.stringify({ mc: right * QMARK, mcTotal: MCMARKS, used: used, at: Date.now() })); } catch (e) {}
+
+    $('#qcard').hidden = true; $('#ecard').hidden = true;
+    $('#timer').classList.remove('on');
+    $('#result').classList.add('show');
+    $('#rtitle').textContent = auto ? 'خلص الوقت — التصحيح' : 'النتيجة';
+    $('#rscore').textContent = right * QMARK;
+    $('#rof').textContent = 'من ' + MCMARKS + ' — ' + right + ' من ' + TOTAL + ' سؤال';
+    $('#rtime').textContent = 'الوقت: ' + fmt(used) + ' من ' + fmt(LIMIT);
+    $('#rpass').textContent = right >= 14 ? 'الاختياري تمام — راجع المقالي' : (right >= 9 ? 'نص ونص — راجع اللي تحت' : 'محتاج مراجعة للفصول اللي تحت');
+
+    $('#chapters').innerHTML = '<h3>تقسيم الفصول</h3>' + CH.map(function (c) {
+      var g = per[c.n];
+      return '<div class="crow"><span class="cn">' + ('0' + c.n) + '</span><span style="flex:none;min-width:9em">' + c.ar + '</span>' +
+        '<span class="bar"><i style="width:' + Math.round(g.got / g.of * 100) + '%"></i></span>' +
+        '<em dir="ltr">' + (g.got * QMARK) + '/' + (g.of * QMARK) + '</em></div>';
+    }).join('');
+
+    var box = $('#review');
+    if (!wrong.length) { box.innerHTML = '<h3>مفيش ولا غلطة في الاختياري 👌</h3>'; }
+    else {
+      box.innerHTML = '<h3>راجع إيه</h3><ul>' + wrong.map(function (w) {
+        var q = w.it.q;
+        return '<li><span class="n">' + ('0' + q.ch) + '</span><span>' + q.topic + '</span>' +
+          '<a href="chapter-' + q.ch + '.html#p' + q.sc + '">الشرح ←</a>' +
+          '<a href="problems-' + q.ch + '.html">المسائل ←</a></li>';
+      }).join('') + '</ul>';
+    }
+
+    $('#essays').innerHTML = '<h3>المقالي والبونص — نموذج الإجابة ودرجتك</h3>' + ESS.map(function (e, k) {
+      return '<div class="es">' + '<li style="display:block;background:none;border:0;padding:0">' +
+        '<span class="q">' + e.tag + ' · ' + e.marks + ' درجات</span>' + e.q + '</li>' +
+        e.steps.map(function (s) {
+          return '<li><span class="mk">' + s.p + '</span><span class="st">' + s.s + '</span></li>';
+        }).join('') +
+        '<li class="selfmark" style="background:none;border:0;padding:0;display:flex">' +
+          '<label for="sm' + k + '">درجتك في ' + e.tag + '</label>' +
+          '<input id="sm' + k + '" type="number" min="0" max="' + e.marks + '" step="0.5" inputmode="decimal" data-k="' + k + '">' +
+          '<em>من ' + e.marks + '</em></li></div>';
+    }).join('');
+
+    function recalc() {
+      var essayGot = 0, essayN = 0, bonusGot = 0, bonusN = 0;
+      ESS.forEach(function (e, k) {
+        var v = self[k];
+        if (v < 0) return;
+        if (e.bonus) { bonusGot += v; bonusN++; } else { essayGot += v; essayN++; }
+      });
+      var tot = right * QMARK + essayGot + bonusGot;
+      $('#tot').textContent = (essayN || bonusN) ? tot : right * QMARK;
+      $('#totparts').textContent = 'الاختياري ' + (right * QMARK) + ' / ' + MCMARKS +
+        ' · المقالي ' + essayGot + ' / ' + ESSTOTAL + (essayN < ESSAYS.length ? ' (فاضل ' + (ESSAYS.length - essayN) + ')' : '') +
+        ' · البونص ' + bonusGot + ' / ' + BONUST;
+    }
+    [].forEach.call(document.querySelectorAll('.selfmark input'), function (inp) {
+      inp.oninput = function () {
+        var k = +inp.getAttribute('data-k'), max = ESS[k].marks, v = parseFloat(inp.value);
+        if (isNaN(v)) { self[k] = -1; recalc(); return; }
+        v = Math.max(0, Math.min(max, v));
+        self[k] = v;
+        if (('' + v) !== inp.value) inp.value = v;
+        recalc();
+      };
+    });
+    recalc();
+    $('#result').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  $('#begin').onclick = start;
+  $('#next').onclick = function () {
+    if (i + 1 < TOTAL) { i++; paintQ(); }
+    else { phase = 'essay'; ei = 0; $('#qcard').hidden = true; $('#ecard').hidden = false; paintE(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  };
+  $('#prev').onclick = function () {
+    if (i > 0) { i--; paintQ(); }
+    else { phase = 'mcq'; $('#ecard').hidden = true; $('#qcard').hidden = false; i = TOTAL - 1; paintQ(); }
+  };
+  $('#enext').onclick = function () {
+    if (ei + 1 < ESS.length) { ei++; paintE(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    else finish(false);
+  };
+  $('#eprev').onclick = function () {
+    if (ei > 0) { ei--; paintE(); }
+    else { $('#ecard').hidden = true; $('#qcard').hidden = false; i = TOTAL - 1; paintQ(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  };
+  $('#again').onclick = function () { $('#result').classList.remove('show'); $('#intro').hidden = false; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  addEventListener('beforeunload', function (e) { if (!done && started) { e.preventDefault(); e.returnValue = ''; } });
+})();
+</script>
+<script src="gloss.js"></script>
+</body>
+</html>

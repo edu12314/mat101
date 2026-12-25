@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرياضيات · Eto.Edu — Mathematics</title>
+<script src="track.js"></script>
+<script src="search-index.js"></script>
+<script src="site-tools.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="description" content="الرياضيات في مكان واحد: كل كورس مشروح بصوت ومرئي، 250 مسألة محلولة، امتحانات، ورقة قوانين للطباعة، ورسم بياني تفاعلي.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eto.Edu">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://edu12314.github.io/mat101/">
+<meta property="og:title" content="الرياضيات · Eto.Edu">
+<meta property="og:description" content="كل كورسات الرياضيات في مكان واحد — شرح، مسائل محلولة، امتحانات، وورقة قوانين.">
+<meta property="og:image" content="https://edu12314.github.io/mat101/img/hero.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1200">
+<meta property="og:image:alt" content="معادلات مكتوبة بالطباشير على لوح خشب">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الرياضيات · Eto.Edu">
+<meta name="twitter:description" content="كل كورسات الرياضيات في مكان واحد.">
+<meta name="twitter:image" content="https://edu12314.github.io/mat101/img/hero.jpg">
+<style>
+
+:root{
+  --paper:#F6F3EC;--ink:#1C2430;--mute:#6B6558;--line:#E2DCCD;--hi:#2446D6;--card:#FFFDF8;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --edge:clamp(20px,4vw,48px);--gutter:clamp(16px,4vw,40px);--gap:clamp(14px,2.2vw,24px);--rise:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:var(--edge) var(--gutter) var(--s8)}
+.kicker{font:700 11.5px/1 Cairo;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.kicker .brand{color:var(--ink);font-weight:800;letter-spacing:.02em}
+h1{margin:var(--s3) 0 0;font-size:clamp(30px,5.2vw,58px);line-height:1.04;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h1 em{display:block;font:600 clamp(15px,2.2vw,21px)/1.3 Fraunces,Georgia,serif;font-style:normal;color:var(--mute);letter-spacing:0;margin-top:var(--s3);direction:ltr}
+.lede{max-width:31em;margin:var(--s4) 0 0;font-size:clamp(14px,1.7vw,17px);line-height:1.72;color:#4C4740;text-wrap:pretty}
+.stats{display:flex;gap:clamp(var(--s5),4vw,44px);flex-wrap:wrap;margin:var(--s6) 0 0;padding:var(--s4) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(22px,3vw,30px)/1 Cairo;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:var(--s1);font:600 12.5px/1 Cairo;color:var(--mute)}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--s7)}
+.big{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 24px 48px -34px rgba(28,36,48,.65);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.big:hover{transform:translateY(-2px);border-color:#C9BFAB;box-shadow:0 1px 0 rgba(28,36,48,.05),0 30px 56px -30px rgba(28,36,48,.58)}
+.big:focus-visible,.card:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.big .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#F1ECE0}
+.big .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.big .txt{padding:var(--s5) var(--s5) var(--s6)}
+.big h2{margin:0;font-size:clamp(20px,2.8vw,27px);font-weight:800}
+.big h2 span{display:block;font:600 14px/1.4 Fraunces,Georgia,serif;color:var(--mute);direction:ltr;margin-top:var(--s1)}
+.big p{margin:var(--s2) 0 0;font-size:13.5px;line-height:1.65;color:var(--mute);direction:ltr}
+.big .meta{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.big .sum{font:600 12.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
+.big .sum b{font-weight:800;color:var(--ink)}
+.big .chips{display:flex;gap:var(--s1);margin-inline-start:auto}
+.big .chip{font:700 10.5px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:var(--s1) var(--s2);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.big .go{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s4);font-weight:800;font-size:13.5px;color:var(--hi)}
+.big .go::after{content:"\2190";font-size:16px;transition:transform .18s ease}
+.big:hover .go::after{transform:translateX(-4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:var(--gap);margin-top:var(--s6)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 12px 30px -24px rgba(28,36,48,.6);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-2px);border-color:#C9BFAB;box-shadow:0 20px 44px -26px rgba(28,36,48,.6)}
+.card .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#F1ECE0}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3) var(--s4) var(--s4)}
+.card .r{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.card .r b{font:800 12.5px/1 Cairo;color:var(--hi);letter-spacing:.06em}
+.card .r em{font:600 11.5px/1 Cairo;font-style:normal;color:var(--mute);background:#F1EDE2;border-radius:999px;padding:var(--s1) var(--s2);font-variant-numeric:tabular-nums}
+.card .t{font-weight:800;font-size:15px;line-height:1.35}
+.card .e{font:600 12.5px/1.35 Fraunces,Georgia,serif;color:var(--mute);direction:ltr}
+.card .d{font-size:12.5px;line-height:1.5;color:var(--mute);direction:ltr;margin-top:var(--s1)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s6)}
+.back{font:700 12.5px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:var(--s2) var(--s4);background:#fff}
+.back:hover{border-color:#C9BFAB;color:var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:translateY(0)}}
+.big,.card{animation:rise .55s cubic-bezier(.2,.7,.3,1) backwards}
+.hero-cards>:nth-child(2){animation-delay:60ms}
+.grid>:nth-child(2){animation-delay:60ms}
+.grid>:nth-child(3){animation-delay:120ms}
+.grid>:nth-child(4){animation-delay:180ms}
+.grid>:nth-child(5){animation-delay:240ms}
+footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;justify-content:center;text-align:center;gap:var(--s3);flex-wrap:wrap}
+@media (max-width:720px){.hero-cards{grid-template-columns:1fr}.stats{gap:var(--s4)}.big .txt{padding:var(--s4) var(--s4) var(--s5)}}
+@media (prefers-reduced-motion:reduce){.big,.card{animation:none;transition:none}.big:hover,.card:hover{transform:none}.big .go::after{transition:none}}
+
+.hero{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(20px,4vw,56px);align-items:center;padding:var(--s6) 0 0}
+.hero .sub{display:inline-flex;align-items:center;gap:10px;font:800 11.5px/1 Cairo;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--mute)}
+.hero .sub b{color:var(--ink);letter-spacing:.02em}
+.hero h1{margin:var(--s4) 0 0;font:800 clamp(40px,7.4vw,80px)/0.98 Cairo;letter-spacing:-.03em}
+.hero h1 em{display:block;margin-top:6px;font:600 clamp(15px,2.2vw,23px)/1.25 Fraunces,Georgia,serif;
+  font-style:normal;color:var(--mute);letter-spacing:0;direction:ltr}
+.hero p{max-width:33em;margin:var(--s4) 0 0;font-size:clamp(14.5px,1.7vw,16.5px);line-height:1.8;color:#4C4740}
+html[data-theme="dark"] .hero p{color:#B9B3A7}
+.heroArt{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--paper);
+  box-shadow:0 30px 60px -40px rgba(28,36,48,.55)}
+.heroArt picture,.heroArt img{display:block;width:100%;height:auto}
+.heroArt img{aspect-ratio:4/3;object-fit:cover}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:var(--s5)}.heroArt{order:2}}
+.strip{display:flex;gap:var(--s5);flex-wrap:wrap;margin:var(--s6) 0 0;padding:var(--s4) 0;
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.strip div{display:grid;gap:2px}
+.strip b{font:800 clamp(20px,3vw,28px)/1 Cairo;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.strip span{font:700 11.5px/1 Cairo;color:var(--mute)}
+h2.sec{margin:var(--s7) 0 0;font:800 clamp(19px,2.6vw,25px)/1.2 Cairo;letter-spacing:-.01em;display:flex;align-items:baseline;gap:var(--s3)}
+h2.sec em{font:600 12px/1.3 Fraunces,Georgia,serif;color:var(--mute);font-style:normal;direction:ltr}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--s4);margin-top:var(--s4)}
+.cc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;
+  padding:clamp(18px,2.6vw,26px);text-decoration:none;color:inherit;position:relative;overflow:hidden;
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.cc.live:hover{transform:translateY(-3px);border-color:#C9BFAB;box-shadow:0 26px 50px -34px rgba(28,36,48,.6)}
+.cc .top{display:flex;align-items:flex-start;gap:var(--s3);position:relative;z-index:3}
+.cc .tag{font:800 10.5px/1 Cairo;letter-spacing:.1em;color:var(--hi);border:1px solid var(--line);border-radius:999px;padding:6px 10px}
+.cc .tag.soon{color:#7A5200;background:#FFF4D6;border-color:#EBD9A6}
+html[data-theme="dark"] .cc .tag{background:#1C2331;color:#B7C8FF;border-color:#2E3745}
+html[data-theme="dark"] .cc .tag.soon{background:#2A2416;color:#EBCE8A;border-color:#463B21}
+html[data-theme="dark"] .heroArt,html[data-theme="dark"] .cc .art{border-color:#2B313B}
+html[data-theme="dark"] .heroArt img{filter:brightness(.9) saturate(.95)}
+html[data-theme="dark"] .cc .art img{filter:brightness(.72) saturate(.9)}
+.cc .art{margin:calc(var(--s3) * -1) calc(var(--s3) * -1) 0;border-radius:14px;overflow:hidden;background:var(--paper);position:relative;z-index:1}
+.cc .art picture{display:block}
+.cc .art img{display:block;width:100%;height:160px;object-fit:cover}
+.cc h3{margin:var(--s3) 0 0;font:800 clamp(22px,3.2vw,30px)/1.05 Cairo;letter-spacing:-.02em}
+.cc h3 em{display:block;margin-top:4px;font:600 12.5px/1.3 Fraunces,Georgia,serif;font-style:normal;color:var(--mute);direction:ltr}
+.cc p{margin:var(--s3) 0 0;font:600 13.5px/1.75 Cairo;color:var(--mute)}
+.cc .stats{display:flex;gap:var(--s4);flex-wrap:wrap;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.cc .stats div{display:grid;gap:2px}
+.cc .stats b{font:800 17px/1 Cairo;font-variant-numeric:tabular-nums}
+.cc .stats span{font:700 10.5px/1 Cairo;color:var(--mute)}
+.cc .chs{display:flex;flex-wrap:wrap;gap:6px;margin-top:var(--s3)}
+.cc .chs span{font:700 11px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
+.cc .go{margin-top:var(--s4);display:inline-flex;align-items:center;gap:8px;font:800 13px/1 Cairo;color:#fff;
+  background:var(--ink);border-radius:999px;padding:12px 18px;align-self:flex-start}
+.cc.live:hover .go{background:var(--hi)}
+.cc.locked{opacity:.72;filter:saturate(.5)}
+.cc.locked .go{background:none;color:var(--mute);border:1px dashed var(--line);cursor:not-allowed}
+.cc .note{margin-top:var(--s3);font:700 12px/1.6 Cairo;color:#7A5200;display:none}
+html[data-theme="dark"] .cc .note{color:#EBCE8A}
+.cc .note.on{display:block}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s3);margin-top:var(--s4)}
+.feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:var(--s4)}
+.feat img{display:block;width:34px;height:34px;margin-bottom:var(--s3)}
+.feat b{display:block;font:800 13.5px/1.4 Cairo}
+.feat span{display:block;margin-top:4px;font:600 12.5px/1.65 Cairo;color:var(--mute)}
+.close{margin-top:var(--s7);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
+  border-radius:24px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s5);align-items:center}
+.close h2{margin:0;font:800 clamp(22px,3.4vw,34px)/1.15 Cairo;letter-spacing:-.02em}
+.close p{margin:var(--s3) 0 0;max-width:30em;font:600 14px/1.75 Cairo;color:var(--mute)}
+.close .cta{display:flex;gap:var(--s3);flex-wrap:wrap;margin-top:var(--s4)}
+.close .cta a{font:800 13.5px/1 Cairo;border-radius:999px;padding:14px 20px;text-decoration:none}
+.close .cta a.p{background:var(--ink);color:#fff}
+.close .cta a.p:hover{background:var(--hi)}
+.close .cta a.s{color:var(--ink);border:1px solid var(--line)}
+.close .cta a.s:hover{border-color:#C9BFAB}
+.close .art img{display:block;width:100%;height:auto;max-height:190px;object-fit:contain;opacity:.9}
+@media (max-width:820px){.close{grid-template-columns:1fr}.close .art{order:-1}.close .art img{max-height:140px}}
+@media (max-width:560px){.hero h1{letter-spacing:-.02em}.strip{gap:var(--s4)}.cc .go{align-self:stretch;justify-content:center}}
+html[data-theme="dark"] .cc.live .go{color:#12151A}
+html[data-theme="dark"] .close .cta a.p{color:#12151A}
+@media (max-width:620px){.strip{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);column-gap:var(--s4)}
+.strip div:nth-child(5){grid-column:1/-1;padding-top:var(--s3);border-top:1px solid var(--line)}}
+@media print{.cc.locked,.feat,.close .art{display:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="sub"><b>Eto.Edu</b> · Mathematics</div>
+      <h1>الرياضيات<em>Mathematics — every course, in one place</em></h1>
+      <p>كل كورسات الرياضيات في مكان واحد: كل فصل مشروح بالصوت والصورة، ومسائل محلولة خطوة بخطوة، وامتحانات بتصحح نفسها، وورقة قوانين تطبعها وتاخدها معاك. ابدأ بـ Math 1، والباقي بييجي ورا بعضه.</p>
+    </div>
+    <figure class="heroArt"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" width="1600" height="1200" alt="معادلات مكتوبة بالطباشير على لوح خشب"></picture></figure>
+  </header>
+
+  <div class="strip">
+    <div><b id="stCourses">1</b><span>كورس مفتوح</span></div>
+    <div><b id="stChapters">5</b><span>فصول</span></div>
+    <div><b id="stScenes">80</b><span>مشهد بصوت</span></div>
+    <div><b id="stProblems">250</b><span>مسألة محلولة</span></div>
+    <div><b id="stHours">2.3</b><span>ساعة صوت لكل مسار</span></div>
+  </div>
+
+  <h2 class="sec">الكورسات <em>Courses</em></h2>
+  <div class="grid" id="courses"></div>
+
+  <h2 class="sec">إيه اللي موجود على الموقع <em>What is here</em></h2>
+  <div class="feat">
+    <div><img src="assets/art/feat-narration.svg" width="34" height="34" alt=""><b>شرح صوتي بمسارين</b><span>كل مشهد بصوته وشرحه، تختار عربي أو لغات في أول مرة.</span></div>
+    <div><img src="assets/art/feat-problems.svg" width="34" height="34" alt=""><b>250 مسألة محلولة</b><span>خمسين مسألة لكل فصل، كل خطوة مشروحة لوحدها.</span></div>
+    <div><img src="assets/art/feat-exams.svg" width="34" height="34" alt=""><b>امتحانات وورقة متوقعة</b><span>50 سؤال اختياري على الفصول، امتحان 20 سؤال، وورقة متوقعة بنموذج إجابة.</span></div>
+    <div><img src="assets/art/feat-formulas.svg" width="34" height="34" alt=""><b>ورقة قوانين للطباعة</b><span>127 قانون مع مثال تحت كل قانون، جاهزة على A4.</span></div>
+    <div><img src="assets/art/feat-graph.svg" width="34" height="34" alt=""><b>رسم بياني تفاعلي</b><span>اكتب أي دالة، حرّك النقطة، وشوف المشتقة على نفس المحاور.</span></div>
+    <div><img src="assets/art/feat-offline.svg" width="34" height="34" alt=""><b>يشتغل أوفلاين</b><span>بعد أول زيارة الصفحات بتتخزن على جهازك، وتفضل شغالة من غير نت.</span></div>
+  </div>
+
+  <section class="close">
+    <div>
+      <h2>ابدأ من هنا</h2>
+      <p>افتح Math 1 وامشي على الفصول بالترتيب، أو لو الوقت ضايق، اعمل خطة على الوقت اللي فاضلك وهي تقولك تشوف إيه الأول وتحل إيه.</p>
+      <div class="cta">
+        <a class="p" href="math1.html">افتح Math 1 ←</a>
+        <a class="s" href="plan.html">خطة الليلة ←</a>
+        <a class="s" href="review.html">مراجعة سريعة ←</a>
+      </div>
+    </div>
+    <figure class="art"><img src="assets/art/course-1.svg" width="480" height="220" alt=""></figure>
+  </section>
+
+  <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
+</div>
+<script>
+/* add a course here and the grid follows — no markup to touch */
+var COURSES = [
+  {
+    id: 'math1', name: 'Math 1', ar: 'رياضيات 1', sub: 'MAT 101 · Calculus & algebra',
+    live: true, href: 'math1.html', art: {webp: 'img/course-1.webp', jpg: 'img/course-1.jpg', w: 800, h: 532, alt: 'ورقة فيها أرقام وحسابات'},
+    
+    desc: 'الأساسيات الجبرية، الدوال، النهايات والاتصال، المشتقات، وتطبيقات المشتقة.',
+    stats: [['5', 'فصول'], ['80', 'مشهد'], ['250', 'مسألة'], ['50', 'سؤال']],
+    chapters: ['الأساسيات الجبرية', 'الدوال', 'النهايات والاتصال', 'المشتقات', 'تطبيقات المشتقة']
+  },
+  {
+    id: 'math2', name: 'Math 2', ar: 'رياضيات 2', sub: 'MAT 102 · coming next term',
+    live: false, href: 'math2.html', tag: 'الترم التاني', art: {webp: 'img/course-2.webp', jpg: 'img/course-2.jpg', w: 800, h: 450, alt: 'ورق مربعات بخطوط رفيعة'},
+    
+    desc: 'التكامل والمتتابعات والمتسلسلات. الكورس ده لسه بيتجهز وهينزل الترم الجاي.',
+    stats: [], chapters: [],
+    note: 'Math 2 لسه مش مفتوح — بينزل الترم التاني إن شاء الله.'
+  }
+];
+
+(function () {
+  var el = document.getElementById('courses');
+  el.innerHTML = COURSES.map(function (c) {
+    var tag = c.live ? '<span class="tag">مفتوح</span>' : '<span class="tag soon">' + (c.tag || 'قريبًا') + '</span>';
+    var art = c.art ? '<div class="art"><picture><source srcset="' + c.art.webp + '" type="image/webp">' +
+      '<img src="' + c.art.jpg + '" width="' + c.art.w + '" height="' + c.art.h + '" alt="' + c.art.alt + '" loading="lazy"></picture></div>' : '';
+    var stats = c.stats.length ? '<div class="stats">' + c.stats.map(function (s) {
+      return '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>';
+    }).join('') + '</div>' : '';
+    var chs = c.chapters.length ? '<div class="chs">' + c.chapters.map(function (x) {
+      return '<span>' + x + '</span>';
+    }).join('') + '</div>' : '';
+    var go = c.live ? 'افتح الكورس ←' : 'لسه مش مفتوح';
+    if (c.live) {
+      return '<a class="cc live" href="' + c.href + '">' +
+        '<div class="top">' + tag + '</div>' + art +
+        '<h3>' + c.ar + '<em>' + c.name + ' · ' + c.sub + '</em></h3>' +
+        '<p>' + c.desc + '</p>' + stats + chs +
+        '<span class="go">' + go + '</span></a>';
+    }
+    return '<div class="cc locked">' +
+      '<div class="top">' + tag + '</div>' + art +
+      '<h3>' + c.ar + '<em>' + c.name + ' · ' + c.sub + '</em></h3>' +
+      '<p>' + c.desc + '</p>' +
+      '<button class="go" type="button" data-note="' + c.id + '">' + go + '</button>' +
+      '<div class="note" id="note-' + c.id + '">' + (c.note || 'قريبًا.') + '</div></div>';
+  }).join('');
+
+  [].forEach.call(el.querySelectorAll('button[data-note]'), function (b) {
+    b.onclick = function () {
+      var n = document.getElementById('note-' + b.getAttribute('data-note'));
+      if (n) n.classList.add('on');
+    };
+  });
+
+  document.getElementById('stCourses').textContent = COURSES.filter(function (c) { return c.live; }).length;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+/* Eto.Edu · MAT 101 — course search + dark mode. No backend. */
+(function () {
+  var TKEY = 'mat101.theme';
+
+  /* ------------------------------------------------------------------ theme */
+  var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  function stored() { try { return localStorage.getItem(TKEY); } catch (e) { return null; } }
+  function apply(t) {
+    if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    var b = document.getElementById('m101theme');
+    if (b) {
+      b.textContent = t === 'dark' ? '☀ نهاري' : '☾ ليلي';
+      b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+      b.title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
+    }
+  }
+  function current() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
+  apply(stored() || (mq && mq.matches ? 'dark' : 'light'));
+  if (mq && mq.addEventListener) {
+    mq.addEventListener('change', function (e) { if (!stored()) apply(e.matches ? 'dark' : 'light'); });
+  }
+
+  function css() {
+    if (document.getElementById('m101toolcss')) return;
+    var s = document.createElement('style');
+    s.id = 'm101toolcss';
+    s.appendChild(document.createTextNode([
+      'html{scrollbar-width:thin;scrollbar-color:#C9BFAB #F6F3EC}',
+      '::-webkit-scrollbar{width:11px;height:11px}',
+      '::-webkit-scrollbar-track{background:#F6F3EC}',
+      '::-webkit-scrollbar-thumb{background:#D6CCB8;border-radius:99px;border:3px solid #F6F3EC}',
+      '::-webkit-scrollbar-thumb:hover{background:#A89C84}',
+      '::-webkit-scrollbar-corner{background:#F6F3EC}',
+      'html[data-theme="dark"]{scrollbar-color:#3A414D #12151A}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-track{background:#12151A}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#333B47;border-color:#12151A}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#4C5563}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-corner{background:#12151A}',
+      'html[data-theme="dark"]{--paper:#12151A;--ink:#ECE8DF;--mute:#9A948A;--line:#2B313B;--card:#191E26;--hi:#8AA6FF}',
+      'html[data-theme="dark"] body{background:#12151A;color:#ECE8DF}',
+      'html[data-theme="dark"] .lede,html[data-theme="dark"] .course p,html[data-theme="dark"] .entry p{color:#B9B3A7}',
+      'html[data-theme="dark"] .sheet,html[data-theme="dark"] .card,html[data-theme="dark"] .prog,html[data-theme="dark"] .course,html[data-theme="dark"] .entry,html[data-theme="dark"] .quizban{background:#191E26;border-color:#2B313B}',
+      'html[data-theme="dark"] .opt,html[data-theme="dark"] .review li{background:#1E242D;border-color:#2B313B}',
+      'html[data-theme="dark"] .pbar,html[data-theme="dark"] .qtop .bar{background:#2B313B}',
+      'html[data-theme="dark"] .chip{background:#191E26;border-color:#2B313B;color:#B9B3A7}',
+      'html[data-theme="dark"] .chip[aria-pressed="true"]{background:#ECE8DF;border-color:#ECE8DF;color:#12151A}',
+      'html[data-theme="dark"] .btn{background:#ECE8DF;color:#12151A;border-color:#ECE8DF}',
+      'html[data-theme="dark"] .btn.ghost{background:none;color:#ECE8DF}',
+      'html[data-theme="dark"] .presume{background:#ECE8DF;color:#12151A}',
+      'html[data-theme="dark"] .printbtn,html[data-theme="dark"] .quizban .qgo:not(.ghost),html[data-theme="dark"] .next{color:#12151A}',
+      'html[data-theme="dark"] .quizban .qgo.ghost{color:#ECE8DF}',
+      'html[data-theme="dark"] .entry .shot img,html[data-theme="dark"] .course .shot img{filter:brightness(.85) saturate(.92)}',
+      'html[data-theme="dark"] .back{background:#191E26;border-color:#2B313B;color:#ECE8DF}',
+      'html[data-theme="dark"] .fb.ok{background:#12301F;color:#8FE0B4}',
+      'html[data-theme="dark"] .fb.no{background:#331B19;color:#F3A9A2}',
+      'html[data-theme="dark"] .opt.ok{background:#12301F;border-color:#2C6B4A}',
+      'html[data-theme="dark"] .opt.no{background:#331B19;border-color:#7A3B36}',
+      'html[data-theme="dark"] .stat b,html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#ECE8DF}',
+      '#m101theme{font:700 12px/1 Cairo,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:6px 11px;cursor:pointer;opacity:.8}',
+      '#m101theme:hover{opacity:1}',
+      '.find{position:relative;margin-top:var(--s6)}',
+      '.find input{width:100%;font:600 14.5px/1 Cairo,sans-serif;color:inherit;background:var(--card,#FFFDF8);border:1px solid var(--line,#E2DCDD);border-radius:14px;padding:14px 16px}',
+      'html[data-theme="dark"] .find input{background:#191E26;border-color:#2B313B}',
+      '.find input::placeholder{color:#9A948A}',
+      '.findres{margin-top:8px;background:var(--card,#FFFDF8);border:1px solid var(--line,#E2DCDD);border-radius:14px;overflow:hidden}',
+      'html[data-theme="dark"] .findres{background:#191E26;border-color:#2B313B}',
+      '.findres a{display:flex;align-items:center;gap:10px;padding:11px 14px;font:600 13.5px/1.4 Cairo,sans-serif;border-top:1px solid var(--line,#E2DCDD)}',
+      '.findres a:first-child{border-top:0}',
+      '.findres a:hover{background:rgba(36,70,214,.07)}',
+      '.findres .k{font:800 10.5px/1 Cairo,sans-serif;color:#6B6558;border:1px solid var(--line,#E2DCDD);border-radius:999px;padding:3px 7px;flex:none}',
+      '.findres .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}',
+      '.findres .e{font:600 11.5px/1 Fraunces,Georgia,serif;color:#8A8375;direction:ltr;flex:none}',
+      '.findres .none{padding:12px 14px;font:600 13px/1.4 Cairo,sans-serif;color:#6B6558}'
+    ].join('')));
+    (document.head || document.documentElement).appendChild(s);
+  }
+
+  /* ----------------------------------------------------------------- search */
+  function norm(s) {
+    return (s || '').toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .replace(/[ًٌٍَُِّْ]/g, '').trim();
+  }
+  function search(q) {
+    var idx = window.MAT101_INDEX || [], nq = norm(q), out = [];
+    if (!nq) return out;
+    for (var i = 0; i < idx.length; i++) {
+      var it = idx[i], a = norm(it.ar), b = norm(it.en);
+      var hit = a.indexOf(nq) >= 0 ? 1 : (b.indexOf(nq) >= 0 ? 2 : 0);
+      if (!hit && nq.length > 2 && a.indexOf(nq.slice(0, 3)) === 0) hit = 3;
+      if (hit) out.push({ it: it, s: hit * 10 + (it.k === 'ch' ? 0 : 1) });
+    }
+    out.sort(function (x, y) { return x.s - y.s; });
+    return out.slice(0, 8).map(function (x) { return x.it; });
+  }
+  function wire() {
+    var inp = document.getElementById('m101search'), box = document.getElementById('m101find');
+    if (!inp || !box) return;
+    var run = function () {
+      var q = inp.value.trim();
+      if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+      var res = search(q);
+      box.hidden = false;
+      if (!res.length) { box.innerHTML = '<div class="none">مفيش حاجة بالاسم ده. جرّب كلمة تانية زي «مشتقة» أو «limit».</div>'; return; }
+      box.innerHTML = res.map(function (r) {
+        var kind = r.k === 'ch' ? 'شرح' : 'مسألة';
+        return '<a href="' + r.p + '#p' + (r.i + 1) + '"><span class="k">' + kind + '</span>' +
+          '<span class="t">' + (r.ar || r.en) + '</span><span class="e">' + (r.en || '') + '</span></a>';
+      }).join('');
+    };
+    inp.addEventListener('input', run);
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { inp.value = ''; box.hidden = true; }
+      if (e.key === 'Enter') { var a = box.querySelector('a'); if (a) location.href = a.getAttribute('href'); }
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.find')) box.hidden = true;
+    });
+  }
+
+  function btn() {
+    if (document.getElementById('m101theme')) return;
+    var f = document.querySelector('footer');
+    if (!f) return;
+    var b = document.createElement('button');
+    b.id = 'm101theme';
+    b.type = 'button';
+    b.style.marginInlineStart = 'auto';
+    b.onclick = function () {
+      var t = current() === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(TKEY, t); } catch (e) {}
+      apply(t);
+    };
+    f.appendChild(b);
+    apply(current());
+  }
+
+  function boot() { css(); btn(); wire(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
