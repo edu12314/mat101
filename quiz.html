@@ -193,15 +193,16 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
   function answer(i){
     if(lock)return;lock=true;
     var q=Q[ci][qi],ok=i===q.a;
+    /* one source of truth: the correct option's position AFTER shuffling */
+    var rightPos=q._o?q._o.indexOf(q.a):q.a;
     var btns=$('#opts').querySelectorAll('.opt');
     [].forEach.call(btns,function(b,k){
       b.disabled=true;
-      if(k===q.a)b.classList.add('ok');
-      if(k===i&&!ok)b.classList.add('no');
+      if(+b.dataset.i===q.a)b.classList.add('ok');
+      if(+b.dataset.i===i&&!ok)b.classList.add('no');
     });
     var fb=$('#fb');
     fb.className='fb show '+(ok?'ok':'no');
-    var rightPos=q._o?q._o.indexOf(q.a):q.a;
     fb.innerHTML=(ok?'<b>صح.</b> ':'<b>غلط.</b> ') + q.w + (ok?'':' <br><b>الإجابة الصح: '+'ABCD'[rightPos]+'.</b>');
     done.push({i:qi,ok:ok,topic:q.topic,sc:q.sc});
     $('#next').className='next show';
