@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-title-key="pl.title">
 <head>
 <script src="ui.js"></script>
 <script src="cursor.js" defer></script>
+<script src="i18n.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>خطة الليلة · Mathematics — Eto.Edu</title>
@@ -229,8 +230,8 @@ html[data-theme="dark"] .pemp svg{color:#3A414D}
   <header class="head">
     <div>
       <div class="kicker"><b class="brand">Eto.Edu</b> · Mathematics</div>
-      <h1>خطة الليلة<em>What to do, in what order</em></h1>
-      <p class="lede">دخّل الوقت اللي فاضلك، والخطة تتظبط لوحدها: النهايات والمشتقات الأول، والجبر في الآخر — لأن ورقتك بتتقسم كده، وكل مشهد وراه مسألة على نفس الفكرة.</p>
+      <h1><span data-i18n="pl.h1">خطة الليلة</span><em>What to do, in what order</em></h1>
+      <p class="lede" data-i18n="pl.lede">دخّل الوقت اللي فاضلك، والخطة تتظبط لوحدها: النهايات والمشتقات الأول، والجبر في الآخر — لأن ورقتك بتتقسم كده، وكل مشهد وراه مسألة على نفس الفكرة.</p>
     </div>
     <div class="acts">
     </div>
@@ -238,15 +239,15 @@ html[data-theme="dark"] .pemp svg{color:#3A414D}
 
   <section class="card">
     <div class="pick" id="pick">
-      <button type="button" data-m="30">30 دقيقة</button>
-      <button type="button" data-m="60">ساعة</button>
-      <button type="button" data-m="120" aria-pressed="true">ساعتين</button>
-      <button type="button" data-m="180">3 ساعات</button>
-      <input id="custom" type="number" min="10" max="600" step="5" placeholder="وقت تاني">
-      <button type="button" class="go" id="go">اعمل الخطة</button>
+      <button type="button" data-m="30" data-i18n="pl.m30">30 دقيقة</button>
+      <button type="button" data-m="60" data-i18n="pl.m60">ساعة</button>
+      <button type="button" data-m="120" aria-pressed="true" data-i18n="pl.m120">ساعتين</button>
+      <button type="button" data-m="180" data-i18n="pl.m180">3 ساعات</button>
+      <input id="custom" type="number" min="10" max="600" step="5" placeholder="وقت تاني" data-i18n-ph="pl.ph">
+      <button type="button" class="go" id="go" data-i18n="pl.go">اعمل الخطة</button>
     </div>
-    <p class="note" id="note">الخطة بادئة بالنهايات وبعدها المشتقات وتطبيقاتها، والدوال والجبر في الآخر — وكل مشهد مشهد وراه مسألة على نفس الفكرة، والساعة بتبدأ من أول عنصر.</p>
-    <div class="psum" id="sum" hidden><b id="sumM">0</b><span>دقيقة مقسّمة على <em id="sumN">0</em> عنصر</span><span class="left" id="sumLeft"></span></div>
+    <p class="note" id="note" data-i18n="pl.note">الخطة بادئة بالنهايات وبعدها المشتقات وتطبيقاتها، والدوال والجبر في الآخر — وكل مشهد مشهد وراه مسألة على نفس الفكرة، والساعة بتبدأ من أول عنصر.</p>
+    <div class="psum" id="sum" hidden><b id="sumM">0</b><span><span data-i18n="pl.minWord">دقيقة</span> <span data-i18n="pl.split">مقسّمة على</span> <em id="sumN">0</em> <span data-i18n="pl.itemsWord">عنصر</span></span><span class="left" id="sumLeft"></span></div>
     <div id="out">
       <div class="pemp" id="pemp">
       <svg viewBox="0 0 220 140" role="img" aria-hidden="true" fill="none">
@@ -254,12 +255,12 @@ html[data-theme="dark"] .pemp svg{color:#3A414D}
         <path d="M110 70V42M110 70l20 14" stroke="#2446D6" stroke-width="2.8" stroke-linecap="round"/>
         <path d="M110 20v-6M160 70h6M110 120v6M60 70h-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
       </svg>
-      <div><b>لسه مفيش خطة</b><span>اختار الوقت اللي فاضلك فوق واضغط «اعمل الخطة»، وهتتقسم على مشاهد ومسائل بالترتيب.</span></div>
+      <div><b data-i18n="pl.empty.b">لسه مفيش خطة</b><span data-i18n="pl.empty.d">اختار الوقت اللي فاضلك فوق واضغط «اعمل الخطة»، وهتتقسم على مشاهد ومسائل بالترتيب.</span></div>
     </div>
     </div>
     <div class="acts" style="justify-content:flex-start;margin-top:var(--s4)">
-      <button class="pick go" id="again" type="button" hidden>خطة جديدة بوقت تاني</button>
-      <button class="pick" id="reset" type="button" hidden>امسح التقدم</button>
+      <button class="pick go" id="again" type="button" hidden data-i18n="pl.again">خطة جديدة بوقت تاني</button>
+      <button class="pick" id="reset" type="button" hidden data-i18n="pl.reset">امسح التقدم</button>
     </div>
   </section>
 
@@ -281,6 +282,22 @@ html[data-theme="dark"] .pemp svg{color:#3A414D}
   var PROB = 4;                                     /* minutes per problem, roughly */
 
   var $ = function (s) { return document.querySelector(s); };
+  /* the dictionary is authoritative, but a key that only exists in the English table must not
+     leak its own name into the Arabic page: fall back to the Arabic string in the call */
+  function L(k, fb) {
+    var d = window.M101I18N && window.M101I18N.dict;
+    var g = window.M101I18N && window.M101I18N.lang ? window.M101I18N.lang() : 'ar';
+    if (d && d[g] && d[g][k] != null) return d[g][k];
+    return fb;
+  }
+  function isEn() { return !!(window.M101I18N && window.M101I18N.lang && window.M101I18N.lang() === 'en'); }
+  /* the scene titles in DATA are Arabic only; search-index carries the English title of every
+     scene, so the plan can read English without a second copy of the course */
+  function sceneEn(ch, n) {
+    var idx = window.MAT101_INDEX || [], want = 'chapter-' + ch + '.html';
+    for (var i = 0; i < idx.length; i++) { if (idx[i].p === want && idx[i].i === n - 1 && idx[i].en) return idx[i].en; }
+    return '';
+  }
   var state = null;
 
   function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
@@ -340,21 +357,22 @@ html[data-theme="dark"] .pemp svg{color:#3A414D}
     if (!state) return;
     var out = $('#out'), lastCh = 0, html = '';
     state.items.forEach(function (it, i) {
-      if (it.ch !== lastCh) { html += '<div class="pch">الفصل ' + ('0' + it.ch) + ' · ' + DATA[it.ch].ar + '</div>'; lastCh = it.ch; }
+      var label = it.type === 'scene' ? (sceneEn(it.ch, it.n) || it.t) : L('pl.problem', 'مسألة {n}').replace('{n}', it.n);
+      if (it.ch !== lastCh) { html += '<div class="pch">' + L('pl.chapter', 'الفصل {n}').replace('{n}', ('0' + it.ch)) + ' · ' + (isEn() ? DATA[it.ch].en : DATA[it.ch].ar) + '</div>'; lastCh = it.ch; }
       var on = state.done[it.k] ? ' done' : '';
       html += '<div class="pitem' + on + '" data-k="' + it.k + '">' +
         '<span class="clock" dir="ltr">' + mmss(it.at) + '</span>' +
-        '<span class="kn">' + (it.type === 'scene' ? 'مشهد' : 'مسألة') + '</span>' +
-        '<a href="' + href(it) + '">' + it.t + '</a>' +
-        '<span class="mins">' + Math.round(it.m) + ' د</span>' +
-        '<input type="checkbox"' + (state.done[it.k] ? ' checked' : '') + ' aria-label="خلصت ' + it.t + '"></div>';
+        '<span class="kn">' + (it.type === 'scene' ? L('pl.sceneLabel', 'مشهد') : L('pl.problemLabel', 'مسألة')) + '</span>' +
+        '<a href="' + href(it) + '">' + label + '</a>' +
+        '<span class="mins">' + Math.round(it.m) + ' ' + L('pl.minShort', 'د') + '</span>' +
+        '<input type="checkbox"' + (state.done[it.k] ? ' checked' : '') + ' aria-label="' + L('pl.doneAria', 'خلصت {t}').replace('{t}', label) + '"></div>';
     });
     out.innerHTML = html;
     $('#sum').hidden = false;
     $('#sumM').textContent = state.mins;
     $('#sumN').textContent = state.items.length;
     var leftMin = state.items.reduce(function (s, it) { return s + (state.done[it.k] ? 0 : it.m); }, 0);
-    $('#sumLeft').textContent = 'فاضل ' + Math.round(leftMin) + ' دقيقة';
+    $('#sumLeft').textContent = L('pl.left', 'فاضل {n} دقيقة').replace('{n}', Math.round(leftMin));
     $('#again').hidden = false;
     $('#reset').hidden = false;
 
@@ -365,7 +383,7 @@ html[data-theme="dark"] .pemp svg{color:#3A414D}
         row.classList.toggle('done', !!state.done[k]);
         save(state);
         var left = state.items.reduce(function (s, it) { return s + (state.done[it.k] ? 0 : it.m); }, 0);
-        $('#sumLeft').textContent = 'فاضل ' + Math.round(left) + ' دقيقة';
+        $('#sumLeft').textContent = L('pl.left', 'فاضل {n} دقيقة').replace('{n}', Math.round(left));
       };
     });
   }
