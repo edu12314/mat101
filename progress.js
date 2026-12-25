@@ -76,6 +76,19 @@
       '.prog[data-mode="mini"] .presume{margin-top:var(--s3);padding:8px 13px;font-size:12px;background:none;color:var(--hi);border:1px solid var(--line)}',
       '.prog[data-mode="mini"] .presume:hover{background:none;border-color:var(--hi)}',
       '.prog[data-mode="mini"] .presume span{display:none}',
+      '.misses{margin-top:var(--s4);border:1px solid var(--line);background:var(--card);border-radius:20px;padding:clamp(18px,2.6vw,26px)}',
+      '.misses .ph{display:flex;align-items:baseline;gap:var(--s3);margin:0 0 var(--s3)}',
+      '.misses .ph b{font:800 15px/1 Cairo}',
+      '.misses .ph .pn{margin-inline-start:auto;font:600 12px/1 Cairo;color:var(--mute)}',
+      '.misses ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}',
+      '.misses li{display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap;font:600 13px/1.4 Cairo;border-top:1px solid var(--line);padding-top:6px}',
+      '.misses li:first-child{border-top:0;padding-top:0}',
+      '.misses .mn{font:800 11.5px/1 Cairo;color:var(--mute);flex:none;font-variant-numeric:tabular-nums}',
+      '.misses .mt{flex:1;min-width:0}',
+      '.misses a{font:800 12px/1 Cairo;color:var(--hi);flex:none}',
+      '.misses .mx{font:700 11.5px/1 Cairo;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 9px;cursor:pointer;flex:none}',
+      '.misses .mx:hover{color:var(--ink);border-color:#C9BFAB}',
+      'html[data-theme="dark"] .misses{background:#191E26;border-color:#2B313B}',
       '#m101resume{background:#2446D6;border-color:#2446D6}',
       '@media (max-width:700px){.prog{padding:var(--s4)}.presume{width:100%;justify-content:center}}',
       '@media (prefers-reduced-motion:reduce){.pbar i{transition:none}}'
@@ -212,9 +225,44 @@
 
   }
 
+  /* ------------------------------------------------ mistakes (phase 8) */
+  var MKEY = 'mat101.mistakes.v1';
+  function readM() { try { return JSON.parse(localStorage.getItem(MKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function clearMiss(c, p) {
+    var m = readM();
+    if (m[c]) { delete m[c][p]; if (!Object.keys(m[c]).length) delete m[c]; }
+    try { localStorage.setItem(MKEY, JSON.stringify(m)); } catch (e) {}
+    renderMisses();
+  }
+  function renderMisses() {
+    var el = document.getElementById('m101misses');
+    if (!el) return;
+    var m = readM(), rows = [];
+    for (var c = 1; c <= 5; c++) {
+      var o = m[c] || {};
+      Object.keys(o).map(Number).sort(function (a, b) { return a - b; }).forEach(function (p) {
+        rows.push({ c: c, p: p, topic: (o[p] || {}).topic || '' });
+      });
+    }
+    if (!rows.length) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    el.innerHTML = '<div class="ph"><b>اللي غلطت فيه</b><span class="pn">' + rows.length +
+      (rows.length === 1 ? ' مسألة' : ' مسائل') + '</span></div><ul>' +
+      rows.map(function (r) {
+        return '<li><span class="mn">' + ('0' + r.c) + ' · مسألة ' + r.p + '</span>' +
+          '<span class="mt">' + r.topic + '</span>' +
+          '<a href="problems-' + r.c + '.html#p' + r.p + '">افتح المسألة ←</a>' +
+          '<button type="button" class="mx" data-c="' + r.c + '" data-p="' + r.p + '">عرفتها ✓</button></li>';
+      }).join('') + '</ul>';
+    [].forEach.call(el.querySelectorAll('.mx'), function (b) {
+      b.onclick = function () { clearMiss(b.getAttribute('data-c'), b.getAttribute('data-p')); };
+    });
+  }
+
   function boot() {
     css();
     render();
+    renderMisses();
     track();
   }
   if (document.readyState === 'loading') {
