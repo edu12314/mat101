@@ -3,167 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAT 101 · الدوال والمشتقات — Mohamed Saad</title>
+<title>MAT 101 · الدوال والمشتقات</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --paper:#F6F3EC; --ink:#1C2430; --mute:#6B6558; --line:#E2DCCD;
-  --hi:#2446D6; --hi2:#1B33A8; --gold:#C8A24A; --card:#FFFDF8;
-}
+:root{--paper:#F6F3EC;--ink:#1C2430;--mute:#6B6558;--line:#E2DCCD;--hi:#2446D6;--card:#FFFDF8}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--paper);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:clamp(18px,4vw,54px) clamp(14px,4vw,40px) 64px}
-header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,34px)}
-.brand{display:flex;flex-direction:column;gap:6px}
-.brand .k{font:600 12px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.brand h1{margin:0;font-size:clamp(26px,4.4vw,44px);line-height:1.15;font-weight:800}
-.brand h1 span{display:block;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:.52em;color:var(--mute);letter-spacing:.01em;direction:ltr;margin-top:6px}
-.counts{display:flex;gap:10px;flex-wrap:wrap}
-.pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:13px;color:var(--mute)}
-.pill b{color:var(--ink)}
-section{margin-top:clamp(26px,4vw,46px)}
-.sechead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.sechead h2{margin:0;font-size:clamp(19px,2.6vw,26px);font-weight:800}
-.sechead .en{font-family:Fraunces,Georgia,serif;color:var(--mute);font-weight:600;font-size:clamp(13px,1.7vw,16px);direction:ltr}
-.sechead .line{flex:1;height:1px;background:var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:clamp(12px,2vw,20px)}
-.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 1px 0 rgba(28,36,48,.04),0 10px 26px -18px rgba(28,36,48,.5);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
-.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#CFC6B2;box-shadow:0 18px 40px -22px rgba(28,36,48,.55)}
-.shot{position:relative;display:block;aspect-ratio:16/9;background:#EAE5D8;overflow:hidden}
-.shot img{width:100%;height:100%;object-fit:cover;display:block}
-.shot .play{position:absolute;inset-inline-end:12px;bottom:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,253,248,.92);box-shadow:0 2px 10px rgba(0,0,0,.18)}
-.shot .play::after{content:"";position:absolute;inset-inline-start:13px;top:11px;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--ink)}
-.body{display:flex;flex-direction:column;gap:3px;padding:13px 15px 15px}
-.row1{display:flex;align-items:center;justify-content:space-between}
-.row1 b{font:800 13px/1 Cairo;color:var(--hi);letter-spacing:.04em}
-.row1 em{font:600 12px/1 Cairo;font-style:normal;color:var(--mute);background:#F1EDE2;border-radius:999px;padding:4px 9px}
-.t{font-weight:800;font-size:15px;line-height:1.35}
-.e{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:13px;color:var(--mute);direction:ltr}
-.d{font-size:12.5px;line-height:1.5;color:var(--mute);direction:ltr;margin-top:3px}
-footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){.card{transition:none}}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1160px;margin:0 auto;padding:clamp(20px,4vw,48px) clamp(16px,4vw,40px) 72px}
+.kicker{font:700 11.5px/1 Cairo;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+h1{margin:.35em 0 .12em;font-size:clamp(30px,5.2vw,58px);line-height:1.06;font-weight:800;letter-spacing:-.01em}
+h1 em{display:block;font:600 clamp(15px,2.2vw,21px)/1.3 Fraunces,Georgia,serif;font-style:normal;color:var(--mute);letter-spacing:0;margin-top:.5em;direction:ltr}
+.lede{max-width:52ch;margin:1.1em 0 0;font-size:clamp(14px,1.7vw,17px);line-height:1.7;color:#4C4740}
+.stats{display:flex;gap:clamp(18px,4vw,44px);flex-wrap:wrap;margin:clamp(22px,3.4vw,34px) 0 0;padding:clamp(14px,2vw,20px) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(22px,3vw,30px)/1 Cairo;letter-spacing:-.01em}
+.stat span{display:block;margin-top:5px;font:600 12.5px/1 Cairo;color:var(--mute)}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,2.4vw,26px);margin-top:clamp(26px,4vw,44px)}
+.big{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 24px 48px -34px rgba(28,36,48,.65);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.big:hover,.big:focus-visible{transform:translateY(-4px);border-color:#C9BFAB;box-shadow:0 30px 60px -32px rgba(28,36,48,.6)}
+.big .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#F1ECE0}
+.big .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.big .txt{padding:clamp(16px,2.2vw,24px)}
+.big h2{margin:0;font-size:clamp(20px,2.8vw,27px);font-weight:800}
+.big h2 span{display:block;font:600 14px/1.4 Fraunces,Georgia,serif;color:var(--mute);direction:ltr;margin-top:6px}
+.big p{margin:.7em 0 0;font-size:13.5px;line-height:1.65;color:var(--mute);direction:ltr}
+.big .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:800;font-size:13.5px;color:var(--hi)}
+.big .go::after{content:"→";font-size:16px;transition:transform .18s ease}
+.big:hover .go::after{transform:translateX(4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:clamp(14px,2vw,22px);margin-top:clamp(22px,3vw,34px)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 12px 30px -24px rgba(28,36,48,.6);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#C9BFAB;box-shadow:0 20px 44px -26px rgba(28,36,48,.6)}
+.card .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#F1ECE0}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{display:flex;flex-direction:column;gap:4px;padding:14px 16px 17px}
+.card .r{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card .r b{font:800 12.5px/1 Cairo;color:var(--hi);letter-spacing:.06em}
+.card .r em{font:600 11.5px/1 Cairo;font-style:normal;color:var(--mute);background:#F1EDE2;border-radius:999px;padding:4px 9px}
+.card .t{font-weight:800;font-size:15px;line-height:1.35}
+.card .e{font:600 12.5px/1.35 Fraunces,Georgia,serif;color:var(--mute);direction:ltr}
+.card .d{font-size:12.5px;line-height:1.5;color:var(--mute);direction:ltr;margin-top:2px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:clamp(18px,3vw,30px)}
+.back{font:700 12.5px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:9px 15px;background:#fff}
+.back:hover{border-color:#C9BFAB;color:var(--ink)}
+footer{margin-top:clamp(34px,5vw,64px);padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (max-width:720px){.hero-cards{grid-template-columns:1fr}.stats{gap:16px}}
+@media (prefers-reduced-motion:reduce){.big,.card{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <div class="brand">
-      <span class="k">MAT 101 · Dr. Malak M. Rizk</span>
-      <h1>الدوال والمشتقات<span>Functions &amp; derivatives, taught in full</span></h1>
-    </div>
-    <div class="counts">
-      <span class="pill"><b>5</b> فصول</span>
-      <span class="pill"><b>250</b> مسألة محلولة</span>
-      <span class="pill"><b>624</b> خطوة</span>
+  <header class="head">
+    <div>
+      <div class="kicker">MAT 101 · Dr. Malak M. Rizk</div>
+      <h1>الدوال والمشتقات<em>Functions &amp; derivatives, taught in full</em></h1>
+      <p class="lede" dir="rtl">الكورس كله، من أول تعريف الدالة لحد مسائل القيم العظمى. كل فصل مشروح سطر بسطر على السبورة، وكل مسألة محلولة بالصوت من أول خطوة لآخر خطوة.</p>
     </div>
   </header>
 
-  <section>
-    <div class="sechead"><h2>شرح</h2><span class="en">The five chapters</span><span class="line"></span></div>
-    <div class="grid">
-    <a class="card" href="chapter-1.html">
-      <span class="shot"><img src="thumbs/ch1.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>01</b><em>23:53</em></span>
-        <span class="t" dir="rtl">الفصل الأول · الدوال</span>
-        <span class="e" dir="ltr">Chapter 1 · Functions</span>
-        <span class="d" dir="ltr">What a function is, the line, the parabola, shifting and stretching, and the algebra of functions.</span>
-      </span>
-    </a>
-    <a class="card" href="chapter-2.html">
-      <span class="shot"><img src="thumbs/ch2.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>02</b><em>23:41</em></span>
-        <span class="t" dir="rtl">الفصل الثاني · الدوال بالتفصيل</span>
-        <span class="e" dir="ltr">Chapter 2 · Functions, in full</span>
-        <span class="d" dir="ltr">Domain and range, injective and inverse, graphs, trig and inverse trig, exponentials and logs, even and odd.</span>
-      </span>
-    </a>
-    <a class="card" href="chapter-3.html">
-      <span class="shot"><img src="thumbs/ch3.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>03</b><em>23:17</em></span>
-        <span class="t" dir="rtl">الفصل الثالث · النهايات والاتصال</span>
-        <span class="e" dir="ltr">Chapter 3 · Limits and continuity</span>
-        <span class="d" dir="ltr">Limits from the definition, the hole, one-sided limits, the five tools for 0/0, and continuity.</span>
-      </span>
-    </a>
-    <a class="card" href="chapter-4.html">
-      <span class="shot"><img src="thumbs/ch4.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>04</b><em>32:18</em></span>
-        <span class="t" dir="rtl">الفصل الرابع · المشتقات</span>
-        <span class="e" dir="ltr">Chapter 4 · Derivatives</span>
-        <span class="d" dir="ltr">The derivative from the limit, every rule derived before it is used, chain, implicit, inverse and hyperbolic.</span>
-      </span>
-    </a>
-    <a class="card" href="chapter-5.html">
-      <span class="shot"><img src="thumbs/ch5.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>05</b><em>36:44</em></span>
-        <span class="t" dir="rtl">الفصل الخامس · تطبيقات المشتقة</span>
-        <span class="e" dir="ltr">Chapter 5 · Applications of derivatives</span>
-        <span class="d" dir="ltr">l'Hôpital, tangents and normals, rates of change, shape of a curve, extrema and optimisation.</span>
-      </span>
-    </a>
-    </div>
-  </section>
+  <div class="stats">
+    <div class="stat"><b>5</b><span>فصول مشروحة</span></div>
+    <div class="stat"><b>250</b><span>مسألة محلولة</span></div>
+    <div class="stat"><b>624</b><span>خطوة مسجّلة</span></div>
+    <div class="stat"><b>3:57</b><span>ساعة شرح وحل</span></div>
+  </div>
 
-  <section>
-    <div class="sechead"><h2>حل</h2><span class="en">50 solved problems per chapter</span><span class="line"></span></div>
-    <div class="grid">
-    <a class="card" href="problems-1.html">
-      <span class="shot"><img src="thumbs/p1.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>01</b><em>25:42</em></span>
-        <span class="t" dir="rtl">حل 50 سؤال · الفصل الأول</span>
-        <span class="e" dir="ltr">50 solved problems · Chapter 1</span>
-        <span class="d" dir="ltr">Functions worked out loud, one line at a time.</span>
+  <div class="hero-cards">
+    <a class="big" href="explain.html">
+      <span class="shot"><img src="thumbs/home-explain.png" alt=""></span>
+      <span class="txt">
+        <h2>شرح<span>Five chapters, explained</span></h2>
+        <p>Every rule derived before it is used, on the board, one line at a time.</p>
+        <span class="go">افتح الشرح</span>
       </span>
     </a>
-    <a class="card" href="problems-2.html">
-      <span class="shot"><img src="thumbs/p2.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>02</b><em>22:05</em></span>
-        <span class="t" dir="rtl">حل 50 سؤال · الفصل الثاني</span>
-        <span class="e" dir="ltr">50 solved problems · Chapter 2</span>
-        <span class="d" dir="ltr">Domain, range, inverses, composition and graphs.</span>
+    <a class="big" href="solve.html">
+      <span class="shot"><img src="thumbs/home-solve.png" alt=""></span>
+      <span class="txt">
+        <h2>حل<span>250 problems, worked</span></h2>
+        <p>Fifty per chapter, each one solved out loud to the last line.</p>
+        <span class="go">افتح الحل</span>
       </span>
     </a>
-    <a class="card" href="problems-3.html">
-      <span class="shot"><img src="thumbs/p3.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>03</b><em>17:59</em></span>
-        <span class="t" dir="rtl">حل 50 سؤال · الفصل الثالث</span>
-        <span class="e" dir="ltr">50 solved problems · Chapter 3</span>
-        <span class="d" dir="ltr">Limits and continuity, every 0/0 tool in turn.</span>
-      </span>
-    </a>
-    <a class="card" href="problems-4.html">
-      <span class="shot"><img src="thumbs/p4.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>04</b><em>14:04</em></span>
-        <span class="t" dir="rtl">حل 50 سؤال · الفصل الرابع</span>
-        <span class="e" dir="ltr">50 solved problems · Chapter 4</span>
-        <span class="d" dir="ltr">Derivatives: power, product, quotient, chain, trig, exp, log, implicit.</span>
-      </span>
-    </a>
-    <a class="card" href="problems-5.html">
-      <span class="shot"><img src="thumbs/p5.png" alt="" loading="lazy"><span class="play"></span></span>
-      <span class="body">
-        <span class="row1"><b>05</b><em>17:25</em></span>
-        <span class="t" dir="rtl">حل 50 سؤال · الفصل الخامس</span>
-        <span class="e" dir="ltr">50 solved problems · Chapter 5</span>
-        <span class="d" dir="ltr">Tangents, rates, extrema, concavity, figures and optimisation.</span>
-      </span>
-    </a>
-    </div>
-  </section>
+  </div>
 
-  <footer><span dir="ltr">MAT 101 · the whole course, on one page</span><span dir="rtl">كل فصل مشروح سطر بسطر، وكل مسألة محلولة بالصوت</span></footer>
+  <footer><span dir="ltr">MAT 101 · the whole course</span><span dir="rtl">شرح وحل، خمس فصول، على صفحة واحدة</span></footer>
 </div>
-</body>
-</html>
+</body></html>
