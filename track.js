@@ -301,7 +301,9 @@
 
   function ready() {
     rewriteCourse();
+    labelSwitch();
     mountSwitch();
+    document.addEventListener('m101:lang', function () { labelSwitch(); rewriteCourse(); });
     probe();
     if (!document.getElementById('m101sw')) {
       var n = 0;
