@@ -174,7 +174,20 @@
     var b = document.getElementById('rmini');
     if (!b) return;
     var root = document.documentElement;
+    var moveT = null, pad = null;
     function set(mini, keep) {
+      var was = root.getAttribute('data-rail-mini') === '1';
+      if (mini !== was) {
+        /* freeze the inner layout at the width the rail settles at, so nothing
+           inside reflows while the column travels. --s4 is read once: touching
+           layout here would delay the frame the motion starts on. */
+        if (pad === null) pad = parseFloat(getComputedStyle(root).getPropertyValue('--s4')) || 16;
+        var full = window.innerWidth >= 900 ? 236 : Math.min(window.innerWidth * 0.84, 306);
+        root.style.setProperty('--railfreeze', Math.round(full - pad * 2) + 'px');
+        root.classList.add('rail-moving');
+        clearTimeout(moveT);
+        moveT = setTimeout(function () { root.classList.remove('rail-moving'); }, 290);
+      }
       if (mini) root.setAttribute('data-rail-mini', '1');
       else root.removeAttribute('data-rail-mini');
       b.setAttribute('aria-expanded', mini ? 'false' : 'true');
