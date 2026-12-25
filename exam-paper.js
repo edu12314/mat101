@@ -74,7 +74,7 @@
       <div class="charts">
         <div class="chart">
           <h4>f ′(x)</h4>
-          <div class="intervals"><span>$x<-2$</span><span>$-2<x<2$</span><span>$x>2$</span><span>$x=0$</span></div>
+          <div class="intervals"><span>$x&lt;-2$</span><span>$-2&lt;x&lt;2$</span><span>$x>2$</span><span>$x=0$</span></div>
           <div class="cells" id="sp">
             <button class="cell" type="button" data-v="" aria-label="Sign of f prime for x less than minus 2"></button>
             <button class="cell" type="button" data-v="" aria-label="Sign of f prime between minus 2 and 2"></button>
@@ -84,7 +84,7 @@
         </div>
         <div class="chart">
           <h4>f ″(x)</h4>
-          <div class="intervals"><span>$x<-1.414$</span><span>$-1.414<x<0$</span><span>$0<x<1.414$</span><span>$x>1.414$</span></div>
+          <div class="intervals"><span>$x&lt;-1.414$</span><span>$-1.414&lt;x&lt;0$</span><span>$0&lt;x&lt;1.414$</span><span>$x>1.414$</span></div>
           <div class="cells" id="sd">
             <button class="cell" type="button" data-v="" aria-label="Sign of f double prime, first interval"></button>
             <button class="cell" type="button" data-v="" aria-label="Sign of f double prime, second interval"></button>
