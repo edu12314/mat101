@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-title-key="qz.title">
 <head>
 <script src="ui.js"></script>
 <script src="cursor.js" defer></script>
+<script src="i18n.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>امتحن نفسك · Mathematics — Eto.Edu</title>
@@ -167,27 +168,27 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
   <header class="head">
     <div>
       <div class="kicker"><b class="brand">Eto.Edu</b> · Mathematics</div>
-      <h1>امتحن نفسك<em>Ten questions a chapter</em></h1>
-      <p class="lede">عشرة أسئلة على كل فصل، من نفس نوع مسائل الحل. تصحيح فوري، وفي الآخر قايمة بالظبط اللي تراجعه ولينك يوديك للمشهد اللي بيشرحه.</p>
+      <h1><span data-i18n="qz.h1">امتحن نفسك</span><em>Ten questions a chapter</em></h1>
+      <p class="lede" data-i18n="qz.lede">عشرة أسئلة على كل فصل، من نفس نوع مسائل الحل. تصحيح فوري، وفي الآخر قايمة بالظبط اللي تراجعه ولينك يوديك للمشهد اللي بيشرحه.</p>
     </div>
   </header>
 
   <div class="chips" id="chips"></div>
 
   <section class="card" id="qcard">
-    <div class="qtop"><span class="qn" id="qn">سؤال 1 من 10</span><span class="bar"><i id="qbar" style="width:0%"></i></span></div>
+    <div class="qtop"><span class="qn" id="qn" data-i18n="qz.qnStatic">سؤال 1 من 10</span><span class="bar"><i id="qbar" style="width:0%"></i></span></div>
     <p class="qtext" id="qtext"></p>
     <div class="opts" id="opts"></div>
     <div class="fb" id="fb"></div>
-    <button class="next" id="next" type="button">التالي ←</button>
+    <button class="next" id="next" type="button" data-i18n="qz.next">التالي ←</button>
   </section>
 
   <section class="card result" id="result">
-    <div class="qtop"><span class="qn" id="rtitle">خلاص، صححت</span></div>
-    <div class="score"><b id="rscore">0</b><span id="rof">من 10</span></div>
+    <div class="qtop"><span class="qn" id="rtitle" data-i18n="qz.done">خلاص، صححت</span></div>
+    <div class="score"><b id="rscore">0</b><span id="rof" data-i18n="qz.ofStatic">من 10</span></div>
     <div class="review" id="review"></div>
     <div class="acts">
-      <button class="btn" id="again" type="button">أعد الفصل ده</button>
+      <button class="btn" id="again" type="button" data-i18n="qz.again">أعد الفصل ده</button>
     </div>
   </section>
 
@@ -210,6 +211,11 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
   function writeM(o){try{localStorage.setItem(MKEY,JSON.stringify(o))}catch(e){}}
 
   var $=function(s){return document.querySelector(s)};
+  /* one data set, two languages: the Arabic fields are the source and the English ones are
+     the same question written in English, so a track change never swaps the answers around */
+  function L(k,fb){var d=window.M101I18N&&window.M101I18N.dict;var g=window.M101I18N&&window.M101I18N.lang?window.M101I18N.lang():'ar';if(d&&d[g]&&d[g][k]!=null)return d[g][k];return fb;}
+  function isEn(){return !!(window.M101I18N&&window.M101I18N.lang&&window.M101I18N.lang()==='en');}
+  function F(q,k){return (isEn()&&q[k+'e'])?q[k+'e']:q[k];}
   function shuffle(a){for(var k=a.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=a[k];a[k]=a[j];a[j]=t}return a}
   var ci=1, qi=0, done=[], lock=false;
   var chips=$('#chips');
@@ -218,7 +224,7 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
     chips.innerHTML=CH.map(function(c){
       var r=read()[c.n];
       var badge=r?('<s>'+r.score+'/'+r.total+'</s>'):'';
-      return '<button class="chip" type="button" data-c="'+c.n+'" aria-pressed="'+(c.n===ci)+'"><b>'+('0'+c.n)+'</b> '+c.ar+' '+badge+'</button>';
+      return '<button class="chip" type="button" data-c="'+c.n+'" aria-pressed="'+(c.n===ci)+'"><b>'+('0'+c.n)+'</b> '+L('c.math1.ch'+c.n,c.ar)+' '+badge+'</button>';
     }).join('');
     [].forEach.call(chips.querySelectorAll('.chip'),function(b){
       b.onclick=function(){ci=+b.dataset.c;start()};
@@ -235,14 +241,14 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
   function paint(){
     var q=Q[ci][qi];
     lock=false;
-    $('#qn').textContent='سؤال '+(qi+1)+' من '+Q[ci].length;
+    $('#qn').textContent=L('qz.qn','سؤال {a} من {b}').replace('{a}',qi+1).replace('{b}',Q[ci].length);
     $('#qbar').style.width=Math.round(qi/Q[ci].length*100)+'%';
-    $('#qtext').innerHTML=q.t.replace(/أو/g,'<span class="ar">أو</span>');
+    $('#qtext').innerHTML=F(q,'t').replace(/أو/g,'<span class="ar">أو</span>');
     $('#fb').className='fb';$('#fb').innerHTML='';
     $('#next').className='next';
     var order=(q._o=q._o||shuffle(q.o.map(function(_,k){return k})));
     $('#opts').innerHTML=order.map(function(orig,pos){
-      return '<button class="opt" type="button" data-i="'+orig+'"><span class="k">'+'ABCD'[pos]+'</span><span class="v">'+q.o[orig].replace(/أو/g,'<span class="ar">أو</span>')+'</span></button>';
+      return '<button class="opt" type="button" data-i="'+orig+'"><span class="k">'+'ABCD'[pos]+'</span><span class="v">'+F(q,'o')[orig].replace(/أو/g,'<span class="ar">أو</span>')+'</span></button>';
     }).join('');
     [].forEach.call($('#opts').querySelectorAll('.opt'),function(b){
       b.onclick=function(){answer(+b.dataset.i)};
@@ -262,10 +268,10 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
     });
     var fb=$('#fb');
     fb.className='fb show '+(ok?'ok':'no');
-    fb.innerHTML=(ok?'<b>صح.</b> ':'<b>غلط.</b> ') + q.w + (ok?'':' <br><b>الإجابة الصح: '+'ABCD'[rightPos]+'.</b>');
+    fb.innerHTML=(ok?'<b>'+L('qz.right','صح.')+'</b> ':'<b>'+L('qz.wrong','غلط.')+'</b> ') + F(q,'w') + (ok?'':' <br><b>'+L('qz.answerIs','الإجابة الصح: ')+'ABCD'[rightPos]+'.</b>');
     done.push({i:qi,ok:ok,topic:q.topic,sc:q.sc});
     $('#next').className='next show';
-    $('#next').textContent=(qi+1<Q[ci].length)?'التالي ←':'النتيجة ←';
+    $('#next').textContent=(qi+1<Q[ci].length)?L('qz.next','التالي ←'):L('qz.finish','النتيجة ←');
     $('#next').focus({preventScroll:true});
   }
 
@@ -288,19 +294,19 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
 
     $('#qcard').style.display='none';
     $('#result').classList.add('show');
-    $('#rtitle').textContent='فصل '+('0'+ci)+' · '+CH[ci-1].ar;
+    $('#rtitle').textContent=L('qz.chapter','فصل {n}').replace('{n}',('0'+ci))+' · '+L('c.math1.ch'+ci,CH[ci-1].ar);
     $('#rscore').textContent=right;
-    $('#rof').textContent='من '+Q[ci].length;
+    $('#rof').textContent=L('qz.of','من {n}').replace('{n}',Q[ci].length);
     var box=$('#review');
     if(!wrong.length){
-      box.innerHTML='<h3>مفيش حاجة تراجعها في الفصل ده 👌</h3>';
+      box.innerHTML='<h3>'+L('qz.nothing','مفيش حاجة تراجعها في الفصل ده 👌')+'</h3>';
     }else{
-      box.innerHTML='<h3>راجع إيه</h3><ul>'+wrong.map(function(w){
+      box.innerHTML='<h3>'+L('qz.reviewWhat','راجع إيه')+'</h3><ul>'+wrong.map(function(w){
         var q=Q[ci][w.i];
         var pn=(PMAP[ci]||[])[w.i]||0;
         return '<li><span class="n">'+(w.i+1<10?'0':'')+(w.i+1)+'</span><span>'+w.topic+'</span>'+
-          '<a href="chapter-'+ci+'.html#p'+q.sc+'">الشرح ←</a>'+
-          (pn?'<a href="problems-'+ci+'.html#p'+pn+'">المسألة '+pn+' ←</a>':'')+'</li>';
+          '<a href="chapter-'+ci+'.html#p'+q.sc+'">'+L('qz.explain','الشرح ←')+'</a>'+
+          (pn?'<a href="problems-'+ci+'.html#p'+pn+'">'+L('qz.problem','المسألة {n} ←').replace('{n}',pn)+'</a>':'')+'</li>';
       }).join('')+'</ul>';
     }
     $('#result').scrollIntoView({block:'start',behavior:'smooth'});
