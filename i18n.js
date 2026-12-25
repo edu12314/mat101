@@ -270,7 +270,147 @@
       'misses.open': 'Open the problem →',
       'misses.known': 'I know it ✓',
       'misses.emptyB': 'Nothing wrong yet',
-      'misses.emptyD': 'The moment you miss a question in a quiz or an exam, the problem that teaches the same idea shows up here, and you can mark it as known once you have it.'
+      'misses.emptyD': 'The moment you miss a question in a quiz or an exam, the problem that teaches the same idea shows up here, and you can mark it as known once you have it.',
+      'm1.h1em': 'Functions and derivatives',
+      'm1.lede': 'Five chapters and 250 problems in them, in the order to work through: the explanation first, then the worked solutions, with the formula sheet open at the end.',
+      'm1.e1': 'Explained',
+      'm1.e1p': 'Every rule proved before you use it, line by line on the board.',
+      'm1.e1go': 'Open the lessons →',
+      'm1.e2': 'Worked',
+      'm1.e2p': 'Fifty problems a chapter, worked out loud down to the last line.',
+      'm1.e2go': 'Open the solutions →',
+      'm1.e3': 'Formula sheet',
+      'm1.e3p': 'Every formula from the five chapters on one sheet you can print and carry.',
+      'm1.e3go': 'Open the formula sheet →',
+      'm1.rev.b': 'Tonight\'s review',
+      'm1.rev.d': 'Six minutes a chapter, a plan for the time you have left, and a graph that shows you the derivative.',
+      'm1.rev.1': 'Quick review →',
+      'm1.rev.2': 'Tonight\'s plan →',
+      'm1.rev.3': 'Graph →',
+      'm1.exp.b': 'Tomorrow\'s predicted paper',
+      'm1.exp.d': '17 multiple-choice plus 3 written questions, with a model answer and marks for every step, laid out the way tomorrow\'s paper will be.',
+      'm1.exp.1': 'Start the predicted paper →',
+      'm1.tst.b': 'Test yourself',
+      'm1.tst.d': 'A 20-question, 30-minute mock marked at the end, or 10 questions on a single chapter marked as you go.',
+      'm1.tst.1': 'Mock exam →',
+      'm1.tst.2': 'Quiz yourself →',
+      'm1.searchPh': 'Search the course: derivative, limit, problem 12…',
+      'm1.searchAria': 'Search the course',
+      'm1.desc': 'Math 1: the five chapters explained, with 250 worked problems and every formula on one sheet.',
+      'hide.dup': '',
+      'ex.title': 'Lessons · Mathematics',
+      'ex.h1': 'Lessons',
+      'ex.lede': 'Five chapters, every rule proved before you use it, and every example taken to the last line on the board.',
+      'sv.title': 'Solutions · Mathematics',
+      'sv.h1': 'Solutions',
+      'sv.lede': 'Fifty problems a chapter, worked out loud step by step, with the right answer marked in the options.',
+      'of.title': 'Offline · Mathematics — Eto.Edu',
+      'of.h1': 'No connection',
+      'of.p': 'This page is not stored on your device. Any page you have opened before still works offline, and so do the scenes you have already listened to.',
+      'of.retry': 'Try again',
+      'pl.title': 'Tonight\'s plan · Mathematics',
+      'pl.h1': 'Tonight\'s plan',
+      'pl.lede': 'Put in the time you have and the plan builds itself: limits and derivatives first, algebra last, because that is how your paper is weighted, and every scene is followed by a problem on the same idea.',
+      'pl.m30': '30 min',
+      'pl.m60': '1 hour',
+      'pl.m120': '2 hours',
+      'pl.m180': '3 hours',
+      'pl.ph': 'another time',
+      'pl.go': 'Build the plan',
+      'pl.note': 'The plan starts with limits, then derivatives and their applications, with functions and algebra last. Every scene is followed by a problem on the same idea, and the clock starts at the first item.',
+      'pl.minWord': 'minutes',
+      'pl.split': 'split across',
+      'pl.itemsWord': 'items',
+      'pl.empty.b': 'No plan yet',
+      'pl.empty.d': 'Pick the time you have above and press Build the plan; it is split across scenes and problems in order.',
+      'pl.again': 'New plan with another time',
+      'pl.reset': 'Clear progress',
+      'pl.problem': 'Problem {n}',
+      'pl.sceneLabel': 'scene',
+      'pl.problemLabel': 'problem',
+      'pl.minShort': 'min',
+      'pl.doneAria': 'done: {t}',
+      'pl.chapter': 'Chapter {n}',
+      'pl.left': '{n} min left',
+      'gr.title': 'Graph · Mathematics',
+      'gr.h1': 'Graph',
+      'gr.lede': 'Type any function and it draws as you type. Drag the point along the curve to see the slope and the tangent, and switch the derivative on to see the two together.',
+      'gr.exprAria': 'The function',
+      'gr.deriv': 'Derivative f′',
+      'gr.reset': 'Reset view',
+      'gr.point': 'Point',
+      'gr.slope': 'Slope',
+      'gr.gnote': 'Drag the point itself and it runs along the curve; drag any empty space to pan, and the mouse wheel (or two fingers on a phone) zooms.',
+      'gr.side1h': 'The slope here is the derivative',
+      'gr.side1p': 'The slope above is f′(x) at the same point. When the point sits on a peak or a trough the slope is zero, and that is why f′(x) = 0 is the first step in any maxima and minima problem.',
+      'gr.side2h': 'How to type the function',
+      'gr.forpower': 'for a power',
+      'gr.formul': 'to multiply',
+      'gr.fordiv': 'to divide',
+      'gr.fns': 'Functions:',
+      'gr.consts': 'Constants:',
+      'gr.and': 'and',
+      'gr.eg': 'Example:',
+      'gr.side3h': 'Cases that trip any plotter',
+      'gr.case1': 'At an asymptote like',
+      'gr.case2': 'the line is not drawn across the jump, and a function that is undefined on part of its domain, like',
+      'gr.case3': 'is drawn only where it is defined.',
+      'gr.e.num': 'unknown number: ',
+      'gr.e.char': 'unknown character: ',
+      'gr.e.empty': 'the function is missing',
+      'gr.e.paren': 'unclosed bracket',
+      'gr.e.fnparen': 'the function ',
+      'gr.e.fnparen2': ' needs a bracket',
+      'gr.e.paren2': 'unclosed bracket after ',
+      'gr.e.unknown': 'not recognised: ',
+      'gr.e.place': 'a character in the wrong place',
+      'gr.e.extra': 'something extra at the end',
+      'gr.noSlope': 'no slope here (a corner)',
+      'gr.slopeHere': 'f′(x) at the same point',
+      'gr.undef': 'the function is not defined at this point',
+      'rv.title': 'Quick review · Mathematics',
+      'rv.h1': 'Quick review',
+      'rv.lede': 'Each chapter on one screen: the five key scenes one tap away, the formulas the exam needs, and three kinds of problem to expect. What you finish is marked in the progress bar.',
+      'rv.mins': '≈ 6 min',
+      'rv.scenes': 'The five key scenes',
+      'rv.types': 'Problems to expect',
+      'rv.laws': 'The formulas you need',
+      'rv.whole': 'Whole chapter →',
+      'rv.sheet': 'The sheet →',
+      'rv.problemWord': 'Problem',
+      'rv.chapterProblems': 'Chapter problems',
+      'rv.s13_03': '§1.4 · Exponents',
+      'rv.s14_04': '§1.5 · Algebraic identities',
+      'rv.s16_06': '§1.7 · Quadratic equations',
+      'rv.s19_09': '§1.8 · Nonlinear inequalities',
+      'rv.s112_12': '§1.9 · Absolute value inequalities',
+      'rv.s26_06': '§2.3 · The inverse function',
+      'rv.s27_07': '§2.3 · Finding the range',
+      'rv.s28_08': '§2.1–2.3 · Domain and range, worked',
+      'rv.s212_12': '§2.5 · Exponential and logarithmic functions',
+      'rv.s215_15': '§2.8–2.9 · Operations and composition',
+      'rv.s37_07': '§3.4 · The toolbox',
+      'rv.s38_08': '§3.4 · Worked: factor and cancel',
+      'rv.s310_10': '§3.4 · Worked: rationalizing',
+      'rv.s313_13': '§3.5 · Special limits',
+      'rv.s314_14': '§5.2 · Continuity at a point',
+      'rv.s45_05': '§4.1 · The derivative of xⁿ',
+      'rv.s46_06': '§4.2 · The basic rules',
+      'rv.s47_07': '§4.2 · Product and quotient',
+      'rv.s410_10': '§4.3 · The chain rule',
+      'rv.s414_14': '§4.6 · Implicit differentiation',
+      'rv.s52_02': '§5.1 · l\'Hôpital\'s rule',
+      'rv.s53_03': '§5.1 · Worked: (x³ − 27)/(x − 3)',
+      'rv.s513_13': '§5.3 · The first derivative test',
+      'rv.s517_17': '§5.4 · The second derivative test, and when to trust it',
+      'rv.s520_20': '§5.5 · Optimisation',
+      'rv.doneChapter': 'Chapter {n} done',
+      'fm.title': 'Formula sheet · Mathematics',
+      'fm.h1': 'Formula sheet',
+      'fm.lede': 'Every formula from the five chapters, in chapter order. One sheet to print on A4 and carry to the lecture or the exam.',
+      'fm.print': 'Print',
+      'fm.printhead': 'Formula sheet',
+      'fm.eg': 'Example',
     }
   };
 
@@ -299,12 +439,32 @@
         var v = t(el.getAttribute('data-i18n'));
         el.textContent = v;
         if (v === '') el.hidden = true;
+        /* an element marked .ar is laid out right-to-left by the page stylesheet; once it
+           carries English it has to run the other way, and only an inline style beats that rule */
+        if (v !== '' && el.classList && el.classList.contains('ar')) el.style.direction = 'ltr';
       });
       each('[data-i18n-aria]', function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
       each('[data-i18n-title]', function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
       each('[data-i18n-ph]', function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
       each('[data-i18n-alt]', function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
       each('[data-i18n-meta]', function (el) { el.setAttribute('content', t(el.getAttribute('data-i18n-meta'))); });
+      /* some headings carry their own English twin inside the element ("Arabic<span>English</span>").
+         Marked with data-en-twin, the element keeps the English and drops the Arabic. */
+      each('[data-en-twin]', function (el) {
+        var sp = el.querySelector('span'), v = '';
+        if (sp) v = sp.textContent;
+        else {
+          /* a label written "Arabic · English" carries its own English after the dot */
+          var t = el.textContent, k = t.lastIndexOf('·');
+          if (k >= 0) v = t.slice(k + 1);
+        }
+        v = (v || '').replace(/\s+/g, ' ').trim();
+        if (v) el.textContent = v;
+      });
+      /* the rail's step counter is painted by progress.js where that file is loaded; on the
+         pages without it the markup keeps the Arabic unit, so swap the unit here */
+      var pd = document.getElementById('rpd');
+      if (pd) pd.textContent = pd.textContent.replace(/\s*خطوة\s*$/, ' steps');
       if (document.title) document.title = t(h.getAttribute('data-title-key') || 'meta.title');
     }
     h.removeAttribute('data-i18n-pending');
