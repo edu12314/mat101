@@ -138,6 +138,8 @@ h1 em.ar{font:600 clamp(14px,1.9vw,17px)/1.45 Cairo;letter-spacing:0;color:var(-
 .quizban span{display:block;margin-top:var(--s1);font:600 12.5px/1.5 Cairo;color:var(--mute)}
 .quizban .qgo{margin-inline-start:auto;font:800 13px/1 Cairo;color:#fff;background:var(--ink);border-radius:999px;padding:12px 18px}
 .quizban .qgo:hover{background:var(--hi)}
+.quizban .qgo.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.quizban .qgo.ghost:hover{border-color:var(--hi);color:var(--hi)}
 .pill{font:700 10.5px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:var(--s1) var(--s2);margin-inline-start:auto}
 @media (max-width:860px){.entries{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.entries{grid-template-columns:1fr}.course{grid-template-columns:1fr}}
@@ -195,8 +197,9 @@ h1 em.ar{font:600 clamp(14px,1.9vw,17px)/1.45 Cairo;letter-spacing:0;color:var(-
   </div>
 
   <div class="quizban">
-    <div><b>امتحن نفسك</b><span>10 أسئلة على كل فصل، من نفس نوع مسائل الحل. تصحيح فوري، وفي الآخر قايمة اللي تراجعه.</span></div>
-    <a class="qgo" href="quiz.html">ابدأ الامتحان ←</a>
+    <div><b>امتحن نفسك</b><span>امتحان تجريبي: 20 سؤال في 30 دقيقة، تصحيح في الآخر. أو 10 أسئلة على فصل واحد بتصحيح فوري.</span></div>
+    <a class="qgo" href="exam.html">امتحان تجريبي ←</a>
+    <a class="qgo ghost" href="quiz.html">امتحن نفسك ←</a>
   </div>
 
   <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>

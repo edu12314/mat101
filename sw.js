@@ -57,8 +57,20 @@ function cacheFirst(req) {
   });
 }
 
-/* Audio: only served from cache when the bytes are actually there; Range requests are
-   answered from the cached copy, anything else goes to the network untouched. */
+/* One full copy of a file, fetched with CORS so the bytes are readable and can be
+   sliced for Range requests later. Runs in the background; playback never waits on it. */
+function prefetch(cache, url) {
+  return cache.match(url).then(function (have) {
+    if (have) return;
+    return fetch(url, { mode: 'cors', cache: 'no-store' }).then(function (r) {
+      if (r && r.status === 200 && r.type !== 'opaque') return cache.put(url, r.clone());
+    }).catch(function () {});
+  });
+}
+
+/* Audio: served from cache when the bytes are there; Range requests are sliced out of the
+   cached copy. The first time a file is asked for, the ranged response goes to the player
+   untouched and a full copy is fetched in the background for next time. */
 function audioFirst(req) {
   var url = req.url;
   return caches.open(AUDIO).then(function (c) {
@@ -68,6 +80,8 @@ function audioFirst(req) {
           if (res.status === 200 && res.type !== 'opaque') {
             var copy = res.clone();
             c.put(url, copy);
+          } else {
+            prefetch(c, url);
           }
           return res;
         });
