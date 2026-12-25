@@ -134,22 +134,27 @@
   }
 
   function btn() {
-    /* the rail carries the pill on every page that has one; only pages without a rail
-       need it built here. The label is painted by apply(), which boot() calls once the
-       DOM and the dictionary are both there. */
-    if (document.getElementById('m101theme')) return;
-    var f = document.querySelector('footer');
-    if (!f) return;
-    var b = document.createElement('button');
-    b.id = 'm101theme';
-    b.type = 'button';
-    b.style.marginInlineStart = 'auto';
-    b.onclick = function () {
-      var t = current() === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(TKEY, t); } catch (e) {}
-      apply(t);
-    };
-    f.appendChild(b);
+    /* the rail carries the pill on every page that has one, as static markup; pages
+       without a rail get one built here. Either way the click has to be wired here:
+       the static pill ships with no handler, which is why the toggle did nothing. */
+    var b = document.getElementById('m101theme');
+    if (!b) {
+      var f = document.querySelector('footer');
+      if (!f) return;
+      b = document.createElement('button');
+      b.id = 'm101theme';
+      b.type = 'button';
+      b.style.marginInlineStart = 'auto';
+      f.appendChild(b);
+    }
+    if (!b.getAttribute('data-bound')) {
+      b.setAttribute('data-bound', '1');
+      b.onclick = function () {
+        var t = current() === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem(TKEY, t); } catch (e) {}
+        apply(t);
+      };
+    }
     apply(current());
   }
 
