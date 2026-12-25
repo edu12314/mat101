@@ -191,11 +191,135 @@ html[data-theme="dark"] .close .cta a.p{color:#12151A}
 .strip div:nth-child(5){grid-column:1/-1;padding-top:var(--s3);border-top:1px solid var(--line)}}
 @media print{.cc.locked,.feat,.close .art{display:none}}
 
+
+/* ===== side rail (RTL) ================================================= */
+body{--railw:236px}
+.shell{display:grid;grid-template-columns:var(--railw) minmax(0,1fr);align-items:start}
+.rail{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--s4) var(--s5);
+  border-inline-end:1px solid var(--line);background:var(--paper)}
+.rail>*{flex:0 0 auto}
+html[data-theme="dark"] .rail{background:#0E1116}
+.rtop{display:flex;align-items:center;gap:var(--s2);justify-content:space-between}
+.mark{display:inline-flex;flex-direction:column;gap:3px;font:800 13px/1 Cairo;letter-spacing:.01em;color:var(--ink)}
+.mark span{font:700 9px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.tt{font:700 12px/1 Cairo,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;
+  padding:6px 11px;cursor:pointer;opacity:.8;white-space:nowrap}
+.tt:hover{opacity:1}
+.rnav{display:grid;gap:1px}
+.rnav a,.rnav button,.rnav .off{display:flex;align-items:center;gap:8px;width:100%;text-align:start;
+  font:700 12.5px/1.25 Cairo,sans-serif;color:var(--mute);background:none;border:0;border-radius:10px;
+  padding:7px 9px;cursor:pointer}
+.rnav a:hover,.rnav button:hover{background:rgba(28,36,48,.055);color:var(--ink)}
+.rnav a.on{background:rgba(36,70,214,.09);color:var(--hi)}
+.rnav .off{cursor:default;opacity:.72}
+.rnav .off i{font:700 10.5px/1 Cairo;font-style:normal;letter-spacing:.06em;border:1px solid var(--line);
+  border-radius:999px;padding:3px 6px;margin-inline-start:auto;color:var(--mute)}
+html[data-theme="dark"] .rnav a:hover,html[data-theme="dark"] .rnav button:hover{background:rgba(236,232,223,.07)}
+html[data-theme="dark"] .rnav a.on{background:rgba(138,166,255,.14)}
+.rsec{font:700 11px/1 Cairo;color:var(--mute);padding:0 9px}
+.rfind .find{margin:0}
+.rfind .find input{font-size:12.5px;padding:9px 11px;border-radius:11px}
+.rfind .findres a{font-size:12px;padding:8px 10px}
+.rfind .findres .e{display:none}
+.rc{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit}
+.rc:hover{border-color:#C9BFAB}
+.rc b{font:800 12.5px/1.25 Cairo}
+.rc em{font:600 10px/1.25 Cairo;font-style:normal;color:var(--mute);direction:rtl}
+.rbar{height:5px;border-radius:999px;background:#EDE7DA;overflow:hidden}
+.rbar i{display:block;height:100%;border-radius:999px;background:var(--hi);width:0;transition:width .4s ease}
+html[data-theme="dark"] .rbar{background:#2B313B}
+.rpc{display:flex;gap:6px;align-items:baseline;font:700 10.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
+.rpc b{font:800 11px/1 Cairo;color:var(--ink)}
+.rc.locked{opacity:.92}
+.tsw{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.tsw button{flex:1;font:700 11.5px/1 Cairo,sans-serif;padding:7px 0;border-radius:999px;border:0;background:none;
+  color:var(--mute);cursor:pointer}
+.tsw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+html[data-theme="dark"] .tsw button[aria-pressed="true"]{background:#ECE8DF;color:#12151A}
+.topbar{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s5)}
+.tbmark{display:none;flex-direction:column;gap:3px;font:800 13px/1 Cairo;color:var(--ink)}
+.tbmark span{font:700 9px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.tbbtns{display:flex;align-items:center;gap:var(--s2);margin-inline-start:auto}
+.menu{display:none;align-items:center;gap:6px;font:800 12px/1 Cairo,sans-serif;color:var(--ink);
+  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+.menu:hover{border-color:#C9BFAB}
+.menu:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.rscrim{position:fixed;inset:0;z-index:55;background:rgba(18,22,28,.44);opacity:0;pointer-events:none;
+  transition:opacity .22s ease}
+.rscrim.on{opacity:1;pointer-events:auto}
+@media (max-width:1100px){.hero{grid-template-columns:1fr;gap:var(--s5)}.heroArt{order:2}}
+@media (max-width:899px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:fixed;top:0;right:0;bottom:0;width:min(84vw,306px);height:100%;z-index:60;
+    transform:translateX(101%);transition:transform .24s cubic-bezier(.2,.7,.3,1);visibility:hidden;
+    border-inline-end:0;border-inline-start:1px solid var(--line);background:var(--paper);
+    box-shadow:-30px 0 70px -46px rgba(20,26,34,.8)}
+  html[data-theme="dark"] .rail{background:#171B22}
+  .rnav a,.rnav button,.rnav .off{padding:10px 9px}
+  body[data-rail="open"] .rail{transform:none;visibility:visible}
+  body[data-rail="open"]{overflow:hidden}
+  .tbmark{display:flex}
+  .menu{display:inline-flex}
+  .topbar{margin-bottom:var(--s4)}
+}
+@media (min-width:900px){.rscrim{display:none}}
+@media (prefers-reduced-motion:reduce){.rail{transition:none}.rscrim{transition:none}.rbar i{transition:none}}
+@media print{.rail,.rscrim,.menu,.tt,.topbar{display:none!important}.shell{display:block}}
 </style>
 <link rel="preload" as="image" href="img/hero-1.webp" type="image/webp">
 </head>
 <body>
-<div class="wrap">
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="التنقل السريع">
+    <div class="rtop">
+      <a class="mark" href="index.html">Eto.Edu<span>MAT 101</span></a>
+      <button class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي">☾ ليلي</button>
+    </div>
+    <nav class="rnav" aria-label="أقسام الموقع">
+      <a href="index.html" class="on" aria-current="page">الرئيسية</a>
+      <a href="math1.html">Math 1</a>
+      <span class="off" aria-disabled="true">Math 2 <i>قريبًا</i></span>
+      <a href="plan.html">خطة الليلة</a>
+      <a href="review.html">مراجعة سريعة</a>
+      <a href="formulas.html">ورقة القوانين</a>
+      <a href="graph.html">الرسم البياني</a>
+      <button type="button" id="rsearchbtn" aria-expanded="false" aria-controls="rfind">البحث</button>
+    </nav>
+    <div class="rfind" id="rfind" hidden>
+      <div class="find">
+        <input id="m101search" type="search" autocomplete="off" placeholder="ابحث: مشتقة، limit، مسألة 12…" aria-label="ابحث في الموقع">
+        <div class="findres" id="m101find" hidden></div>
+      </div>
+    </div>
+    <div class="rsec">الكورسات</div>
+    <a class="rc" href="math1.html">
+      <b>Math 1</b>
+      <em>رياضيات 1 · MAT 101</em>
+      <div class="rbar"><i id="rb1"></i></div>
+      <div class="rpc"><b id="rp1">0%</b><span id="rpd">0/330 خطوة</span></div>
+    </a>
+    <div class="rc locked">
+      <b>Math 2</b>
+      <em>رياضيات 2 · الترم التاني</em>
+      <div class="rbar"><i></i></div>
+      <div class="rpc"><span>لسه مش مفتوح</span></div>
+    </div>
+    <div class="rsec">مسار الشرح</div>
+    <div class="tsw" role="group" aria-label="مسار الشرح">
+      <button type="button" data-track="ar" aria-pressed="true">عربي</button>
+      <button type="button" data-track="lg" aria-pressed="false">لغات</button>
+    </div>
+  </aside>
+
+  <div class="wrap">
+    <div class="topbar">
+      <a class="tbmark" href="index.html">Eto.Edu<span>MAT 101</span></a>
+      <div class="tbbtns">
+        <button id="m101theme" class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي">☾ ليلي</button>
+        <button class="menu" id="railbtn" type="button" aria-expanded="false" aria-controls="rail">☰ القائمة</button>
+      </div>
+    </div>
   <header class="hero">
     <div>
       <div class="sub"><b>Eto.Edu</b> · Mathematics</div>
@@ -251,7 +375,9 @@ html[data-theme="dark"] .close .cta a.p{color:#12151A}
   </section>
 
   <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
+  </div>
 </div>
+<div class="rscrim" id="rscrim"></div>
 <script>
 /* add a course here and the grid follows — no markup to touch */
 var COURSES = [
@@ -391,6 +517,85 @@ var COURSES = [
   shown=target(); paint(shown);
   tick(); loop();
   if(reduce.addEventListener) reduce.addEventListener('change',function(){ loop(); });
+})();
+</script>
+<script>
+/* side rail: theme mirror, mobile drawer, progress, track switch, rail search.
+   progress is read from the same localStorage store progress.js writes (mat101.prog.v1):
+   80 scenes + 5x50 problems = 330 steps. Nothing leaves the device. */
+(function () {
+  var root = document.documentElement, TKEY = 'mat101.theme';
+  var btns = [].slice.call(document.querySelectorAll('[data-theme-btn]'));
+  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
+  function paint() {
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].textContent = isDark() ? '☀ نهاري' : '☾ ليلي';
+      btns[i].setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+      btns[i].title = isDark() ? 'Switch to light' : 'Switch to dark';
+    }
+  }
+  function toggle() {
+    var t = isDark() ? 'light' : 'dark';
+    if (t === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+    try { localStorage.setItem(TKEY, t); } catch (e) {}
+    paint();
+  }
+  for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', toggle);
+  paint();
+  if (window.MutationObserver) new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+
+  /* drawer under 900px */
+  var rail = document.getElementById('rail'), scrim = document.getElementById('rscrim'), btn = document.getElementById('railbtn');
+  function open(v) {
+    if (v) document.body.setAttribute('data-rail', 'open'); else document.body.removeAttribute('data-rail');
+    if (btn) btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if (scrim) scrim.classList.toggle('on', !!v);
+  }
+  if (btn) btn.addEventListener('click', function () { open(document.body.getAttribute('data-rail') !== 'open'); });
+  if (scrim) scrim.addEventListener('click', function () { open(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && document.body.getAttribute('data-rail') === 'open') { open(false); if (btn) btn.focus(); }
+  });
+  if (rail) rail.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 900) open(false); });
+
+  /* progress */
+  (function () {
+    var o = {};
+    try { o = JSON.parse(localStorage.getItem('mat101.prog.v1') || '{}') || {}; } catch (e) { o = {}; }
+    function cnt(k, n) { var b = ((o[k] || {})[n] || {}).s || {}; return Object.keys(b).length; }
+    var t = 0, TOTAL = 330;
+    for (var n = 1; n <= 5; n++) t += cnt('ch', n) + cnt('pr', n);
+    var p = Math.round(t / TOTAL * 100);
+    var bar = document.getElementById('rb1'), pc = document.getElementById('rp1'), pd = document.getElementById('rpd');
+    if (bar) bar.style.width = p + '%';
+    if (pc) pc.textContent = p + '%';
+    if (pd) pd.textContent = t + '/' + TOTAL + ' خطوة';
+  })();
+
+  /* track switch — same store track.js owns; a change reloads into that track */
+  var cur = null;
+  try { cur = localStorage.getItem('mat101.track'); } catch (e) {}
+  var chips = [].slice.call(document.querySelectorAll('[data-track]'));
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].setAttribute('aria-pressed', chips[c].getAttribute('data-track') === (cur || 'ar') ? 'true' : 'false');
+    chips[c].addEventListener('click', function () {
+      var v = this.getAttribute('data-track');
+      if (v === (cur || 'ar')) return;
+      if (window.MAT101Track && window.MAT101Track.set) window.MAT101Track.set(v);
+    });
+  }
+
+  /* rail search (site-tools.js wires #m101search / #m101find wherever they are) */
+  var sb = document.getElementById('rsearchbtn'), rf = document.getElementById('rfind');
+  if (sb && rf) {
+    sb.addEventListener('click', function () {
+      if (rf.hasAttribute('hidden')) {
+        rf.removeAttribute('hidden'); sb.setAttribute('aria-expanded', 'true');
+        var i = document.getElementById('m101search'); if (i) i.focus();
+      } else { rf.setAttribute('hidden', ''); sb.setAttribute('aria-expanded', 'false'); }
+    });
+  }
 })();
 </script>
 </body>
