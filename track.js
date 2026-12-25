@@ -23,7 +23,7 @@
     lg: {
       ch1: { base: 'https://edu12314.github.io/mat101-ch1-audio-lg/', ready: false },
       ch2: { base: 'https://edu12314.github.io/mat101-ch2-audio-lg/', ready: false },
-      ch3: { base: 'https://edu12314.github.io/mat101-ch3-audio-lg/', ready: false },
+      ch3: { base: 'https://edu12314.github.io/mat101-ch3-audio-lg/', ready: true },
       ch4: { base: 'https://edu12314.github.io/mat101-ch4-audio-lg/', ready: false },
       ch5: { base: 'https://edu12314.github.io/mat101-ch5-audio-lg/', ready: false }
     }
