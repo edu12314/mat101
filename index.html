@@ -5,30 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Eto.Edu · MAT 101 — الدوال والمشتقات</title>
 <script src="track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#F6F3EC">
-<meta name="description" content="خمسة فصول مشروحة على السبورة و250 مسألة محلولة بالصوت، خطوة بخطوة.">
+<meta name="description" content="كورس Math 1 كامل: خمسة فصول مشروحة على السبورة، وفيها 250 مسألة محلولة بالصوت، خطوة بخطوة.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eto.Edu">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://edu12314.github.io/mat101/">
 <meta property="og:title" content="Eto.Edu · MAT 101 — الدوال والمشتقات">
-<meta property="og:description" content="خمسة فصول مشروحة على السبورة و250 مسألة محلولة بالصوت، خطوة بخطوة.">
+<meta property="og:description" content="كورس Math 1 كامل: خمسة فصول مشروحة على السبورة، وفيها 250 مسألة محلولة بالصوت، خطوة بخطوة.">
 <meta property="og:image" content="https://edu12314.github.io/mat101/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Eto.Edu · MAT 101 — الدوال والمشتقات">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Eto.Edu · MAT 101 — الدوال والمشتقات">
-<meta name="twitter:description" content="خمسة فصول مشروحة على السبورة و250 مسألة محلولة بالصوت، خطوة بخطوة.">
+<meta name="twitter:description" content="كورس Math 1 كامل: خمسة فصول مشروحة على السبورة، وفيها 250 مسألة محلولة بالصوت، خطوة بخطوة.">
 <meta name="twitter:image" content="https://edu12314.github.io/mat101/share.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+
 <style>
+
 :root{
   --paper:#F6F3EC;--ink:#1C2430;--mute:#6B6558;--line:#E2DCCD;--hi:#2446D6;--card:#FFFDF8;
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
@@ -94,6 +96,45 @@ h1 em{display:block;font:600 clamp(15px,2.2vw,21px)/1.3 Fraunces,Georgia,serif;f
 footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;justify-content:center;text-align:center;gap:var(--s3);flex-wrap:wrap}
 @media (max-width:720px){.hero-cards{grid-template-columns:1fr}.stats{gap:var(--s4)}.big .txt{padding:var(--s4) var(--s4) var(--s5)}}
 @media (prefers-reduced-motion:reduce){.big,.card{animation:none;transition:none}.big:hover,.card:hover{transform:none}.big .go::after{transition:none}}
+
+.courses{margin-top:var(--s7)}
+.course{display:grid;grid-template-columns:1.02fr .98fr;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 24px 48px -34px rgba(28,36,48,.65);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.course:hover{transform:translateY(-2px);border-color:#C9BFAB;box-shadow:0 1px 0 rgba(28,36,48,.05),0 30px 56px -30px rgba(28,36,48,.58)}
+.course .shot{display:block;overflow:hidden;background:#F1ECE0;aspect-ratio:16/9}
+.course .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.course .txt{padding:clamp(20px,3.2vw,44px);display:flex;flex-direction:column;justify-content:center}
+.course .kick{font:700 11.5px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.course h2{margin:var(--s3) 0 0;font:800 clamp(28px,3.6vw,40px)/1.05 Cairo;letter-spacing:-.015em}
+.course h2 span{display:block;margin-top:var(--s2);font:600 clamp(15px,2vw,18px)/1.35 Cairo;color:var(--mute)}
+.course p{margin:var(--s4) 0 0;font-size:14.5px;line-height:1.7;color:#4C4740;max-width:34em}
+.course .meta{display:flex;align-items:center;gap:var(--s2);margin-top:var(--s5);padding-top:var(--s3);border-top:1px solid var(--line);font:600 12.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
+.course .meta b{font-weight:800;color:var(--ink)}
+.course .go{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s4);font-weight:800;font-size:14px;color:var(--hi)}
+.course .go::after{content:"\2190";font-size:16px;transition:transform .18s ease}
+.course:hover .go::after{transform:translateX(-4px)}
+.entries{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap);margin-top:var(--s7)}
+.entry{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 12px 30px -24px rgba(28,36,48,.6);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+a.entry:hover{transform:translateY(-2px);border-color:#C9BFAB;box-shadow:0 20px 44px -26px rgba(28,36,48,.6)}
+.entry .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#F1ECE0}
+.entry .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.entry .txt{padding:var(--s5);display:flex;flex-direction:column;flex:1}
+.entry h3{margin:0;font:800 clamp(19px,2.4vw,23px)/1.15 Cairo}
+.entry h3 span{display:block;margin-top:var(--s1);font:600 13px/1.4 Fraunces,Georgia,serif;color:var(--mute);direction:ltr}
+.entry p{margin:var(--s3) 0 0;font-size:13px;line-height:1.65;color:var(--mute)}
+.entry .meta{margin-top:auto;padding-top:var(--s3);font:600 12px/1 Cairo;color:var(--mute);display:flex;align-items:center;gap:var(--s2);font-variant-numeric:tabular-nums}
+.entry .go{margin-top:var(--s3);font-weight:800;font-size:13px;color:var(--hi)}
+h1 em.ar{font:600 clamp(14px,1.9vw,17px)/1.45 Cairo;letter-spacing:0;color:var(--mute);direction:rtl;margin-top:var(--s2)}
+.entry.soon{opacity:.74}
+.entry.soon .go{color:var(--mute)}
+.pill{font:700 10.5px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:var(--s1) var(--s2);margin-inline-start:auto}
+@media (max-width:860px){.entries{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.entries{grid-template-columns:1fr}.course{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.course,.entry{transition:none}.course:hover,a.entry:hover{transform:none}}
+
 </style>
 </head>
 <body>
@@ -102,7 +143,7 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
     <div>
       <div class="kicker"><b class="brand">Eto.Edu</b> · MAT 101</div>
       <h1>الدوال والمشتقات<em>Functions &amp; derivatives, taught in full</em></h1>
-      <p class="lede" dir="rtl">الكورس كله، من أول تعريف الدالة لحد مسائل القيم العظمى. كل فصل مشروح سطر بسطر على السبورة، وكل مسألة محلولة بالصوت من أول خطوة لآخر خطوة.</p>
+      <p class="lede">الكورس كله، من أول تعريف الدالة لحد مسائل القيم العظمى. كل فصل مشروح سطر بسطر على السبورة، وكل مسألة محلولة بالصوت من أول خطوة لآخر خطوة.</p>
     </div>
   </header>
 
@@ -113,33 +154,20 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
     <div class="stat"><b>3:57</b><span>ساعة شرح وحل</span></div>
   </div>
 
-  <div class="hero-cards">
-    <a class="big" href="explain.html">
-      <span class="shot"><img src="thumbs/home-explain.png" alt=""></span>
+  <div class="courses">
+    <a class="course" href="math1.html">
+      <span class="shot"><img src="thumbs/math1.png" alt="Math 1"></span>
       <div class="txt">
-        <h2>شرح<span>Five chapters, explained</span></h2>
-        <p>Every rule derived before it is used, on the board, one line at a time.</p>
-        <div class="meta" dir="ltr">
-          <span class="sum"><b>5</b> chapters · <b>2:20</b></span>
-          <span class="chips"><span class="chip">01</span><span class="chip">02</span><span class="chip">03</span><span class="chip">04</span><span class="chip">05</span></span>
-        </div>
-        <span class="go">افتح الشرح</span>
-      </div>
-    </a>
-    <a class="big" href="solve.html">
-      <span class="shot"><img src="thumbs/home-solve.png" alt=""></span>
-      <div class="txt">
-        <h2>حل<span>250 problems, worked</span></h2>
-        <p>Fifty per chapter, each one solved out loud to the last line.</p>
-        <div class="meta" dir="ltr">
-          <span class="sum"><b>250</b> problems · <b>1:37</b></span>
-          <span class="chips"><span class="chip">01</span><span class="chip">02</span><span class="chip">03</span><span class="chip">04</span><span class="chip">05</span></span>
-        </div>
-        <span class="go">افتح الحل</span>
+        <div class="kick">MAT 101 · خمسة فصول</div>
+        <h2>Math 1<span>الدوال والمشتقات</span></h2>
+        <p>كل المنهج في مكان واحد: خمسة فصول مشروحة على السبورة، وفيها 250 مسألة محلولة بالصوت، خطوة بخطوة.</p>
+        <div class="meta" dir="ltr"><span><b>5</b> chapters · <b>250</b> problems · <b>3:57</b></span></div>
+        <span class="go">افتح الكورس</span>
       </div>
     </a>
   </div>
 
   <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
 </div>
-</body></html>
+</body>
+</html>
