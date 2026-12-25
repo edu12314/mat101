@@ -352,5 +352,76 @@ Lesson(COURSE);
 (function(){addEventListener('load',function(){var sb=document.getElementById('scriptBox');if(sb){sb.hidden=false;setTimeout(function(){window.__fit&&window.__fit()},80)}})})();
 (function(){var m=/^#p(\d+)(?:s(\d+))?$/.exec(location.hash||'');if(!m)return;var p=+m[1]-1,k=m[2]?+m[2]-1:0;addEventListener('load',function(){var sc=COURSE.scenes[p];if(!sc||!sc.steps[k])return;setTimeout(function(){window.__seek&&window.__seek(p,sc.steps[k].t)},200)})})();
 </script>
+
+<style id="phoneFull">
+/* ---------- chrome at the bottom, board at the top ---------- */
+body.player{grid-template-rows:1fr auto auto auto!important}
+body>main{grid-row:1}
+body>#top{grid-row:2}
+body>header{grid-row:3}
+body>#ctl{grid-row:4}
+header{border-top:1px solid rgba(255,255,255,.08);border-bottom:0!important}
+#top{border-bottom:1px solid rgba(0,0,0,.15)}
+#ctl{border-top:1px solid rgba(255,255,255,.06)}
+@media (orientation:landscape) and (max-height:480px){
+  #ctl{padding:3px 10px;gap:4px}
+  #ctl .btn{font-size:11px;padding:3px 8px}
+  #ctl .ic{width:34px;height:34px}
+  #ctl .ic.big{width:40px;height:40px}
+  header{padding:3px 12px}
+  #ttl{font-size:13px}
+  #top{padding:2px 12px}
+}
+/* ---------- the turn-your-phone hint ---------- */
+#rot{position:fixed;inset-inline:0;bottom:1.1em;margin:0 auto;width:max-content;max-width:88vw;
+  padding:.6em 1.1em;border-radius:999px;background:rgba(20,26,36,.92);color:#fff;
+  font:600 15px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif;z-index:9999;
+  display:none;align-items:center;gap:.6em;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#rot.on{display:flex}
+#rot svg{flex:none}
+</style>
+<script>
+(function(){
+  if(window.__phoneFull) return; window.__phoneFull=1;
+  var hintShown=0;
+  function hint(){
+    if(hintShown++) return;
+    var d=document.createElement('div');
+    d.id='rot';
+    d.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M2 12a10 10 0 0 0 3 7"/><path d="M22 12a10 10 0 0 1-3 7"/></svg><span>لف الموبايل | Turn your phone</span>';
+    document.body.appendChild(d);
+    requestAnimationFrame(function(){ d.classList.add('on'); });
+    setTimeout(function(){ d.classList.remove('on'); }, 5200);
+  }
+  function lockLandscape(){
+    try{
+      if(screen.orientation && screen.orientation.lock){
+        screen.orientation.lock('landscape').catch(hint);
+      } else hint();
+    }catch(e){ hint(); }
+  }
+  function goFull(){
+    if(innerWidth>820) return;                 // phones and small tablets only
+    var el=document.documentElement;
+    var rq=el.requestFullscreen||el.webkitRequestFullscreen||el.msRequestFullscreen;
+    if(rq && !document.fullscreenElement && !document.webkitFullscreenElement){
+      try{
+        var p=rq.call(el);
+        if(p && p.then) p.then(lockLandscape).catch(hint);
+        else setTimeout(lockLandscape,120);
+      }catch(e){ hint(); }
+    } else lockLandscape();
+  }
+  /* the play gesture is the only place the browser will allow fullscreen */
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest && e.target.closest('#start,#bPlay');
+    if(t) goFull();
+  },true);
+  document.addEventListener('click',function(e){
+    var t=e.target.closest && e.target.closest('#start,#bPlay');
+    if(t) goFull();
+  },true);
+})();
+</script>
 </body>
 </html>
