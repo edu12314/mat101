@@ -423,5 +423,95 @@ header{border-top:1px solid rgba(255,255,255,.08);border-bottom:0!important}
   },true);
 })();
 </script>
+
+<style id="chrome2">
+/* the title row is gone: the board takes the remaining height in both orientations */
+body.player{grid-template-rows:1fr auto auto!important}
+body>header{display:none!important}
+#bHome{display:inline-flex;align-items:center;justify-content:center;order:-1}
+#bHome svg{width:20px;height:20px;display:block}
+#ctl{gap:6px}
+/* the script panel is an overlay, so opening it never squeezes the board */
+#scriptBox{position:absolute;inset-inline:0;bottom:0;z-index:6;max-height:52%;overflow:auto;
+  background:rgba(246,243,236,.98);border-top:1px solid var(--line);box-shadow:0 -10px 30px -18px rgba(28,36,48,.55)}
+@media (orientation:landscape) and (max-height:480px){#scriptBox{max-height:62%}}
+</style>
+<script>
+(function(){
+  if(window.__chrome2) return; window.__chrome2=1;
+  /* ---- Home as an icon inside the control row ---- */
+  function addHome(){
+    var ctl=document.getElementById('ctl');
+    if(!ctl || document.getElementById('bHome')) return;
+    var a=document.createElement('a');
+    a.id='bHome'; a.className='ic'; a.href='index.html'; a.title='Home'; a.setAttribute('aria-label','Home');
+    a.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg>';
+    ctl.insertBefore(a, ctl.firstChild);
+  }
+  /* ---- the script panel starts closed, and remembers the choice for the session ---- */
+  var wantOpen=false;
+  try{ wantOpen=sessionStorage.getItem('scriptOpen')==='1'; }catch(e){}
+  function box(){ return document.getElementById('scriptBox'); }
+  function force(state){
+    var b=box(); if(!b) return;
+    if(b.hidden===state){ b.hidden=!state; }
+    if(b.hidden===state) b.hidden=!state;
+    b.hidden=!state;
+    document.body.classList.toggle('scriptOpen', state);
+    try{ sessionStorage.setItem('scriptOpen', state?'1':'0'); }catch(e){}
+  }
+  function init(){
+    addHome();
+    var b=box();
+    if(!b) return;
+    if(!b.__watched){
+      b.__watched=1;
+      new MutationObserver(function(){
+        var open=!b.hidden;
+        document.body.classList.toggle('scriptOpen', open);
+        try{ sessionStorage.setItem('scriptOpen', open?'1':'0'); }catch(e){}
+      }).observe(b,{attributes:true,attributeFilter:['hidden']});
+    }
+    force(wantOpen);
+  }
+  [0,120,400,1200,2600].forEach(function(t){ setTimeout(init,t); });
+  document.addEventListener('pointerdown',function(e){
+    var t=e.target.closest && e.target.closest('#start,#bPlay');
+    if(t) setTimeout(function(){ force(sessionStorage && sessionStorage.getItem('scriptOpen')==='1'); },60);
+  },true);
+})();
+</script>
+
+<style id="bidi">
+/* One rule for Latin and symbolic runs inside Arabic: let each label take its
+   paragraph direction from its own first strong character, and isolate the
+   fragment so bidi cannot move a leading section sign or flip a bracket. */
+#chip,#ttl,.cap,#head,.head,.card .e,.card .d,.card .t,.label,.d,.e,.t{unicode-bidi:plaintext}
+#chip{text-align:start}
+bdi, .ltr-run{unicode-bidi:isolate;direction:ltr;display:inline-block}
+</style>
+<script>
+(function(){
+  if(window.__bidi) return; window.__bidi=1;
+  /* belt and braces: isolate any section-number run the moment it is written */
+  var RE=/§\s*\d+(?:\.\d+)*/g;
+  function fix(el){
+    if(!el || el.__bidiFixed) return;
+    var t=el.textContent||'';
+    if(!RE.test(t)) { el.__bidiFixed=1; return; }
+    RE.lastIndex=0;
+    el.innerHTML=t.replace(RE,function(m){ return '<bdi dir="ltr">'+m+'</bdi>'; });
+    el.__bidiFixed=1;
+  }
+  function pass(){
+    ['#chip','#ttl','#head','.cap'].forEach(function(s){
+      document.querySelectorAll(s).forEach(fix);
+    });
+  }
+  [0,150,500,1500,3000].forEach(function(t){ setTimeout(pass,t); });
+  var chip=document.getElementById('chip');
+  if(chip) new MutationObserver(pass).observe(chip,{childList:true,subtree:true,characterData:true});
+})();
+</script>
 </body>
 </html>
