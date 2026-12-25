@@ -38,6 +38,23 @@
 
   window.MAT101Progress = { read: read, total: total, TOTAL: TOTAL, CH: CH };
 
+  /* the rail's progress line is static markup on every page but the home one, so it kept
+     the Arabic fallback when the track was already English at load. Paint it from the
+     store and the dictionary, on boot and again whenever the language changes. */
+  function paintRail() {
+    var pd = document.getElementById('rpd');
+    if (!pd) return;
+    var o = read(), t = total(o), p = pct(t, TOTAL);
+    var pc = document.getElementById('rp1'), bar = document.getElementById('rb1');
+    if (pc) pc.textContent = p + '%';
+    if (bar) bar.style.width = p + '%';
+    pd.textContent = L('rail.steps', '{done}/{total} خطوة').replace('{done}', t).replace('{total}', TOTAL);
+  }
+  window.MAT101Progress.paintRail = paintRail;
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paintRail);
+  else paintRail();
+  document.addEventListener('m101:lang', paintRail);
+
   /* ---- capture every Audio the player builds (it never touches the DOM) ---- */
   var OA = window.Audio, made = [];
   if (OA) {
