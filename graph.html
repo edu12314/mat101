@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرسم البياني · MAT 101 — Eto.Edu</title>
+<script src="track.js"></script>
+<script src="search-index.js"></script>
+<script src="site-tools.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#F6F3EC">
+<meta name="description" content="ارسم أي دالة وشوفها بتتغير وانت بتكتب، حرّك نقطة على المنحنى وشوف الميل والمماس، واطلع المشتقة على نفس المحاور.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eto.Edu">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:url" content="https://edu12314.github.io/mat101/graph.html">
+<meta property="og:title" content="الرسم البياني · MAT 101 — Eto.Edu">
+<meta property="og:description" content="اكتب الدالة، شوف المنحنى، وحرّك النقطة على المنحنى — الميل والمماس والمشتقة قدامك.">
+<meta property="og:image" content="https://edu12314.github.io/mat101/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+
+:root{
+  --paper:#F6F3EC;--ink:#1C2430;--mute:#6B6558;--line:#E2DCCD;--hi:#2446D6;--card:#FFFDF8;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --edge:clamp(20px,4vw,48px);--gutter:clamp(16px,4vw,40px);--gap:clamp(14px,2.2vw,24px);--rise:10px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:Cairo,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:var(--edge) var(--gutter) var(--s8)}
+.kicker{font:700 11.5px/1 Cairo;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.kicker .brand{color:var(--ink);font-weight:800;letter-spacing:.02em}
+h1{margin:var(--s3) 0 0;font-size:clamp(30px,5.2vw,58px);line-height:1.04;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
+h1 em{display:block;font:600 clamp(15px,2.2vw,21px)/1.3 Fraunces,Georgia,serif;font-style:normal;color:var(--mute);letter-spacing:0;margin-top:var(--s3);direction:ltr}
+.lede{max-width:31em;margin:var(--s4) 0 0;font-size:clamp(14px,1.7vw,17px);line-height:1.72;color:#4C4740;text-wrap:pretty}
+.stats{display:flex;gap:clamp(var(--s5),4vw,44px);flex-wrap:wrap;margin:var(--s6) 0 0;padding:var(--s4) 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(22px,3vw,30px)/1 Cairo;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:var(--s1);font:600 12.5px/1 Cairo;color:var(--mute)}
+.hero-cards{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:var(--s7)}
+.big{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 24px 48px -34px rgba(28,36,48,.65);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.big:hover{transform:translateY(-2px);border-color:#C9BFAB;box-shadow:0 1px 0 rgba(28,36,48,.05),0 30px 56px -30px rgba(28,36,48,.58)}
+.big:focus-visible,.card:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.big .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#F1ECE0}
+.big .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.big .txt{padding:var(--s5) var(--s5) var(--s6)}
+.big h2{margin:0;font-size:clamp(20px,2.8vw,27px);font-weight:800}
+.big h2 span{display:block;font:600 14px/1.4 Fraunces,Georgia,serif;color:var(--mute);direction:ltr;margin-top:var(--s1)}
+.big p{margin:var(--s2) 0 0;font-size:13.5px;line-height:1.65;color:var(--mute);direction:ltr}
+.big .meta{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap;margin-top:var(--s4);padding-top:var(--s3);border-top:1px solid var(--line)}
+.big .sum{font:600 12.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
+.big .sum b{font-weight:800;color:var(--ink)}
+.big .chips{display:flex;gap:var(--s1);margin-inline-start:auto}
+.big .chip{font:700 10.5px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:var(--s1) var(--s2);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.big .go{display:inline-flex;align-items:center;gap:var(--s2);margin-top:var(--s4);font-weight:800;font-size:13.5px;color:var(--hi)}
+.big .go::after{content:"\2190";font-size:16px;transition:transform .18s ease}
+.big:hover .go::after{transform:translateX(-4px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(276px,1fr));gap:var(--gap);margin-top:var(--s6)}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 12px 30px -24px rgba(28,36,48,.6);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.card:hover{transform:translateY(-2px);border-color:#C9BFAB;box-shadow:0 20px 44px -26px rgba(28,36,48,.6)}
+.card .shot{display:block;aspect-ratio:16/9;overflow:hidden;background:#F1ECE0}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card .b{display:flex;flex-direction:column;gap:var(--s1);padding:var(--s3) var(--s4) var(--s4)}
+.card .r{display:flex;align-items:center;justify-content:space-between;gap:var(--s2)}
+.card .r b{font:800 12.5px/1 Cairo;color:var(--hi);letter-spacing:.06em}
+.card .r em{font:600 11.5px/1 Cairo;font-style:normal;color:var(--mute);background:#F1EDE2;border-radius:999px;padding:var(--s1) var(--s2);font-variant-numeric:tabular-nums}
+.card .t{font-weight:800;font-size:15px;line-height:1.35}
+.card .e{font:600 12.5px/1.35 Fraunces,Georgia,serif;color:var(--mute);direction:ltr}
+.card .d{font-size:12.5px;line-height:1.5;color:var(--mute);direction:ltr;margin-top:var(--s1)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s6)}
+.back{font:700 12.5px/1 Cairo;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:var(--s2) var(--s4);background:#fff}
+.back:hover{border-color:#C9BFAB;color:var(--ink)}
+@keyframes rise{from{opacity:0;transform:translateY(var(--rise))}to{opacity:1;transform:translateY(0)}}
+.big,.card{animation:rise .55s cubic-bezier(.2,.7,.3,1) backwards}
+.hero-cards>:nth-child(2){animation-delay:60ms}
+.grid>:nth-child(2){animation-delay:60ms}
+.grid>:nth-child(3){animation-delay:120ms}
+.grid>:nth-child(4){animation-delay:180ms}
+.grid>:nth-child(5){animation-delay:240ms}
+footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--line);color:var(--mute);font-size:12.5px;display:flex;justify-content:center;text-align:center;gap:var(--s3);flex-wrap:wrap}
+@media (max-width:720px){.hero-cards{grid-template-columns:1fr}.stats{gap:var(--s4)}.big .txt{padding:var(--s4) var(--s4) var(--s5)}}
+@media (prefers-reduced-motion:reduce){.big,.card{animation:none;transition:none}.big:hover,.card:hover{transform:none}.big .go::after{transition:none}}
+
+.gwrap{display:grid;grid-template-columns:1fr 300px;gap:var(--s4);margin-top:var(--s5);align-items:start}
+@media (max-width:900px){.gwrap{grid-template-columns:1fr}}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(14px,2.4vw,22px);
+  box-shadow:0 1px 0 rgba(28,36,48,.04),0 24px 48px -34px rgba(28,36,48,.5)}
+.gside{display:grid;gap:var(--s3)}
+.fx{display:flex;align-items:center;gap:var(--s2);flex-wrap:wrap}
+.fx label{font:800 11.5px/1 Cairo;color:var(--mute);letter-spacing:.04em}
+.fx input{flex:1;min-width:150px;font:600 17px/1.4 "SFMono-Regular",Consolas,monospace;direction:ltr;text-align:left;
+  color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:11px 13px}
+.fx input:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.fx .err{font:700 12px/1.4 Cairo;color:#B3261E;min-height:1em}
+.stage{position:relative;margin-top:var(--s3);border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper)}
+#cv{display:block;width:100%;height:clamp(300px,52vh,460px);touch-action:none;cursor:crosshair}
+.hud{position:absolute;inset-inline-start:12px;top:12px;display:grid;gap:6px;pointer-events:none}
+.chip2{font:800 12px/1 Cairo;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;
+  padding:7px 10px;font-variant-numeric:tabular-nums;direction:ltr;display:inline-flex;gap:6px;align-items:baseline}
+.chip2 b{color:var(--hi)}
+.gtools{position:absolute;inset-inline-end:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.gtools button{font:800 11.5px/1 Cairo;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:9px;padding:8px 10px;cursor:pointer}
+.gtools button:hover{border-color:#C9BFAB}
+.gtools button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:var(--s3)}
+.presets button{font:700 12px/1 Cairo;color:var(--ink);background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:9px 13px;cursor:pointer;direction:ltr}
+.presets button:hover{border-color:#C9BFAB}
+.presets button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.gread{display:grid;gap:var(--s2);margin-top:var(--s3)}
+.gread .row{display:flex;align-items:baseline;gap:var(--s2);font:600 13px/1.4 Cairo}
+.gread .row b{font:800 11px/1.4 Cairo;color:var(--mute);min-width:4.6em}
+.gread .row span{font:800 14px/1.3 "SFMono-Regular",Consolas,monospace;direction:ltr;font-variant-numeric:tabular-nums}
+.gread .row i{font:600 11.5px/1.4 Cairo;color:var(--mute);font-style:normal}
+.gnote{margin-top:var(--s3);font:600 12px/1.7 Cairo;color:var(--mute)}
+.sidecard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:var(--s4)}
+.sidecard h3{margin:0 0 var(--s2);font:800 12.5px/1.3 Cairo}
+.sidecard p{margin:0;font:600 12.5px/1.75 Cairo;color:var(--mute)}
+.sidecard code{font:600 12px/1.5 monospace;direction:ltr;display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:0 4px}
+@media print{.gwrap{grid-template-columns:1fr}.gtools,.presets{display:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="head">
+    <div>
+      <div class="kicker"><b class="brand">Eto.Edu</b> · MAT 101</div>
+      <h1>الرسم البياني<em>Type it, see it, drag the point</em></h1>
+      <p class="lede">اكتب أي دالة وتترسم وانت بتكتب. حرّك النقطة على المنحنى وشوف الميل والمماس، وشغّل المشتقة على نفس المحاور عشان تشوف علاقتهم بعينك.</p>
+    </div>
+    <div class="acts">
+      <a class="back" dir="ltr" href="math1.html">← Math 1</a>
+    </div>
+  </header>
+
+  <div class="gwrap">
+    <section class="gcard">
+      <div class="fx">
+        <label for="expr">y =</label>
+        <input id="expr" type="text" value="x^2 - 4" spellcheck="false" autocomplete="off" aria-label="الدالة">
+        <span class="err" id="err"></span>
+      </div>
+      <div class="stage">
+        <canvas id="cv"></canvas>
+        <div class="hud">
+          <span class="chip2">x <b id="hx">0</b></span>
+          <span class="chip2">y <b id="hy">0</b></span>
+          <span class="chip2">m <b id="hm">0</b></span>
+        </div>
+        <div class="gtools">
+          <button type="button" id="bDeriv" aria-pressed="false">المشتقة f′</button>
+          <button type="button" id="bReset">رجّع العرض</button>
+        </div>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div class="gread">
+        <div class="row"><b>النقطة</b><span id="rx">(0, 0)</span><i id="rnote"></i></div>
+        <div class="row"><b>الميل</b><span id="rm">0</span><i id="rms"></i></div>
+      </div>
+      <p class="gnote">اسحب النقطة نفسها تمشي على المنحنى، واسحب أي مكان فاضي تحرّك العرض، وعجلة الماوس (أو إصبعين على الموبايل) بتزوّم.</p>
+    </section>
+
+    <aside class="gside">
+      <div class="sidecard">
+        <h3>الميل هنا هو المشتقة</h3>
+        <p>الميل اللي فوق هو f′(x) عند نفس النقطة. لما النقطة تبقى على قمة أو قاع، الميل بيبقى صفر — وده اللي بيخلي f′(x) = 0 هو أول خطوة في أي مسألة قيم عظمى وصغرى.</p>
+      </div>
+      <div class="sidecard">
+        <h3>إزاي تكتب الدالة</h3>
+        <p><code>x^2</code> للأس، <code>*</code> للضرب، <code>/</code> للقسمة.<br>
+        دوال: <code>sin cos tan sqrt abs ln log exp</code><br>
+        ثوابت: <code>pi</code> و <code>e</code><br>
+        مثال: <code>(x^2-1)/(x-2)</code></p>
+      </div>
+      <div class="sidecard">
+        <h3>حالات بتتعب أي برنامج</h3>
+        <p>عند الخط التقاربي زي <code>1/x</code> الخط مش بيتوصل عبر القفزة، والدالة اللي مش معرّفة على جزء من المجال زي <code>sqrt(x)</code> بتترسم على الجزء المعرّف بس.</p>
+      </div>
+    </aside>
+  </div>
+
+  <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
+</div>
+<script src="gloss.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* ---------------- parser: expression -> function(x) ---------------- */
+  var FUNCS = {
+    sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
+    sqrt: Math.sqrt, abs: Math.abs, ln: Math.log, log: function (v) { return Math.log(v) / Math.LN10; },
+    exp: Math.exp, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
+    sec: function (v) { return 1 / Math.cos(v); }, csc: function (v) { return 1 / Math.sin(v); },
+    cot: function (v) { return 1 / Math.tan(v); }
+  };
+  var CONSTS = { pi: Math.PI, e: Math.E };
+
+  function tokenize(s) {
+    var out = [], i = 0;
+    while (i < s.length) {
+      var ch = s[i];
+      if (ch === ' ' || ch === '\t') { i++; continue; }
+      if (/[0-9.]/.test(ch)) {
+        var j = i; while (j < s.length && /[0-9.]/.test(s[j])) j++;
+        var num = s.slice(i, j);
+        if (!/^[0-9]*\.?[0-9]+$/.test(num)) throw new Error('رقم مش مفهوم: ' + num);
+        out.push({t: 'num', v: parseFloat(num)}); i = j; continue;
+      }
+      if (/[a-zA-Z]/.test(ch)) {
+        var k = i; while (k < s.length && /[a-zA-Z]/.test(s[k])) k++;
+        var word = s.slice(i, k).toLowerCase();
+        /* allow sqrtx-style? no: keep whole words, but split known names glued to x, e.g. "sinx" */
+        if (!FUNCS[word] && !CONSTS[word] && word !== 'x' && word.length > 1) {
+          var split = null, names = Object.keys(FUNCS).concat(['pi']).sort(function (a, b) { return b.length - a.length; });
+          for (var n = 0; n < names.length; n++) {
+            if (word.indexOf(names[n]) === 0) { split = [names[n], word.slice(names[n].length)]; break; }
+          }
+          if (split && split[1] === 'x') { out.push({t: 'id', v: split[0]}); out.push({t: 'id', v: 'x'}); i = k; continue; }
+          if (split) { out.push({t: 'id', v: split[0]}); i = i + split[0].length; continue; }
+        }
+        out.push({t: 'id', v: word}); i = k; continue;
+      }
+      if ('+-*/^(),'.indexOf(ch) >= 0) { out.push({t: ch}); i++; continue; }
+      throw new Error('حرف مش مفهوم: ' + ch);
+    }
+    return out;
+  }
+
+  function parse(src) {
+    var tk = tokenize(src), p = 0;
+    function peek() { return tk[p]; }
+    function eat(t) { if (tk[p] && tk[p].t === t) { p++; return true; } return false; }
+
+    function expr() {
+      var node = term();
+      for (;;) {
+        if (eat('+')) node = {op: '+', a: node, b: term()};
+        else if (eat('-')) node = {op: '-', a: node, b: term()};
+        else return node;
+      }
+    }
+    function term() {
+      var node = unary();
+      for (;;) {
+        if (eat('*')) node = {op: '*', a: node, b: unary()};
+        else if (eat('/')) node = {op: '/', a: node, b: unary()};
+        else if (peek() && (peek().t === 'num' || peek().t === 'id' || peek().t === '(')) {
+          node = {op: '*', a: node, b: unary()};   /* implicit multiplication: 2x, 3(x+1) */
+        } else return node;
+      }
+    }
+    function unary() {
+      if (eat('-')) return {op: 'neg', a: unary()};
+      if (eat('+')) return unary();
+      return power();
+    }
+    function power() {
+      var base = atom();
+      if (eat('^')) return {op: '^', a: base, b: unary()};
+      return base;
+    }
+    function atom() {
+      var t = peek();
+      if (!t) throw new Error('الدالة ناقصة');
+      if (t.t === 'num') { p++; return {num: t.v}; }
+      if (t.t === '(') { p++; var e = expr(); if (!eat(')')) throw new Error('قوس مش مقفول'); return e; }
+      if (t.t === 'id') {
+        p++;
+        var name = t.v;
+        if (name === 'x') return {x: 1};
+        if (CONSTS[name] !== undefined) return {num: CONSTS[name]};
+        if (FUNCS[name]) {
+          if (!eat('(')) throw new Error('الدالة ' + name + ' محتاجة قوس');
+          var arg = expr();
+          if (!eat(')')) throw new Error('قوس مش مقفول بعد ' + name);
+          return {fn: name, a: arg};
+        }
+        throw new Error('مش عارف: ' + name);
+      }
+      throw new Error('حرف في غير مكانه');
+    }
+
+    var ast = expr();
+    if (p < tk.length) throw new Error('في حاجة زيادة في الآخر');
+    return function (x) {
+      function ev(n) {
+        if (n.num !== undefined) return n.num;
+        if (n.x !== undefined) return x;
+        switch (n.op) {
+          case '+': return ev(n.a) + ev(n.b);
+          case '-': return ev(n.a) - ev(n.b);
+          case '*': return ev(n.a) * ev(n.b);
+          case '/': return ev(n.a) / ev(n.b);
+          case '^': return Math.pow(ev(n.a), ev(n.b));
+          case 'neg': return -ev(n.a);
+        }
+        if (n.fn) return FUNCS[n.fn](ev(n.a));
+        return NaN;
+      }
+      return ev(ast);
+    };
+  }
+
+  /* ---------------- state ---------------- */
+  var cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+  ctx.direction = 'ltr';
+  var exprIn = document.getElementById('expr'), errEl = document.getElementById('err');
+  var state = {
+    expr: 'x^2 - 4', f: null, showDeriv: false,
+    cx: 0, cy: 0, scale: 46,           /* px per unit */
+    px: 1,                              /* the draggable point's x */
+    dragging: null
+  };
+  var COL = {};
+
+  function readColours() {
+    var cs = getComputedStyle(document.documentElement);
+    COL = {
+      ink: cs.getPropertyValue('--ink').trim() || '#1C2430',
+      line: cs.getPropertyValue('--line').trim() || '#E2DCCD',
+      paper: cs.getPropertyValue('--paper').trim() || '#F6F3EC',
+      mute: cs.getPropertyValue('--mute').trim() || '#6B6558',
+      hi: cs.getPropertyValue('--hi').trim() || '#2446D6',
+      card: cs.getPropertyValue('--card').trim() || '#FFFDF8'
+    };
+  }
+
+  function W() { return cv.clientWidth; }
+  function H() { return cv.clientHeight; }
+  function X(x) { return W() / 2 + (x - state.cx) * state.scale; }
+  function Y(y) { return H() / 2 - (y - state.cy) * state.scale; }
+  function invX(px) { return state.cx + (px - W() / 2) / state.scale; }
+  function invY(py) { return state.cy - (py - H() / 2) / state.scale; }
+
+  function deriv(f, x) {
+    var h = 1e-5 * Math.max(1, Math.abs(x));
+    return (f(x + h) - f(x - h)) / (2 * h);
+  }
+
+  /* ---------------- drawing ---------------- */
+  function niceStep(target) {
+    var p = Math.pow(10, Math.floor(Math.log(target) / Math.LN10)), n = target / p;
+    var m = n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10;
+    return m * p;
+  }
+
+  function fmt(v) {
+    if (!isFinite(v)) return '';
+    var a = Math.abs(v);
+    if (a !== 0 && (a < 0.01 || a >= 100000)) return v.toExponential(1);
+    return (Math.round(v * 1000) / 1000).toString();
+  }
+
+  function drawAxes() {
+    var step = niceStep(60 / state.scale);
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = COL.line;
+    ctx.beginPath();
+    var x0 = Math.ceil(invX(0) / step) * step, x1 = invX(W());
+    for (var x = x0; x <= x1; x += step) {
+      var sx = Math.round(X(x)) + 0.5;
+      ctx.moveTo(sx, 0); ctx.lineTo(sx, H());
+    }
+    var y0 = Math.ceil(invY(H()) / step) * step, y1 = invY(0);
+    for (var y = y0; y <= y1; y += step) {
+      var sy = Math.round(Y(y)) + 0.5;
+      ctx.moveTo(0, sy); ctx.lineTo(W(), sy);
+    }
+    ctx.stroke();
+
+    ctx.strokeStyle = COL.mute;
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    var ax = Math.round(X(0)) + 0.5, ay = Math.round(Y(0)) + 0.5;
+    ctx.moveTo(0, ay); ctx.lineTo(W(), ay);
+    ctx.moveTo(ax, 0); ctx.lineTo(ax, H());
+    ctx.stroke();
+
+    ctx.fillStyle = COL.mute;
+    ctx.font = '600 11px Cairo, system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    for (var xv = x0; xv <= x1; xv += step) {
+      if (Math.abs(xv) < step / 2) continue;
+      ctx.fillText('‎' + fmt(xv), X(xv), Math.min(Math.max(ay + 4, 2), H() - 16));
+    }
+    ctx.textAlign = 'right';
+    ctx.textBaseline = 'middle';
+    for (var yv = y0; yv <= y1; yv += step) {
+      if (Math.abs(yv) < step / 2) continue;
+      ctx.fillText('‎' + fmt(yv), Math.max(Math.min(ax - 5, W() - 4), 22), Y(yv));
+    }
+  }
+
+  /* samples the function column by column and splits the polyline where the function
+     is undefined or jumps across a pole, so nothing is drawn across an asymptote */
+  function polyline(fn, color, width, dash) {
+    var segs = 0, pts = 0, started = false, prevY = null, prevPy = null;
+    var big = H() * 4;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = width;
+    ctx.setLineDash(dash || []);
+    ctx.beginPath();
+    for (var i = 0; i <= W(); i++) {
+      var x = invX(i), y = fn(x), py = Y(y);
+      var bad = !isFinite(y) || Math.abs(y) > 1e9;
+      if (!bad && prevY !== null) {
+        var jump = Math.abs(py - prevPy);
+        if (jump > big && (Math.sign(prevY) !== Math.sign(y) || jump > big * 2)) bad = true;
+      }
+      if (bad) { started = false; prevY = null; prevPy = null; continue; }
+      if (!started) { ctx.moveTo(i, py); started = true; segs++; }
+      else ctx.lineTo(i, py);
+      prevY = y; prevPy = py; pts++;
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    return {segs: segs, pts: pts};
+  }
+
+  function draw() {
+    if (!state.f) return;
+    readColours();
+    var dpr = window.devicePixelRatio || 1;
+    var w = W(), h = H();
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    drawAxes();
+
+    var main = polyline(state.f, COL.ink, 2.4);
+    var dsec = {segs: 0, pts: 0};
+    if (state.showDeriv) dsec = polyline(function (x) { return deriv(state.f, x); }, COL.hi, 1.6, [2, 5]);
+
+    /* the point, its tangent, its slope */
+    var px = state.px, py = state.f(px), m = deriv(state.f, px);
+    if (isFinite(py)) {
+      var sx = X(px), sy = Y(py);
+      if (isFinite(m)) {
+        var dx = 60 / state.scale;
+        ctx.strokeStyle = COL.hi;
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([9, 5]);
+        ctx.beginPath();
+        ctx.moveTo(X(px - dx), Y(py - m * dx));
+        ctx.lineTo(X(px + dx), Y(py + m * dx));
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.fillStyle = COL.hi;
+      ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = COL.card; ctx.lineWidth = 2; ctx.stroke();
+    }
+
+    lastDraw = {main: main, deriv: dsec, sx: X(px), sy: Y(py), slope: m};
+    paintReadout(px, py, m);
+  }
+
+  var lastDraw = null;
+
+  function paintReadout(px, py, m) {
+    var ok = isFinite(py);
+    document.getElementById('hx').textContent = fmt(px);
+    document.getElementById('hy').textContent = ok ? fmt(py) : '—';
+    document.getElementById('hm').textContent = isFinite(m) ? fmt(Math.round(m * 1000) / 1000) : '—';
+    document.getElementById('rx').textContent = '(' + fmt(px) + ', ' + (ok ? fmt(py) : '—') + ')';
+    document.getElementById('rm').textContent = isFinite(m) ? fmt(Math.round(m * 1000) / 1000) : '—';
+    /* corner: |x| at 0 has no slope; say so instead of printing 0 */
+    var l = deriv(state.f, px - 1e-4), r = deriv(state.f, px + 1e-4);
+    var corner = isFinite(l) && isFinite(r) && Math.abs(l - r) > 1e-3 * Math.max(1, Math.abs(l));
+    document.getElementById('rms').textContent = corner ? 'الميل مش موجود هنا (راس)' : 'f′(x) عند نفس النقطة';
+    document.getElementById('rnote').textContent = ok ? '' : 'الدالة مش معرّفة عند النقطة دي';
+  }
+
+  /* ---------------- interaction ---------------- */
+  function setExpr(src) {
+    try {
+      var f = parse(src);
+      f(state.px);            /* smoke-test it */
+      state.f = f; state.expr = src;
+      errEl.textContent = '';
+      exprIn.style.borderColor = '';
+      draw();
+      return true;
+    } catch (e) {
+      errEl.textContent = e.message;
+      exprIn.style.borderColor = '#B3261E';
+      return false;
+    }
+  }
+
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    return {x: (e.clientX - r.left), y: (e.clientY - r.top)};
+  }
+
+  cv.addEventListener('pointerdown', function (e) {
+    var p = pos(e);
+    var near = lastDraw && Math.abs(p.x - lastDraw.sx) < 26 && Math.abs(p.y - lastDraw.sy) < 26;
+    state.dragging = near ? 'point' : 'pan';
+    state.last = p;
+    cv.setPointerCapture(e.pointerId);
+  });
+
+  cv.addEventListener('pointermove', function (e) {
+    if (!state.dragging) return;
+    var p = pos(e);
+    if (state.dragging === 'point') {
+      state.px = invX(p.x);
+      draw();
+    } else {
+      state.cx -= (p.x - state.last.x) / state.scale;
+      state.cy += (p.y - state.last.y) / state.scale;
+      state.last = p;
+      draw();
+    }
+  });
+
+  function endDrag(e) { state.dragging = null; try { cv.releasePointerCapture(e.pointerId); } catch (x) {} }
+  cv.addEventListener('pointerup', endDrag);
+  cv.addEventListener('pointercancel', endDrag);
+
+  cv.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    var p = pos(e);
+    var wx = invX(p.x), wy = invY(p.y);
+    var k = Math.exp(-e.deltaY / 400);
+    state.scale = Math.min(4000, Math.max(4, state.scale * k));
+    state.cx = wx - (p.x - W() / 2) / state.scale;
+    state.cy = wy + (p.y - H() / 2) / state.scale;
+    draw();
+  }, {passive: false});
+
+  /* two-finger pinch */
+  var pinch = null;
+  cv.addEventListener('touchstart', function (e) {
+    if (e.touches.length === 2) {
+      var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      pinch = {d: d, scale: state.scale};
+      state.dragging = null;
+    }
+  }, {passive: true});
+  cv.addEventListener('touchmove', function (e) {
+    if (pinch && e.touches.length === 2) {
+      e.preventDefault();
+      var d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      state.scale = Math.min(4000, Math.max(4, pinch.scale * (d / pinch.d)));
+      draw();
+    }
+  }, {passive: false});
+  cv.addEventListener('touchend', function (e) { if (e.touches.length < 2) pinch = null; }, {passive: true});
+
+  document.getElementById('bDeriv').onclick = function () {
+    state.showDeriv = !state.showDeriv;
+    this.setAttribute('aria-pressed', state.showDeriv ? 'true' : 'false');
+    draw();
+  };
+  document.getElementById('bReset').onclick = function () {
+    state.cx = 0; state.cy = 0; state.scale = 46; state.px = 1; draw();
+  };
+
+  var PRESETS = [
+    {l: '|x|', e: 'abs(x)'},
+    {l: 'x² − 4', e: 'x^2 - 4'},
+    {l: '1/x', e: '1/x'},
+    {l: 'sin x', e: 'sin(x)'},
+    {l: 'e^x', e: 'e^x'},
+    {l: 'ln x', e: 'ln(x)'},
+    {l: 'x³ − 3x', e: 'x^3 - 3x'}
+  ];
+  var pbox = document.getElementById('presets');
+  pbox.innerHTML = PRESETS.map(function (p, i) {
+    return '<button type="button" data-e="' + p.e.replace(/"/g, '&quot;') + '">' + p.l + '</button>';
+  }).join('');
+  [].forEach.call(pbox.querySelectorAll('button'), function (b) {
+    b.onclick = function () {
+      exprIn.value = b.getAttribute('data-e');
+      setExpr(b.getAttribute('data-e'));
+      [].forEach.call(pbox.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    };
+  });
+
+  exprIn.addEventListener('input', function () { setExpr(exprIn.value); });
+  window.addEventListener('resize', function () { draw(); });
+
+  setExpr('x^2 - 4');
+
+  /* test hook */
+  window.__graph = {
+    set: function (s) { exprIn.value = s; return setExpr(s); },
+    at: function (x) { return state.f ? state.f(x) : NaN; },
+    slope: function (x) { return state.f ? deriv(state.f, x) : NaN; },
+    state: state,
+    draw: draw,
+    lastDraw: function () { return lastDraw; },
+    point: function (x) { state.px = x; draw(); return {px: state.px, py: state.f(state.px), m: deriv(state.f, state.px)}; },
+    pixel: function (x, y) { var d = ctx.getImageData(Math.round(x), Math.round(y), 1, 1).data; return [d[0], d[1], d[2], d[3]]; },
+    toggleDeriv: function () { document.getElementById('bDeriv').click(); return state.showDeriv; }
+  };
+})();
+</script>
+</body>
+</html>
