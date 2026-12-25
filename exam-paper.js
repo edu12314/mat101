@@ -5,24 +5,50 @@
   var MARKUP = `<header class="paper">
     <div>
       <div class="kicker"><b>Eto.Edu</b> · Mathematics</div>
-      <h1>Math 1 — Final examination<em>Three essay questions. Answer all of them. Show every step.</em></h1>
+      <h1>Math 1 — Final examination<em>Seventeen multiple choice and three written questions. Answer all of them. Show every step.</em></h1>
     </div>
     <div class="timer idle" id="timer"><span aria-hidden="true">⏱</span><span id="tleft">not started</span></div>
   </header>
 
   <section class="card">
     <ul class="rules">
-      <li><b>01</b><span>Three questions, all compulsory. The paper is one page: scroll, answer, submit at the end.</span></li>
+      <li><b>01</b><span>Twenty questions in two parts: seventeen multiple choice, then three written. The paper is one page: scroll, answer, submit at the end.</span></li>
       <li><b>02</b><span>90 minutes. The clock starts now and submits the paper for you when it reaches zero.</span></li>
-      <li><b>03</b><span>Marks are shown against each part. A table cell, a sign, or a plotted point is a full answer where it is asked for.</span></li>
+      <li><b>03</b><span>The multiple choice is marked the moment you press Check. A table cell, a sign, or a plotted point is a full answer where it is asked for.</span></li>
       <li><b>04</b><span>No marks are deducted for a wrong attempt that is crossed out, so write the working.</span></li>
     </ul>
   </section>
 
-  <!-- ============================================================ Q1 -->
-  <section class="card" id="q1">
+  <!-- ======================================================== PART ONE -->
+  <section class="card" id="part1">
+    <div class="phead">
+      <span class="pnum">Part one</span>
+      <h2 class="ptitle">Multiple choice</h2>
+      <span class="pmeta">17 questions · 1 mark each</span>
+    </div>
+    <p class="pnote">One answer for each question. The paper marks all seventeen when you press Check at the end of this part; nothing is revealed before that.</p>
+    <ol class="mcqs" id="mcqs"></ol>
+    <div class="checkbar">
+      <button class="btn" id="checkmcq" type="button">Check answers</button>
+      <button class="btn ghost" id="retrymcq" type="button" hidden>Clear and try again</button>
+      <span class="mscore" id="mscore" role="status"></span>
+    </div>
+  </section>
+
+  <!-- ======================================================== PART TWO -->
+  <section class="card" id="part2">
+    <div class="phead">
+      <span class="pnum">Part two</span>
+      <h2 class="ptitle">Written answers</h2>
+      <span class="pmeta">3 questions · 40 marks</span>
+    </div>
+    <p class="pnote">Write the working for every part. This page cannot read handwriting: photograph it and send it to the bot, or type the final answers where a box is given.</p>
+  </section>
+
+  <!-- ========================================================= Q18 -->
+  <section class="card essay" id="q18">
     <div class="qhead">
-      <span class="qnum">Question 1</span>
+      <span class="qnum">Question 18</span>
       <span class="qtitle">Curve analysis and sketch</span>
       <span class="marks">20 marks</span>
     </div>
@@ -81,9 +107,9 @@
 
   <!-- ============================================================ Q2 / Q3 -->
   <!-- ============================================================ Q2 -->
-  <section class="card" id="q2">
+  <section class="card essay" id="q19">
     <div class="qhead">
-      <span class="qnum">Question 2</span>
+      <span class="qnum">Question 19</span>
       <span class="qtitle">Limits</span>
       <span class="marks">10 marks</span>
     </div>
@@ -113,9 +139,9 @@
   </section>
 
   <!-- ============================================================ Q3 -->
-  <section class="card" id="q3">
+  <section class="card essay" id="q20">
     <div class="qhead">
-      <span class="qnum">Question 3</span>
+      <span class="qnum">Question 20</span>
       <span class="qtitle">Inverse trigonometric and hyperbolic derivatives</span>
       <span class="marks">10 marks</span>
     </div>
@@ -156,9 +182,9 @@
     <a class="tbtn" id="tbtn" href="https://t.me/instinct_telegram_bot?start=mat101_final" target="_blank" rel="noopener">
       <span aria-hidden="true">➤</span><span id="tbtnl">Send your solution on Telegram</span></a>
     <p class="slinks"><span id="swhich">Or one question at a time:</span>
-      <a id="lq1" href="https://t.me/instinct_telegram_bot?start=mat101_final_q1">Q1</a><a
-         id="lq2" href="https://t.me/instinct_telegram_bot?start=mat101_final_q2">Q2</a><a
-         id="lq3" href="https://t.me/instinct_telegram_bot?start=mat101_final_q3">Q3</a></p>
+      <a id="lq1" href="https://t.me/instinct_telegram_bot?start=mat101_final_q1">Q18</a><a
+         id="lq2" href="https://t.me/instinct_telegram_bot?start=mat101_final_q2">Q19</a><a
+         id="lq3" href="https://t.me/instinct_telegram_bot?start=mat101_final_q3">Q20</a></p>
   </section>
 
   <div class="submit">
@@ -176,18 +202,28 @@
      stems and the answer keys stay English in both tracks, the way the professor
      sets them. */
   var AR = [
-    ['.rules li:nth-child(1) span', 'ثلاثة أسئلة مقالية، كلها إجبارية. الورقة صفحة واحدة: انزل، جاوب، وسلّم في الآخر.'],
+    ['.rules li:nth-child(1) span', 'عشرين سؤال في جزئين: سبعتاشر اختياري، وبعدهم تلاتة مقالي. الورقة صفحة واحدة: انزل، جاوب، وسلّم في الآخر.'],
     ['.rules li:nth-child(2) span', '٩٠ دقيقة. الساعة تبدأ مع أول تفاعل مع الورقة، ولو خلص الوقت الورقة تتسلّم لوحدها.'],
-    ['.rules li:nth-child(3) span', 'الدرجات مكتوبة جنب كل جزء. خانة في الجدول، أو إشارة، أو نقطة مرسومة هي إجابة كاملة في مكانها.'],
+    ['.rules li:nth-child(3) span', 'الاختياري بيتصحح أول ما تدوس "صحح". وخانة في الجدول، أو إشارة، أو نقطة مرسومة هي إجابة كاملة في مكانها.'],
     ['.rules li:nth-child(4) span', 'مفيش خصم على محاولة غلط مشطوبة، فاكتب الخطوات.'],
-    ['h1 em', 'ثلاثة أسئلة مقالية. جاوب على كلها. اكتب كل خطوة.'],
-    ['#q1 .qtitle', 'تحليل المنحنى ورسمه'],
-    ['#q2 .qtitle', 'النهايات'],
-    ['#q3 .qtitle', 'مشتقات الدوال المثلثية العكسية والزائدية'],
-    ['#q1 .qnum', 'السؤال ١'],
-    ['#q2 .qnum', 'السؤال ٢'],
-    ['#q3 .qnum', 'السؤال ٣'],
-    ['#q2 .stem', 'احسب النهايات الآتية، واكتب كل الخطوات.'],
+    ['h1 em', 'سبعتاشر سؤال اختياري وتلاتة مقالي. جاوب على كلهم. اكتب كل خطوة.'],
+    ['#part1 .pnum', 'الجزء الأول'],
+    ['#part1 .ptitle', 'الاختياري'],
+    ['#part1 .pmeta', '١٧ سؤال · درجة لكل سؤال'],
+    ['#part1 .pnote', 'اختيار واحد لكل سؤال. الورقة بتصحح السبعتاشر كلهم لما تدوس "صحح" في آخر الجزء ده، ومفيش أي إجابة بتظهر قبل كده.'],
+    ['#checkmcq', 'صحح الإجابات'],
+    ['#retrymcq', 'امسح وحاول تاني'],
+    ['#part2 .pnum', 'الجزء التاني'],
+    ['#part2 .ptitle', 'الإجابات المكتوبة'],
+    ['#part2 .pmeta', '٣ أسئلة · ٤٠ درجة'],
+    ['#part2 .pnote', 'اكتب الخطوات في كل جزء. الصفحة مش بتقرا الخط: صوّرها وابعتها للبوت، أو اكتب الإجابة النهائية في الخانة.'],
+    ['#q18 .qtitle', 'تحليل المنحنى ورسمه'],
+    ['#q19 .qtitle', 'النهايات'],
+    ['#q20 .qtitle', 'مشتقات الدوال المثلثية العكسية والزائدية'],
+    ['#q18 .qnum', 'السؤال ١٨'],
+    ['#q19 .qnum', 'السؤال ١٩'],
+    ['#q20 .qnum', 'السؤال ٢٠'],
+    ['#q19 .stem', 'احسب النهايات الآتية، واكتب كل الخطوات.'],
     ['#sqnum', 'ابعت حلك'],
     ['#sqtitle', 'صوّر خطواتك'],
     ['#snote', 'الصفحة دي مش بتقرا الخط. اكتب خطواتك على ورق بخط واضح وبقلم غامق، صوّر كل سؤال، وابعت الصور للبوت على تليجرام، وهو بيقراها ويقولك إيه الصح وإيه الغلط.'],
@@ -444,6 +480,7 @@
       return { given: out, total: total };
     }
     return {
+      mcq: { picks: mcqPicks.slice(), right: mcqRight, checked: mcqChecked },
       rows: rows, f1: signs('sp'), f2: signs('sd'),
       points: PTS.map(function (p) { return { id: p.id, x: p.x, y: p.y }; }),
       q2: { a: { work: val('w2a'), ans: val('a2a') }, b: { work: val('w2b'), ans: val('a2b') } },
@@ -471,25 +508,34 @@
     document.getElementById('doneMsg').textContent = auto
       ? T('The ' + MINUTES + ' minutes ran out. What was on the page when the clock stopped is what was submitted.',
           '\u0627\u0644\u0640' + MINUTES + ' \u062f\u0642\u064a\u0642\u0629 \u062e\u0644\u0635\u0648\u0627. \u0627\u0644\u0644\u064a \u0643\u0627\u0646 \u0639\u0644\u0649 \u0627\u0644\u0648\u0631\u0642\u0629 \u0648\u0642\u062a \u0645\u0627 \u0627\u0644\u0633\u0627\u0639\u0629 \u0648\u0642\u0641\u062a \u0647\u0648 \u0627\u0644\u0644\u064a \u0627\u062a\u0633\u0644\u0651\u0645.')
-      : T('All three questions are recorded below, with the marks entered in the marking panels.',
-          '\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062a\u0644\u0627\u062a\u0629 \u0645\u062a\u0633\u062c\u0651\u0644\u0629 \u062a\u062d\u062a\u060c \u0648\u0627\u0644\u062f\u0631\u062c\u0627\u062a \u0627\u0644\u0644\u064a \u062f\u062e\u0644\u062a\u0647\u0627 \u0641\u064a \u0644\u0648\u062d\u0627\u062a \u0627\u0644\u062a\u0635\u062d\u064a\u062d.');
+      : T('All twenty questions are recorded below: the multiple choice as marked, and the written answers with the marks entered in the marking panels.',
+          '\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0639\u0634\u0631\u064a\u0646 \u0645\u062a\u0633\u062c\u0651\u0644\u0629 \u062a\u062d\u062a: \u0627\u0644\u0627\u062e\u062a\u064a\u0627\u0631\u064a \u0628\u0627\u0644\u062a\u0635\u062d\u064a\u062d\u060c \u0648\u0627\u0644\u0645\u0643\u062a\u0648\u0628 \u0628\u0627\u0644\u062f\u0631\u062c\u0627\u062a \u0627\u0644\u0644\u064a \u062f\u062e\u0644\u062a\u0647\u0627.');
     var list = document.getElementById('doneList');
     list.innerHTML = '';
     var t = document.createElement('table');
     t.className = 'res';
     var body = t.createTBody();
+    MCQ.forEach(function (q, qi) {
+      var tr = document.createElement('tr');
+      var td1 = document.createElement('td'); td1.className = 'k'; td1.textContent = 'MCQ ' + (qi + 1);
+      var td2 = document.createElement('td'); td2.setAttribute('dir', 'ltr');
+      var p = a.mcq.picks[qi];
+      td2.textContent = p == null ? '—' : ('ABCD'.charAt(p) + ' · ' + q.opts[p] +
+        (a.mcq.checked ? (p === q.a ? '  ✓' : '  ✗ (' + 'ABCD'.charAt(q.a) + ')') : ''));
+      tr.appendChild(td1); tr.appendChild(td2); body.appendChild(tr);
+    });
     [['Increasing', a.rows.inc], ['Decreasing', a.rows.dec], ['Max', a.rows.max], ['Min', a.rows.min],
      ['Inflection points', a.rows.inf], ['Concave up', a.rows.up], ['Concave down', a.rows.down],
      ['f \u2032 signs', a.f1.join('  ').trim() || '—'], ['f \u2033 signs', a.f2.join('  ').trim() || '—']].forEach(function (r) {
       var tr = document.createElement('tr');
       var td1 = document.createElement('td'); td1.className = 'k'; td1.textContent = r[0];
-      var td2 = document.createElement('td'); td2.textContent = r[1] || '—';
+      var td2 = document.createElement('td'); td2.setAttribute('dir', 'ltr'); td2.textContent = r[1] || '—';
       tr.appendChild(td1); tr.appendChild(td2); body.appendChild(tr);
     });
     a.points.forEach(function (p) {
       var tr = document.createElement('tr');
       var td1 = document.createElement('td'); td1.className = 'k'; td1.textContent = p.id;
-      var td2 = document.createElement('td'); td2.textContent = '(' + fmt(p.x) + ', ' + fmt(p.y) + ')';
+      var td2 = document.createElement('td'); td2.setAttribute('dir', 'ltr'); td2.textContent = '(' + fmt(p.x) + ', ' + fmt(p.y) + ')';
       tr.appendChild(td1); tr.appendChild(td2); body.appendChild(tr);
     });
     [['Q2 (a) answer', a.q2.a.ans], ['Q2 (b) answer', a.q2.b.ans],
@@ -497,21 +543,44 @@
      ['Q3 (b) ln(cosh x)', a.q3.c], ['Q3 (b) x tanh x', a.q3.d], ['Q3 (b) sinh 5x', a.q3.e]].forEach(function (r) {
       var tr = document.createElement('tr');
       var td1 = document.createElement('td'); td1.className = 'k'; td1.textContent = r[0];
-      var td2 = document.createElement('td'); td2.textContent = r[1] || '\u2014';
+      var td2 = document.createElement('td'); td2.setAttribute('dir', 'ltr'); td2.textContent = r[1] || '\u2014';
       tr.appendChild(td1); tr.appendChild(td2); body.appendChild(tr);
     });
     var mk = document.createElement('p');
     mk.className = 'note';
-    mk.textContent = Object.keys(a.marks.given).length
-      ? T('Marks entered: ' + a.marks.total + ' of 40.',
-          '\u0627\u0644\u062f\u0631\u062c\u0627\u062a: ' + a.marks.total + ' \u0645\u0646 \u0664\u0660.')
-      : T('No marks entered yet.', '\u0644\u0633\u0647 \u0645\u0627 \u062f\u062e\u0644\u062a\u0634 \u062f\u0631\u062c\u0627\u062a.');
+    var mcqLine = a.mcq.checked
+      ? T('Multiple choice: ' + a.mcq.right + ' of ' + MCQ.length + '. ', 'الاختياري: ' + a.mcq.right + ' من ' + MCQ.length + '. ')
+      : T('Multiple choice not checked yet. ', 'الاختياري لسه ما اتصححش. ');
+    mk.textContent = mcqLine + (Object.keys(a.marks.given).length
+      ? T('Written marks entered: ' + a.marks.total + ' of 40.',
+          'درجات المكتوب: ' + a.marks.total + ' من ٤٠.')
+      : T('No written marks entered yet.', 'لسه ما دخلتش درجات المكتوب.'));
     list.appendChild(t); list.appendChild(mk);
     try { localStorage.setItem('mat101.exam.final.v1', JSON.stringify({ at: Date.now(), auto: !!auto, answers: a })); } catch (e) {}
     done.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   document.getElementById('submit').addEventListener('click', function () { submit(false); });
     pickers();
+
+    /* the multiple choice: choose, check once, see the key, clear and start again */
+    renderMCQ();
+    var chk = document.getElementById('checkmcq'), rt = document.getElementById('retrymcq');
+    if (chk) chk.addEventListener('click', function () {
+      mcqChecked = true;
+      paintMCQ();
+      chk.hidden = true;
+      if (rt) rt.hidden = false;
+      var sc = document.getElementById('mscore');
+      if (sc && sc.scrollIntoView) sc.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    if (rt) rt.addEventListener('click', function () {
+      mcqChecked = false;
+      mcqPicks = MCQ.map(function () { return null; });
+      rt.hidden = true;
+      if (chk) chk.hidden = false;
+      renderMCQ();
+    });
+    document.addEventListener('m101:lang', renderMCQ);
 
   }
 
@@ -550,6 +619,144 @@
       });
       paint();
     });
+  }
+
+  /* ---------------------------------------------------------------- part one
+     Seventeen multiple choice questions, predicted from the professor's own
+     papers (exams 8 to 11), the midterm essay section and the curve-analysis
+     slide: his stems, his notation, his number choices, and the wrong options
+     built the way he builds them. One idea per question, no two the same. The
+     key stays out of the page until Check is pressed. */
+  var MCQ = [
+    { stem: 'lim<sub><i>x</i> → 3</sub> ( <i>x</i>² − 9 ) / ( <i>x</i>² − 2<i>x</i> − 3 ) =',
+      opts: ['3/2', '2/3', '6', '1'], a: 0,
+      why: 'Both factor: (x − 3)(x + 3) over (x − 3)(x + 1), so it is (x + 3)/(x + 1) → 6/4 = 3/2.' },
+    { stem: 'lim<sub><i>x</i> → 0</sub> ( √(<i>x</i> + 4) − 2 ) / <i>x</i> =',
+      opts: ['0', '1/4', '1/2', '4'], a: 1,
+      why: '0/0, so multiply by the conjugate √(x + 4) + 2: the x cancels and the limit is 1/(√4 + 2) = 1/4.' },
+    { stem: 'lim<sub><i>x</i> → 0</sub> sin 5<i>x</i> / 3<i>x</i> =',
+      opts: ['3/5', '5', '5/3', '1'], a: 2,
+      why: 'Write it as (5/3)·(sin 5x / 5x), and sin u / u → 1, so the limit is 5/3.' },
+    { stem: 'lim<sub><i>x</i> → 0</sub> ( <i>e</i><sup><i>x</i></sup> − 1 − <i>x</i> ) / <i>x</i>² =',
+      opts: ['1', '1/2', '0', '2'], a: 1,
+      why: '0/0, so l’Hôpital twice: (eˣ − 1)/(2x) → eˣ/2 → 1/2.' },
+    { stem: 'lim<sub><i>x</i> → 2<sup>−</sup></sub> | <i>x</i> − 2 | / ( <i>x</i> − 2 ) =',
+      opts: ['1', '−1', '0', 'does not exist'], a: 1,
+      why: 'Coming from the left x < 2, so |x − 2| = −(x − 2) and the quotient is −1 throughout.' },
+    { stem: 'f(<i>x</i>) = ( <i>x</i>² − 4 ) / ( <i>x</i> − 2 ) for <i>x</i> ≠ 2, and f(2) = <i>k</i>. The value of <i>k</i> that makes f continuous at <i>x</i> = 2 is',
+      opts: ['0', '2', '4', 'no value of k works'], a: 2,
+      why: 'f(2) has to equal the limit: (x² − 4)/(x − 2) = x + 2 → 4, so k = 4.' },
+    { stem: 'f(<i>x</i>) = 1/<i>x</i>. Using the definition of the derivative, f ′(2) =',
+      opts: ['1/4', '−1/4', '−1/2', '−4'], a: 1,
+      why: 'The difference quotient is −1/(x(x + h)), which tends to −1/x², so at x = 2 it is −1/4.' },
+    { stem: '<i>y</i> = √( <i>x</i>² + 1 ),  <i>y</i>′ =',
+      opts: ['2x/√(x² + 1)', 'x/√(x² + 1)', '1/(2√(x² + 1))', 'x/(2√(x² + 1))'], a: 1,
+      why: 'Chain rule: ½(x² + 1)^(−½) · 2x = x/√(x² + 1).' },
+    { stem: '<i>x</i>² + <i>xy</i> + <i>y</i>² = 7,  <i>y</i>′ =',
+      opts: ['−(2x + y)/(x + 2y)', '(2x + y)/(x + 2y)', '−(2x + y)/(2x + 2y)', '−(x + 2y)/(2x + y)'], a: 0,
+      why: 'Differentiate implicitly: 2x + y + x y′ + 2y y′ = 0, so y′ = −(2x + y)/(x + 2y).' },
+    { stem: '<i>y</i> = <i>e</i><sup><i>x</i></sup> ln <i>x</i>,  <i>y</i>′ =',
+      opts: ['eˣ/x', 'eˣ(ln x + 1/x)', 'eˣ ln x', 'eˣ(ln x − 1/x)'], a: 1,
+      why: 'Product rule: eˣ ln x + eˣ · 1/x = eˣ(ln x + 1/x).' },
+    { stem: 'd/d<i>x</i> ( cot <i>x</i> ) =',
+      opts: ['csc²x', '−sec²x', '−csc²x', 'tan²x'], a: 2,
+      why: 'cot goes to −csc²x, the partner of tan going to sec²x.' },
+    { stem: '<i>y</i> = sinh( <i>x</i>² ),  <i>y</i>′ =',
+      opts: ['cosh(x²)', '2x sinh(x²)', '2x cosh(2x)', '2x cosh(x²)'], a: 3,
+      why: 'sinh′ = cosh, and the chain rule brings the 2x down: 2x cosh(x²).' },
+    { stem: '<i>y</i> = sin⁻¹( 2<i>x</i> ),  <i>y</i>′ =',
+      opts: ['1/√(1 − 4x²)', '2/√(1 − 4x²)', '2/√(1 − x²)', '1/√(1 − 2x²)'], a: 1,
+      why: 'sin⁻¹u goes to u′/√(1 − u²) with u = 2x, so 2/√(1 − 4x²).' },
+    { stem: 'f(<i>x</i>) = <i>x</i>³ − 3<i>x</i> is decreasing on',
+      opts: ['(−1, 1)', '(−∞, −1) ∪ (1, ∞)', '(−∞, 0)', '(1, ∞)'], a: 0,
+      why: 'f ′ = 3x² − 3 = 3(x − 1)(x + 1), which is negative exactly between the roots.' },
+    { stem: 'f(<i>x</i>) = <i>x</i>³ − 6<i>x</i>² + 9<i>x</i> + 1 has a local maximum at',
+      opts: ['(3, 1)', '(0, 1)', '(1, 5)', '(1, 3)'], a: 2,
+      why: 'f ′ = 3(x − 1)(x − 3) and f ″ = 6x − 12 < 0 at x = 1, so the maximum is (1, 5).' },
+    { stem: 'f(<i>x</i>) = <i>x</i>⁴ − 4<i>x</i>³ is concave up on',
+      opts: ['(0, 2)', '(−∞, 0) ∪ (2, ∞)', '(2, ∞)', '(−∞, 0)'], a: 1,
+      why: 'f ″ = 12x² − 24x = 12x(x − 2), which is positive outside the roots 0 and 2.' },
+    { stem: 'The mean value theorem applied to f(<i>x</i>) = <i>x</i>³ on [0, 3] gives <i>c</i> =',
+      opts: ['3', '√3', '3/2', '9'], a: 1,
+      why: '3c² = (f(3) − f(0))/(3 − 0) = 9, so c² = 3 and c = √3, which lies in (0, 3).' }
+  ];
+
+  var mcqPicks = MCQ.map(function () { return null; });
+  var mcqChecked = false, mcqRight = 0;
+
+  function renderMCQ() {
+    var list = document.getElementById('mcqs');
+    if (!list) return;
+    var out = '';
+    MCQ.forEach(function (q, qi) {
+      var n = qi + 1;
+      out += '<li class="mcq" id="m' + n + '">' +
+        '<div class="mq"><span class="mn">' + n + '</span><span class="mstem">' + q.stem + '</span></div>' +
+        '<div class="opts" role="radiogroup" aria-label="' + T('Question ' + n, 'السؤال ' + n) + '">';
+      q.opts.forEach(function (o, oi) {
+        var sel = mcqPicks[qi] === oi;
+        out += '<button class="opt" type="button" role="radio" aria-checked="' + (sel ? 'true' : 'false') +
+          '" data-q="' + qi + '" data-i="' + oi + '">' +
+          '<span class="ol">' + 'ABCD'.charAt(oi) + '</span>' +
+          '<span class="ov" dir="ltr">' + o + '</span>' +
+          '<span class="tk" aria-hidden="true"></span></button>';
+      });
+      out += '</div><p class="mwhy" hidden></p></li>';
+    });
+    list.innerHTML = out;
+    [].forEach.call(list.querySelectorAll('.opt'), function (b) {
+      b.addEventListener('click', function () {
+        if (mcqChecked) return;
+        var qi = +b.getAttribute('data-q');
+        mcqPicks[qi] = +b.getAttribute('data-i');
+        var sibs = list.querySelectorAll('#m' + (qi + 1) + ' .opt');
+        [].forEach.call(sibs, function (s) { s.setAttribute('aria-checked', 'false'); });
+        b.setAttribute('aria-checked', 'true');
+      });
+    });
+    paintMCQ();
+  }
+
+  function paintMCQ() {
+    var right = 0, wrong = [];
+    MCQ.forEach(function (q, qi) {
+      var block = document.getElementById('m' + (qi + 1));
+      if (!block) return;
+      var opts = block.querySelectorAll('.opt');
+      var why = block.querySelector('.mwhy');
+      [].forEach.call(opts, function (o) {
+        o.classList.remove('ok', 'bad');
+        var tk = o.querySelector('.tk');
+        if (tk) tk.textContent = '';
+      });
+      if (!mcqChecked) { if (why) { why.hidden = true; why.innerHTML = ''; } return; }
+      var pick = mcqPicks[qi], ok = pick === q.a;
+      if (ok) right++; else wrong.push(qi + 1);
+      [].forEach.call(opts, function (o) {
+        var i = +o.getAttribute('data-i'), tk = o.querySelector('.tk');
+        if (i === q.a) { o.classList.add('ok'); if (tk) tk.textContent = '✓'; }
+        else if (i === pick) { o.classList.add('bad'); if (tk) tk.textContent = '✗'; }
+      });
+      if (!why) return;
+      why.hidden = false;
+      why.className = 'mwhy ' + (ok ? 'right' : 'wrong');
+      /* the status is its own cell beside the reason, so the Arabic word and the
+         maths never fight over the same line */
+      var letter = 'ABCD'.charAt(q.a);
+      var st = ok ? T('Correct.', 'صح.')
+        : (pick == null
+            ? T('Not answered. Correct: ' + letter + '.', 'مش مجاوب. الصح ' + letter + '.')
+            : T('Correct: ' + letter + '.', 'الصح ' + letter + '.'));
+      why.innerHTML = '<span class="st">' + st + '</span><span class="rt">' + q.why + '</span>';
+    });
+    mcqRight = right;
+    var sc = document.getElementById('mscore');
+    if (!sc) return;
+    if (!mcqChecked) { sc.textContent = ''; return; }
+    var t = T(right + ' of ' + MCQ.length + ' correct', right + ' من ' + MCQ.length + ' صح');
+    if (wrong.length) t += ' · ' + T('look again at ' + wrong.join(', '), 'بص تاني على ' + wrong.join('، '));
+    else t += ' · ' + T('all of them', 'كلهم');
+    sc.textContent = t;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount);
