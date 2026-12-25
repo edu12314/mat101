@@ -1,12 +1,13 @@
 /* Eto.Edu · MAT 101 — offline support.
    Rules: HTML is network-first (never pin a stale page), static assets cache-first,
    audio runtime-cached only after it has actually been fetched. Bump V when the shell changes. */
-var V = 'eto-mat101-v3';
+var V = 'eto-mat101-v4';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
 var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './search-index.js',
   './favicon.ico', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './site.webmanifest',
-  './assets/katex/katex.min.css'];
+  './assets/katex/katex.min.css',
+  './img/hero.webp', './img/course-1.webp', './img/course-2.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CORE).then(function (c) {
@@ -26,7 +27,7 @@ function isDoc(req) {
   return req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
 }
 function isAudio(url) { return /\.(mp3|m4a|wav)$/i.test(url.pathname); }
-function isAsset(url) { return /\.(css|js|mjs|woff2?|ttf|png|jpe?g|svg|ico|webmanifest)$/i.test(url.pathname); }
+function isAsset(url) { return /\.(css|js|mjs|woff2?|ttf|png|jpe?g|webp|svg|ico|webmanifest)$/i.test(url.pathname); }
 
 /* HTML: always try the network first so a pushed fix lands on the next reload. */
 function networkFirst(req) {

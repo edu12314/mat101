@@ -88,6 +88,11 @@
       '.misses a{font:800 12px/1 Cairo;color:var(--hi);flex:none}',
       '.misses .mx{font:700 11.5px/1 Cairo;color:var(--mute);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 9px;cursor:pointer;flex:none}',
       '.misses .mx:hover{color:var(--ink);border-color:#C9BFAB}',
+      '.misses .emp{display:flex;align-items:center;gap:var(--s4);flex-wrap:wrap;padding:2px 0}',
+      '.misses .emp svg{flex:none;width:104px;height:auto;color:#C9BFAB}',
+      '.misses .emp b{display:block;font:800 14px/1.3 Cairo;color:var(--ink);margin-bottom:4px}',
+      '.misses .emp span{display:block;font:600 13px/1.7 Cairo;color:var(--mute);max-width:46ch}',
+      'html[data-theme="dark"] .misses .emp svg{color:#3A414D}',
       'html[data-theme="dark"] .misses{background:#191E26;border-color:#2B313B}',
       '#m101resume{background:#2446D6;border-color:#2446D6}',
       '@media (max-width:700px){.prog{padding:var(--s4)}.presume{width:100%;justify-content:center}}',
@@ -257,7 +262,19 @@
         rows.push({ c: c, q: q, p: p, topic: entry.topic || '' });
       });
     }
-    if (!rows.length) { el.hidden = true; el.innerHTML = ''; return; }
+    if (!rows.length) {
+      el.hidden = false;
+      el.innerHTML = '<div class="emp">' +
+        '<svg viewBox="0 0 220 140" role="img" aria-hidden="true" fill="none">' +
+          '<rect x="34" y="18" width="152" height="104" rx="10" stroke="currentColor" stroke-width="2"/>' +
+          '<path d="M56 48h60M56 70h84M56 92h44" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>' +
+          '<circle cx="160" cy="94" r="24" stroke="#2446D6" stroke-width="2.4"/>' +
+          '<path d="M150 94l7 7 14-16" stroke="#2446D6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '</svg>' +
+        '<div><b>لسه مفيش حاجة غلطت فيها</b><span>أول ما تغلط في سؤال في الكويز أو في الامتحان، المسألة اللي بتشرح نفس الفكرة هتظهر هنا، وتقدر تعلّمها «عرفتها» لما تظبطها.</span></div>' +
+      '</div>';
+      return;
+    }
     el.hidden = false;
     el.innerHTML = '<div class="ph"><b>اللي غلطت فيه</b><span class="pn">' + rows.length +
       (rows.length === 1 ? ' مسألة' : ' مسائل') + '</span></div><ul>' +

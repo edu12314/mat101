@@ -26,6 +26,17 @@
     var s = document.createElement('style');
     s.id = 'm101toolcss';
     s.appendChild(document.createTextNode([
+      'html{scrollbar-width:thin;scrollbar-color:#C9BFAB #F6F3EC}',
+      '::-webkit-scrollbar{width:11px;height:11px}',
+      '::-webkit-scrollbar-track{background:#F6F3EC}',
+      '::-webkit-scrollbar-thumb{background:#D6CCB8;border-radius:99px;border:3px solid #F6F3EC}',
+      '::-webkit-scrollbar-thumb:hover{background:#A89C84}',
+      '::-webkit-scrollbar-corner{background:#F6F3EC}',
+      'html[data-theme="dark"]{scrollbar-color:#3A414D #12151A}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-track{background:#12151A}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-thumb{background:#333B47;border-color:#12151A}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover{background:#4C5563}',
+      'html[data-theme="dark"] ::-webkit-scrollbar-corner{background:#12151A}',
       'html[data-theme="dark"]{--paper:#12151A;--ink:#ECE8DF;--mute:#9A948A;--line:#2B313B;--card:#191E26;--hi:#8AA6FF}',
       'html[data-theme="dark"] body{background:#12151A;color:#ECE8DF}',
       'html[data-theme="dark"] .lede,html[data-theme="dark"] .course p,html[data-theme="dark"] .entry p{color:#B9B3A7}',

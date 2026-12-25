@@ -159,6 +159,12 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
 .pch:first-child{margin-top:var(--s3)}
 .note{margin-top:var(--s3);font:600 13px/1.7 Cairo;color:var(--mute)}
 @media (max-width:560px){.pitem .mins{display:none}.psum .left{margin-inline-start:0;flex-basis:100%}}
+.pemp{display:flex;align-items:center;gap:var(--s5);flex-wrap:wrap;padding:var(--s4) 2px 6px}
+.pemp svg{flex:none;width:104px;height:auto;color:#C9BFAB}
+.pemp b{display:block;font:800 15px/1.3 Cairo;color:var(--ink);margin-bottom:5px}
+.pemp span{display:block;font:600 13px/1.7 Cairo;color:var(--mute);max-width:44ch}
+html[data-theme="dark"] .pemp svg{color:#3A414D}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -186,7 +192,16 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
     </div>
     <p class="note" id="note">الخطة بادئة بالنهايات وبعدها المشتقات وتطبيقاتها، والدوال والجبر في الآخر — وكل مشهد مشهد وراه مسألة على نفس الفكرة، والساعة بتبدأ من أول عنصر.</p>
     <div class="psum" id="sum" hidden><b id="sumM">0</b><span>دقيقة مقسّمة على <em id="sumN">0</em> عنصر</span><span class="left" id="sumLeft"></span></div>
-    <div id="out"></div>
+    <div id="out">
+      <div class="pemp" id="pemp">
+      <svg viewBox="0 0 220 140" role="img" aria-hidden="true" fill="none">
+        <circle cx="110" cy="70" r="44" stroke="currentColor" stroke-width="2.4"/>
+        <path d="M110 70V42M110 70l20 14" stroke="#2446D6" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M110 20v-6M160 70h6M110 120v6M60 70h-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+      <div><b>لسه مفيش خطة</b><span>اختار الوقت اللي فاضلك فوق واضغط «اعمل الخطة»، وهتتقسم على مشاهد ومسائل بالترتيب.</span></div>
+    </div>
+    </div>
     <div class="acts" style="justify-content:flex-start;margin-top:var(--s4)">
       <button class="pick go" id="again" type="button" hidden>خطة جديدة بوقت تاني</button>
       <button class="pick" id="reset" type="button" hidden>امسح التقدم</button>
