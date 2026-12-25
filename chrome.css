@@ -114,30 +114,31 @@ html[lang="en"][data-rail-mini] .rmini svg{transform:scaleX(-1)}
 .ni{width:15px;height:15px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 .rnav a.on .ni{opacity:1}
 html[data-rail-mini="1"] body{--railw:66px}
-html[data-rail-mini="1"] .rail{padding:14px 10px 18px;gap:11px;align-items:center}
-html[data-rail-mini="1"] .rtop{flex-direction:column;align-items:center;gap:9px;width:100%}
-html[data-rail-mini="1"] .rtools{flex-direction:column;gap:7px}
-html[data-rail-mini="1"] .mark{align-items:center;margin:0}
-html[data-rail-mini="1"] .mark b,html[data-rail-mini="1"] .mark>span:not(.rlogo){display:none}
-html[data-rail-mini="1"] .mark .rlogo{margin:0}
-html[data-rail-mini="1"] .tt{padding:6px;gap:0}
-html[data-rail-mini="1"] .tt .tlb{display:none}
-html[data-rail-mini="1"] .rnav{width:100%;gap:2px}
-html[data-rail-mini="1"] .rnav a,html[data-rail-mini="1"] .rnav button,html[data-rail-mini="1"] .rnav .off{
+html[data-rail-mini="1"] .rail{padding:14px 10px 18px;gap:11px}
+html[data-rail-mini="1"]:not(.rail-moving) .rail{align-items:center}
+html[data-rail-mini="1"]:not(.rail-moving) .rtop{flex-direction:column;align-items:center;gap:9px;width:100%}
+html[data-rail-mini="1"]:not(.rail-moving) .rtools{flex-direction:column;gap:7px}
+html[data-rail-mini="1"]:not(.rail-moving) .mark{align-items:center;margin:0}
+html[data-rail-mini="1"]:not(.rail-moving) .mark b,html[data-rail-mini="1"]:not(.rail-moving) .mark>span:not(.rlogo){display:none}
+html[data-rail-mini="1"]:not(.rail-moving) .mark .rlogo{margin:0}
+html[data-rail-mini="1"]:not(.rail-moving) .tt{padding:6px;gap:0}
+html[data-rail-mini="1"]:not(.rail-moving) .tt .tlb{display:none}
+html[data-rail-mini="1"]:not(.rail-moving) .rnav{width:100%;gap:2px}
+html[data-rail-mini="1"]:not(.rail-moving) .rnav a,html[data-rail-mini="1"]:not(.rail-moving) .rnav button,html[data-rail-mini="1"]:not(.rail-moving) .rnav .off{
   justify-content:center;padding:9px 0;gap:0;width:100%}
-html[data-rail-mini="1"] .rnav a span,html[data-rail-mini="1"] .rnav button span,html[data-rail-mini="1"] .rnav .off span,html[data-rail-mini="1"] .rnav .off i{display:none}
-html[data-rail-mini="1"] .rsec{font-size:0;line-height:0;padding:0;margin:3px 0;width:100%;border-top:1px solid var(--line)}
-html[data-rail-mini="1"] .rfind{width:100%}
-html[data-rail-mini="1"] .rfind .find input{padding:8px 6px;font-size:11px;text-align:center}
-html[data-rail-mini="1"] .rc{padding:9px 6px;gap:6px;justify-items:center;text-align:center;width:100%}
-html[data-rail-mini="1"] .rc b{font-size:0}
-html[data-rail-mini="1"] .rc b::after{content:attr(data-short);font:800 10.5px/1 Cairo}
-html[data-rail-mini="1"] .rc em,html[data-rail-mini="1"] .rc .rpc{display:none}
-html[data-rail-mini="1"] .rbar{width:100%;height:3px}
-html[data-rail-mini="1"] .tsw{flex-direction:column;gap:2px;padding:3px;width:100%}
-html[data-rail-mini="1"] .tsw button{font-size:0;padding:6px 0}
-html[data-rail-mini="1"] .tsw button[data-track="ar"]::after{content:"ع";font:700 11px/1 Cairo}
-html[data-rail-mini="1"] .tsw button[data-track="lg"]::after{content:"EN";font:700 9.5px/1 Cairo;letter-spacing:.02em}
+html[data-rail-mini="1"]:not(.rail-moving) .rnav a span,html[data-rail-mini="1"]:not(.rail-moving) .rnav button span,html[data-rail-mini="1"]:not(.rail-moving) .rnav .off span,html[data-rail-mini="1"]:not(.rail-moving) .rnav .off i{display:none}
+html[data-rail-mini="1"]:not(.rail-moving) .rsec{font-size:0;line-height:0;padding:0;margin:3px 0;width:100%;border-top:1px solid var(--line)}
+html[data-rail-mini="1"]:not(.rail-moving) .rfind{width:100%}
+html[data-rail-mini="1"]:not(.rail-moving) .rfind .find input{padding:8px 6px;font-size:11px;text-align:center}
+html[data-rail-mini="1"]:not(.rail-moving) .rc{padding:9px 6px;gap:6px;justify-items:center;text-align:center;width:100%}
+html[data-rail-mini="1"]:not(.rail-moving) .rc b{font-size:0}
+html[data-rail-mini="1"]:not(.rail-moving) .rc b::after{content:attr(data-short);font:800 10.5px/1 Cairo}
+html[data-rail-mini="1"]:not(.rail-moving) .rc em,html[data-rail-mini="1"]:not(.rail-moving) .rc .rpc{display:none}
+html[data-rail-mini="1"]:not(.rail-moving) .rbar{width:100%;height:3px}
+html[data-rail-mini="1"]:not(.rail-moving) .tsw{flex-direction:column;gap:2px;padding:3px;width:100%}
+html[data-rail-mini="1"]:not(.rail-moving) .tsw button{font-size:0;padding:6px 0}
+html[data-rail-mini="1"]:not(.rail-moving) .tsw button[data-track="ar"]::after{content:"ع";font:700 11px/1 Cairo}
+html[data-rail-mini="1"]:not(.rail-moving) .tsw button[data-track="lg"]::after{content:"EN";font:700 9.5px/1 Cairo;letter-spacing:.02em}
 @media (max-width:899px){html[data-rail-mini="1"] .rail{width:66px}}
 
 /* ===== viewport frame ================================================= */
@@ -168,3 +169,62 @@ html[data-theme="dark"] .vframe{border-color:rgba(236,232,223,.22)}
 }
 /* pages with no English dictionary: the language switch would do nothing, so it stays out */
 html[data-no-i18n] .rail .tsw{display:none}
+
+/* ===== rail collapse / expand motion ================================== */
+/* the grid column is driven by a registered custom property so the content
+   column travels with the rail instead of reflowing when the width lands */
+@property --railw{syntax:"<length>";inherits:true;initial-value:236px}
+body{transition:--railw .25s cubic-bezier(.4,0,.2,1)}
+.rail{transition:padding .25s cubic-bezier(.4,0,.2,1),gap .25s cubic-bezier(.4,0,.2,1),
+  width .25s cubic-bezier(.4,0,.2,1),transform .24s cubic-bezier(.2,.7,.3,1)}
+.tt{transition:padding .25s cubic-bezier(.4,0,.2,1),gap .25s cubic-bezier(.4,0,.2,1),opacity .15s ease}
+.rc{transition:padding .25s cubic-bezier(.4,0,.2,1),gap .25s cubic-bezier(.4,0,.2,1),opacity .12s ease}
+.rmini svg{transition:transform .25s cubic-bezier(.4,0,.2,1)}
+html[lang="ar"]:not([data-rail-mini]) .rmini svg{transform:scaleX(-1) rotate(0deg)}
+html[lang="ar"][data-rail-mini] .rmini svg{transform:scaleX(-1) rotate(180deg)}
+html[lang="en"]:not([data-rail-mini]) .rmini svg{transform:scaleX(1) rotate(0deg)}
+html[lang="en"][data-rail-mini] .rmini svg{transform:scaleX(1) rotate(180deg)}
+/* labels: on the way in they return after the rail is wide; on the way out
+   they are gone before the width finishes. display flips at the delay edge. */
+.mark b,.mark>span:not(.rlogo),.rnav a span,.rnav button span,.rnav .off span,.rnav .off i,
+.tt .tlb,.rc em,.rc .rpc,.rsec,.tsw button{
+  transition:opacity .09s ease .17s,display 0s linear .17s allow-discrete,color .09s ease .17s}
+html[data-rail-mini="1"] .mark b,html[data-rail-mini="1"] .mark>span:not(.rlogo),
+html[data-rail-mini="1"] .rc em,html[data-rail-mini="1"] .rc .rpc{
+  opacity:0;transition:opacity .09s ease,display 0s linear .09s allow-discrete,color .09s ease}
+/* these ones also give their width back, so the pill collapses to its icon and the
+   chevron stays inside the rail for the whole move */
+html[data-rail-mini="1"] .rnav a span,html[data-rail-mini="1"] .rnav button span,
+html[data-rail-mini="1"] .rnav .off span,html[data-rail-mini="1"] .rnav .off i,
+html[data-rail-mini="1"] .tt .tlb{
+  opacity:0;display:none;transition:opacity .09s ease,display 0s linear .09s allow-discrete,color .09s ease}
+/* while it moves, the rail clips instead of scrolling or wrapping */
+/* freeze the inner layout at its full width for the whole move, so nothing
+   inside reflows or wraps while the column is narrower than its content */
+html.rail-moving .rail{overflow:hidden}
+html.rail-moving .rail>*{width:var(--railfreeze,204px);min-width:var(--railfreeze,204px);max-width:var(--railfreeze,204px);flex:0 0 auto}
+html.rail-moving .rtop{flex-direction:row;align-items:flex-start;width:auto;max-width:none;min-width:0;position:relative}
+/* the chevron rides the inner edge instead of being pushed out of the row */
+html.rail-moving .rmini{position:absolute;inset-inline-end:0;top:0}
+html.rail-moving .mark{flex:0 0 21px;width:21px;overflow:hidden}
+html.rail-moving .mark{align-items:flex-start}
+/* the wide blocks cannot fit while the rail travels, so they leave with the
+   labels and come back once it has landed */
+.tsw,.rsec,.rfind .find{transition:opacity .12s ease}
+html.rail-moving .rc,html.rail-moving .tsw,html.rail-moving .rsec,
+html.rail-moving .rfind .find{opacity:0;transition:opacity .09s ease}
+/* the pill also gives up its width: at the narrow end of the move there is no
+   room for it beside the logo and the chevron */
+html.rail-moving .tt{opacity:0;display:none;
+  transition:opacity .09s ease,display 0s linear .09s allow-discrete}
+html.rail-moving .rail a,html.rail-moving .rail button,html.rail-moving .rail .tt{white-space:nowrap}
+html.rail-moving .rnav a span,html.rail-moving .rnav button span,html.rail-moving .rc b{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){
+  body{transition:none}.rail{transition:none}.rmini svg{transition:none}.tt,.rc{transition:none}
+  .mark b,.mark>span:not(.rlogo),.rnav a span,.rnav button span,.rnav .off span,.rnav .off i,
+  .tt .tlb,.rc em,.rc .rpc,.rsec,.tsw button,
+  html[data-rail-mini="1"] .mark b,html[data-rail-mini="1"] .mark>span:not(.rlogo),
+  html[data-rail-mini="1"] .rnav a span,html[data-rail-mini="1"] .rnav button span,
+  html[data-rail-mini="1"] .rnav .off span,html[data-rail-mini="1"] .rnav .off i,
+  html[data-rail-mini="1"] .tt .tlb,html[data-rail-mini="1"] .rc em,html[data-rail-mini="1"] .rc .rpc{transition:none}
+}
