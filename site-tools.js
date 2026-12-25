@@ -131,6 +131,9 @@
   }
 
   function btn() {
+    /* the rail carries the pill on every page that has one; only pages without a rail
+       need it built here. The label is painted by apply(), which boot() calls once the
+       DOM and the dictionary are both there. */
     if (document.getElementById('m101theme')) return;
     var f = document.querySelector('footer');
     if (!f) return;
@@ -186,15 +189,39 @@
     }, true);
   }
 
+  /* the rail's track chips carry a pressed state that has to match the stored track,
+     and every page needs that, not just the one that used to do it inline */
+  function syncTrack() {
+    var cur = 'ar';
+    try { cur = localStorage.getItem('mat101.track') || 'ar'; } catch (e) {}
+    var chips = document.querySelectorAll('[data-track]');
+    for (var i = 0; i < chips.length; i++) {
+      chips[i].setAttribute('aria-pressed', chips[i].getAttribute('data-track') === cur ? 'true' : 'false');
+      if (chips[i].getAttribute('data-m101wired')) continue;
+      chips[i].setAttribute('data-m101wired', '1');
+      chips[i].addEventListener('click', function () {
+        var v = this.getAttribute('data-track');
+        if (window.MAT101Track && window.MAT101Track.set) { window.MAT101Track.set(v); return; }
+        try { localStorage.setItem('mat101.track', v); } catch (e) {}
+        location.reload();
+      });
+    }
+  }
+
   function boot() {
     css(); btn(); railDrawer(); railMini(); wire();
+    /* nothing here may depend on who ran first: the dictionary is loaded by the time
+       DOMContentLoaded fires, so paint the current state again from scratch */
+    apply(current());
+    syncTrack();
     /* A page with no dictionary cannot switch language: i18n.js is what carries the
        English track. Leaving the switch there makes a dead control, so it is hidden
        until that page has a dictionary. Remove this block to show it everywhere. */
     if (!(window.M101I18N && window.M101I18N.t)) document.documentElement.setAttribute('data-no-i18n', '');
     /* the pill is painted the moment this file runs, which is before the dictionary has
        decided anything: repaint it when the language lands so it never keeps a stale label */
-    document.addEventListener('m101:lang', function () { apply(current()); });
+    document.addEventListener('m101:lang', function () { apply(current()); syncTrack(); });
+    window.addEventListener('load', function () { apply(current()); syncTrack(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
