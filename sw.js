@@ -1,13 +1,13 @@
 /* Eto.Edu · MAT 101 — offline support.
    Rules: HTML is network-first (never pin a stale page), static assets cache-first,
    audio runtime-cached only after it has actually been fetched. Bump V when the shell changes. */
-var V = 'eto-mat101-v4';
+var V = 'eto-mat101-v5';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
 var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './search-index.js',
   './favicon.ico', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './site.webmanifest',
   './assets/katex/katex.min.css',
-  './img/hero.webp', './img/course-1.webp', './img/course-2.webp'];
+  './img/hero-1.webp', './img/course-1.webp', './img/course-2.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CORE).then(function (c) {

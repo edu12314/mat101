@@ -22,14 +22,14 @@
 <meta property="og:url" content="https://edu12314.github.io/mat101/">
 <meta property="og:title" content="الرياضيات · Eto.Edu">
 <meta property="og:description" content="كل كورسات الرياضيات في مكان واحد — شرح، مسائل محلولة، امتحانات، وورقة قوانين.">
-<meta property="og:image" content="https://edu12314.github.io/mat101/img/hero.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1200">
-<meta property="og:image:alt" content="معادلات مكتوبة بالطباشير على لوح خشب">
+<meta property="og:image" content="https://edu12314.github.io/mat101/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Eto.Edu · MAT 101 — الدوال والمشتقات">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="الرياضيات · Eto.Edu">
 <meta name="twitter:description" content="كل كورسات الرياضيات في مكان واحد.">
-<meta name="twitter:image" content="https://edu12314.github.io/mat101/img/hero.jpg">
+<meta name="twitter:image" content="https://edu12314.github.io/mat101/share.png">
 <style>
 
 :root{
@@ -109,8 +109,23 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
 html[data-theme="dark"] .hero p{color:#B9B3A7}
 .heroArt{margin:0;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--paper);
   box-shadow:0 30px 60px -40px rgba(28,36,48,.55)}
-.heroArt picture,.heroArt img{display:block;width:100%;height:auto}
-.heroArt img{aspect-ratio:4/3;object-fit:cover}
+.heroArt{position:relative;aspect-ratio:4/3}
+.heroArt .hf{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;z-index:1}
+.heroArt .hf.on{opacity:1;z-index:2}
+.heroArt picture,.heroArt img{display:block;width:100%;height:100%}
+.heroArt img{object-fit:cover;object-position:center}
+@keyframes hfDrift{from{transform:scale(1)}to{transform:scale(1.04)}}
+.heroArt .hf.on img{animation:hfDrift 7s ease-out both}
+@media (prefers-reduced-motion:reduce){.heroArt .hf{transition:none}.heroArt .hf.on img{animation:none!important}}
+.presence{display:flex;align-items:center;gap:9px;margin:var(--s4) 0 0;font:700 13px/1.2 Cairo;color:#4C4740;flex-wrap:wrap}
+.presence b{font:800 17px/1 Cairo;color:var(--ink);font-variant-numeric:tabular-nums;min-width:4.6ch;display:inline-block;text-align:center}
+.presence .pest{font:600 13px/1.2 Cairo;color:#6F6960;margin-inline-start:8px;white-space:nowrap}
+html[data-theme="dark"] .presence .pest{color:#9A948A}
+.pdot{width:8px;height:8px;border-radius:50%;background:#1FA97A;flex:0 0 auto;animation:pdot 2.4s ease-out infinite}
+@keyframes pdot{0%{box-shadow:0 0 0 0 rgba(31,169,122,.5)}70%{box-shadow:0 0 0 8px rgba(31,169,122,0)}100%{box-shadow:0 0 0 0 rgba(31,169,122,0)}}
+html[data-theme="dark"] .presence{color:#B9B3A7}
+html[data-theme="dark"] .presence b{color:#ECE8DF}
+@media (prefers-reduced-motion:reduce){.pdot{animation:none}}
 @media (max-width:900px){.hero{grid-template-columns:1fr;gap:var(--s5)}.heroArt{order:2}}
 .strip{display:flex;gap:var(--s5);flex-wrap:wrap;margin:var(--s6) 0 0;padding:var(--s4) 0;
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -177,6 +192,7 @@ html[data-theme="dark"] .close .cta a.p{color:#12151A}
 @media print{.cc.locked,.feat,.close .art{display:none}}
 
 </style>
+<link rel="preload" as="image" href="img/hero-1.webp" type="image/webp">
 </head>
 <body>
 <div class="wrap">
@@ -185,8 +201,19 @@ html[data-theme="dark"] .close .cta a.p{color:#12151A}
       <div class="sub"><b>Eto.Edu</b> · Mathematics</div>
       <h1>الرياضيات<em>Mathematics — every course, in one place</em></h1>
       <p>كل كورسات الرياضيات في مكان واحد: كل فصل مشروح بالصوت والصورة، ومسائل محلولة خطوة بخطوة، وامتحانات بتصحح نفسها، وورقة قوانين تطبعها وتاخدها معاك. ابدأ بـ Math 1، والباقي بييجي ورا بعضه.</p>
+      <div class="presence">
+        <span class="pdot" aria-hidden="true"></span>
+        <b id="presenceNum" dir="ltr">1,040</b>
+        <span>طالب فاتح دلوقتي</span>
+        <span class="pest">· تقديري</span>
+      </div>
     </div>
-    <figure class="heroArt"><picture><source srcset="img/hero.webp" type="image/webp"><img src="img/hero.jpg" width="1600" height="1200" alt="معادلات مكتوبة بالطباشير على لوح خشب"></picture></figure>
+    <figure class="heroArt" id="heroArt">
+    <div class="hf on"><picture><source srcset="img/hero-1.webp" type="image/webp"><img src="img/hero-1.jpg" width="1100" height="734" alt="كتاب رياضيات مفتوح على صفحة تكاملات، وعدسة مكبّرة فوق معادلة" fetchpriority="high" decoding="async"></picture></div>
+    <div class="hf"><picture><source data-srcset="img/hero-2.webp" type="image/webp"><img data-src="img/hero-2.jpg" width="1100" height="825" alt="" decoding="async"></picture></div>
+    <div class="hf"><picture><source data-srcset="img/hero-3.webp" type="image/webp"><img data-src="img/hero-3.jpg" width="1100" height="825" alt="" decoding="async"></picture></div>
+    <div class="hf"><picture><source data-srcset="img/hero-4.webp" type="image/webp"><img data-src="img/hero-4.jpg" width="1100" height="734" alt="" decoding="async"></picture></div>
+    </figure>
   </header>
 
   <div class="strip">
@@ -238,7 +265,7 @@ var COURSES = [
   },
   {
     id: 'math2', name: 'Math 2', ar: 'رياضيات 2', sub: 'MAT 102 · coming next term',
-    live: false, href: 'math2.html', tag: 'الترم التاني', art: {webp: 'img/course-2.webp', jpg: 'img/course-2.jpg', w: 800, h: 450, alt: 'ورق مربعات بخطوط رفيعة'},
+    live: false, href: 'math2.html', tag: 'الترم التاني', art: {webp: 'img/course-2.webp', jpg: 'img/course-2.jpg', w: 800, h: 450, alt: 'يد بتكتب تكامل بالطباشير على سبورة خضرا'},
     
     desc: 'التكامل والمتتابعات والمتسلسلات. الكورس ده لسه بيتجهز وهينزل الترم الجاي.',
     stats: [], chapters: [],
@@ -282,6 +309,88 @@ var COURSES = [
   });
 
   document.getElementById('stCourses').textContent = COURSES.filter(function (c) { return c.live; }).length;
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('heroArt'); if(!box) return;
+  var frames=[].slice.call(box.querySelectorAll('.hf'));
+  if(frames.length<2) return;
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var i=0, timer=null;
+  function load(k){
+    var f=frames[k], img=f.querySelector('img'), src=f.querySelector('source');
+    if(img.getAttribute('data-src')){ img.src=img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+    if(src&&src.getAttribute('data-srcset')){ src.srcset=src.getAttribute('data-srcset'); src.removeAttribute('data-srcset'); }
+  }
+  function warm(){ for(var k=1;k<frames.length;k++) load(k); }
+  function step(){
+    var prev=frames[i];
+    i=(i+1)%frames.length;
+    load(i);
+    frames[i].style.zIndex='3'; prev.style.zIndex='2';
+    frames[i].classList.add('on');
+    (function(p){ setTimeout(function(){ if(p!==frames[i]) p.classList.remove('on'); p.style.zIndex='1'; },1500); })(prev);
+  }
+  function start(){ if(reduce.matches) return; stop(); timer=setInterval(step,7000); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  function calm(){ stop(); frames.forEach(function(f,k){ f.classList.toggle('on',k===0); f.style.zIndex=k===0?'2':'1'; }); }
+  function idle(){ if('requestIdleCallback' in window){ requestIdleCallback(warm,{timeout:2500}); } else { setTimeout(warm,1200); } }
+  if(document.readyState==='complete'){ idle(); } else { window.addEventListener('load',idle); }
+  if(reduce.matches) calm(); else start();
+  if(reduce.addEventListener) reduce.addEventListener('change',function(){ reduce.matches?calm():start(); });
+  document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+})();
+</script>
+<script>
+/* Presence counter - SIMULATED, NOT MEASURED.
+   There is no backend and no analytics behind this number. It is a smooth curve of typical
+   daily activity by Cairo local time (busy in the evening, almost empty between 3 and 5 am)
+   with a small random walk so it moves. Nothing here reflects real visitors. If this ever
+   needs to show real traffic, this whole block has to be replaced by a real source. */
+(function(){
+  var el=document.getElementById('presenceNum'); if(!el) return;
+  var ANCH=[700,420,160,45,30,70,210,480,760,960,1020,1060,1080,1080,1100,1120,1140,1160,1180,1200,1200,1170,1080,880];
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+  var shown=0, walk=0, timer=null;
+  function cairoHour(){
+    var d=new Date();
+    try{
+      var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);
+      var h=0,m=0;
+      for(var i=0;i<p.length;i++){ if(p[i].type==='hour') h=+p[i].value; if(p[i].type==='minute') m=+p[i].value; }
+      return (h%24)+m/60;
+    }catch(e){ return d.getHours()+d.getMinutes()/60; }
+  }
+  function base(){
+    var t=cairoHour(), i=Math.floor(t), f=t-i;
+    var a=ANCH[i%24], b=ANCH[(i+1)%24];
+    var s=(1-Math.cos(f*Math.PI))/2;
+    return a+(b-a)*s;
+  }
+  function target(){
+    var v=base()*(1+walk);
+    return Math.max(12, Math.round(v));
+  }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  function paint(n){ el.textContent=fmt(n); }
+  function tick(){
+    walk=(walk+(Math.random()-0.5)*0.03)*0.7;
+    if(walk>0.03) walk=0.03; if(walk<-0.03) walk=-0.03;
+    var to=target();
+    if(reduce.matches){ shown=to; paint(shown); return; }
+    var from=shown, t0=performance.now(), dur=620;
+    function step(now){
+      var k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3);
+      shown=Math.round(from+(to-from)*e); paint(shown);
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function loop(){ if(timer) clearInterval(timer); timer=setInterval(tick, 4000+Math.round(Math.random()*2000)); }
+  shown=target(); paint(shown);
+  tick(); loop();
+  if(reduce.addEventListener) reduce.addEventListener('change',function(){ loop(); });
 })();
 </script>
 </body>
