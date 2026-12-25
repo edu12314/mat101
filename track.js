@@ -168,7 +168,8 @@
     '#top .m101sw-top:focus-visible{outline:2px solid #7C9BFF;outline-offset:2px;border-radius:4px}',
     '@media (max-width:520px){#top .m101sw-top{font-size:10.5px}}',
     '#ctl .m101sw-ctl{font-family:Cairo,sans-serif;font-size:11.5px;opacity:.8}',
-    '#ctl .m101sw-ctl:hover{opacity:1}'
+    '#ctl .m101sw-ctl:hover{opacity:1}',
+    '@media print{#m101gate{display:none!important}.m101sw,.m101sep,#top .m101sw-top,#ctl .m101sw-ctl{display:none!important}}'
   ].join('');
 
   function style() {
