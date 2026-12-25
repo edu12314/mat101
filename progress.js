@@ -306,4 +306,5 @@
     setTimeout(boot, 0);
   }
   window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
+  document.addEventListener('m101:lang', function () { try { render(); renderMisses(); } catch (e) {} });
 })();

@@ -1,10 +1,12 @@
 /* Eto.Edu · MAT 101 — offline support.
-   Rules: HTML is network-first (never pin a stale page), static assets cache-first,
-   audio runtime-cached only after it has actually been fetched. Bump V when the shell changes. */
-var V = 'eto-mat101-v5';
+   Rules: HTML is network-first (never pin a stale page), scripts and stylesheets are
+   network-first too (an online visitor must never get yesterday's track.js next to
+   today's page), images and icons stay cache-first, audio is runtime-cached only after
+   it has actually been fetched. Bump V when the shell changes. */
+var V = 'eto-mat101-v6';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
-var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './search-index.js',
+var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './search-index.js',
   './favicon.ico', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './site.webmanifest',
   './assets/katex/katex.min.css',
   './img/hero-1.webp', './img/course-1.webp', './img/course-2.webp'];
@@ -27,6 +29,7 @@ function isDoc(req) {
   return req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
 }
 function isAudio(url) { return /\.(mp3|m4a|wav)$/i.test(url.pathname); }
+function isCode(url) { return /\.(js|mjs|css)$/i.test(url.pathname); }
 function isAsset(url) { return /\.(css|js|mjs|woff2?|ttf|png|jpe?g|webp|svg|ico|webmanifest)$/i.test(url.pathname); }
 
 /* HTML: always try the network first so a pushed fix lands on the next reload. */
@@ -44,7 +47,23 @@ function networkFirst(req) {
   });
 }
 
-/* Static assets: cache first, refresh in the background. */
+/* Scripts and stylesheets: the network wins, the cache is only the offline fallback.
+   Serving a cached script next to a fresh page is how a page ends up in two languages. */
+function networkFirstCode(req) {
+  return fetch(req, { cache: 'no-store' }).then(function (res) {
+    if (res && (res.ok || res.type === 'opaque')) {
+      var copy = res.clone();
+      caches.open(CORE).then(function (c) { c.put(req, copy); });
+    }
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (hit) {
+      return hit || new Response('', { status: 504, statusText: 'Offline' });
+    });
+  });
+}
+
+/* Images, icons and the manifest: cache first, refresh in the background. */
 function cacheFirst(req) {
   return caches.match(req).then(function (hit) {
     var net = fetch(req).then(function (res) {
@@ -120,5 +139,6 @@ self.addEventListener('fetch', function (e) {
 
   if (isDoc(req)) { e.respondWith(networkFirst(req)); return; }
   if (isAudio(url)) { e.respondWith(audioFirst(req)); return; }
+  if (isCode(url)) { e.respondWith(networkFirstCode(req)); return; }
   if (isAsset(url)) { e.respondWith(cacheFirst(req)); return; }
 });
