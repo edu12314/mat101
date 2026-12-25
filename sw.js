@@ -1,0 +1,109 @@
+/* Eto.Edu · MAT 101 — offline support.
+   Rules: HTML is network-first (never pin a stale page), static assets cache-first,
+   audio runtime-cached only after it has actually been fetched. Bump V when the shell changes. */
+var V = 'eto-mat101-v3';
+var CORE = V + '-core';
+var AUDIO = V + '-audio';
+var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './search-index.js',
+  './favicon.ico', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './site.webmanifest',
+  './assets/katex/katex.min.css'];
+
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CORE).then(function (c) {
+    return Promise.all(SHELL.map(function (u) {
+      return c.add(new Request(u, { cache: 'reload' })).catch(function () { /* one missing file must not block install */ });
+    }));
+  }).then(function () { return self.skipWaiting(); }));
+});
+
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (keys) {
+    return Promise.all(keys.map(function (k) { if (k.indexOf(V) !== 0) return caches.delete(k); }));
+  }).then(function () { return self.clients.claim(); }));
+});
+
+function isDoc(req) {
+  return req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') >= 0;
+}
+function isAudio(url) { return /\.(mp3|m4a|wav)$/i.test(url.pathname); }
+function isAsset(url) { return /\.(css|js|mjs|woff2?|ttf|png|jpe?g|svg|ico|webmanifest)$/i.test(url.pathname); }
+
+/* HTML: always try the network first so a pushed fix lands on the next reload. */
+function networkFirst(req) {
+  return fetch(req, { cache: 'no-store' }).then(function (res) {
+    if (res && res.ok) {
+      var copy = res.clone();
+      caches.open(CORE).then(function (c) { c.put(req, copy); });
+    }
+    return res;
+  }).catch(function () {
+    return caches.match(req).then(function (hit) {
+      return hit || caches.match('./offline.html') || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+    });
+  });
+}
+
+/* Static assets: cache first, refresh in the background. */
+function cacheFirst(req) {
+  return caches.match(req).then(function (hit) {
+    var net = fetch(req).then(function (res) {
+      if (res && (res.ok || res.type === 'opaque')) {
+        var copy = res.clone();
+        caches.open(CORE).then(function (c) { c.put(req, copy); });
+      }
+      return res;
+    }).catch(function () { return hit; });
+    return hit || net;
+  });
+}
+
+/* Audio: only served from cache when the bytes are actually there; Range requests are
+   answered from the cached copy, anything else goes to the network untouched. */
+function audioFirst(req) {
+  var url = req.url;
+  return caches.open(AUDIO).then(function (c) {
+    return c.match(url).then(function (hit) {
+      if (!hit) {
+        return fetch(req).then(function (res) {
+          if (res.status === 200 && res.type !== 'opaque') {
+            var copy = res.clone();
+            c.put(url, copy);
+          }
+          return res;
+        });
+      }
+      var range = req.headers.get('range');
+      if (!range) return hit;
+      var m = /bytes=(\d+)-(\d*)/.exec(range);
+      if (!m) return hit;
+      return hit.arrayBuffer().then(function (buf) {
+        var start = parseInt(m[1], 10);
+        var end = m[2] ? parseInt(m[2], 10) : buf.byteLength - 1;
+        if (start >= buf.byteLength) return hit;
+        end = Math.min(end, buf.byteLength - 1);
+        var slice = buf.slice(start, end + 1);
+        return new Response(slice, {
+          status: 206, statusText: 'Partial Content',
+          headers: {
+            'Content-Range': 'bytes ' + start + '-' + end + '/' + buf.byteLength,
+            'Accept-Ranges': 'bytes',
+            'Content-Length': String(slice.byteLength),
+            'Content-Type': hit.headers.get('Content-Type') || 'audio/mpeg'
+          }
+        });
+      }).catch(function () { return hit; });
+    });
+  });
+}
+
+self.addEventListener('fetch', function (e) {
+  var req = e.request;
+  if (req.method !== 'GET') return;
+  var url;
+  try { url = new URL(req.url); } catch (err) { return; }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+
+  if (isDoc(req)) { e.respondWith(networkFirst(req)); return; }
+  if (isAudio(url)) { e.respondWith(audioFirst(req)); return; }
+  if (isAsset(url)) { e.respondWith(cacheFirst(req)); return; }
+});
