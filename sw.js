@@ -6,7 +6,7 @@
 var V = 'eto-mat101-v6';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
-var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './search-index.js',
+var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './ui.js', './chrome.css', './search-index.js',
   './favicon.ico', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './site.webmanifest',
   './assets/katex/katex.min.css',
   './img/hero-1.webp', './img/course-1.webp', './img/course-2.webp'];
@@ -32,18 +32,28 @@ function isAudio(url) { return /\.(mp3|m4a|wav)$/i.test(url.pathname); }
 function isCode(url) { return /\.(js|mjs|css)$/i.test(url.pathname); }
 function isAsset(url) { return /\.(css|js|mjs|woff2?|ttf|png|jpe?g|webp|svg|ico|webmanifest)$/i.test(url.pathname); }
 
-/* HTML: always try the network first so a pushed fix lands on the next reload. */
+/* HTML: the network leads, so a pushed fix lands on the next load. When a copy is
+   already cached (a prefetch, or the last visit) the network gets a short head start
+   and the cached copy is shown if it is slow, while the network response still
+   refreshes the cache for the next one. Offline, the cache is the answer. */
 function networkFirst(req) {
-  return fetch(req, { cache: 'no-store' }).then(function (res) {
+  var net = fetch(req, { cache: 'no-store' }).then(function (res) {
     if (res && res.ok) {
       var copy = res.clone();
       caches.open(CORE).then(function (c) { c.put(req, copy); });
     }
     return res;
-  }).catch(function () {
-    return caches.match(req).then(function (hit) {
-      return hit || caches.match('./offline.html') || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-    });
+  });
+  return caches.match(req).then(function (hit) {
+    if (!hit) {
+      return net.catch(function () {
+        return caches.match('./offline.html') || new Response('Offline', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      });
+    }
+    return Promise.race([
+      net.catch(function () { return hit; }),
+      new Promise(function (resolve) { setTimeout(function () { resolve(hit); }, 220); })
+    ]);
   });
 }
 

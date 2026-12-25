@@ -250,6 +250,9 @@
 
   function mountSwitch() {
     if (document.getElementById('m101sw')) return;
+    /* the rail carries the track switch on every page that has one; the footer copy is
+       a duplicate there and only belongs on pages without a rail */
+    if (document.querySelector('.rail .tsw')) return;
     var foot = document.querySelector('footer');
     if (foot) {
       var sep = document.createElement('span');

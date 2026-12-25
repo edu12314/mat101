@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="ui.js"></script>
+<script src="cursor.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>امتحن نفسك · MAT 101 — Eto.Edu</title>
@@ -11,6 +13,7 @@
 <script src="progress.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="chrome.css">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -108,14 +111,65 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
 </style>
 </head>
 <body>
+<div class="rscrim" id="rscrim" aria-hidden="true"></div>
+<div class="shell">
+<aside class="rail" id="rail" aria-label="التنقل السريع" data-i18n-aria="rail.aria">
+    <div class="rtop">
+      <a class="mark" href="index.html"><span class="rlogo"><img src="icon-192.png" alt="" width="192" height="192" decoding="async"></span><b>Eto.Edu</b><span>MAT 101</span></a>
+      <div class="rtools">
+        <button id="m101theme" class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي" data-i18n-aria="theme.aria"><span class="gi gi-moon" aria-hidden="true"></span><span class="tlb">ليلي</span></button>
+        <button class="rmini" id="rmini" type="button" aria-controls="rail" aria-expanded="true" aria-label="صغّر القائمة" data-i18n-aria="rail.collapse"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.4 4.6 7 10l5.4 5.4"/></svg></button>
+      </div>
+    </div>
+    <nav class="rnav" aria-label="أقسام الموقع" data-i18n-aria="rail.navAria">
+      <a href="index.html" class="on" aria-current="page" title="الرئيسية" data-i18n-title="rail.home"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 9.7 10 3.5l6.8 6.2V17a.7.7 0 0 1-.7.7h-4V13H7.9v4.7h-4A.7.7 0 0 1 3.2 17z"/></svg><span data-i18n="rail.home">الرئيسية</span></a>
+      <a href="math1.html" title="Math 1"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.4c-1.5-1.1-3.3-1.7-5.2-1.7v11c1.9 0 3.7.6 5.2 1.7 1.5-1.1 3.3-1.7 5.2-1.7v-11c-1.9 0-3.7.6-5.2 1.7z"/><path d="M10 5.4v11"/></svg><span>Math 1</span></a>
+      <span class="off" aria-disabled="true" title="Math 2"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.4c-1.5-1.1-3.3-1.7-5.2-1.7v11c1.9 0 3.7.6 5.2 1.7 1.5-1.1 3.3-1.7 5.2-1.7v-11c-1.9 0-3.7.6-5.2 1.7z"/><path d="M10 5.4v11"/></svg><span>Math 2</span><i data-i18n="rail.soon">قريبًا</i></span>
+      <a href="plan.html" title="خطة الليلة" data-i18n-title="rail.plan"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 6.4h12.8v9.9H3.6z"/><path d="M3.6 6.4V4.5h12.8v1.9"/><path d="M7 3.1v2.7M13 3.1v2.7"/></svg><span data-i18n="rail.plan">خطة الليلة</span></a>
+      <a href="review.html" title="مراجعة سريعة" data-i18n-title="rail.review"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 10a6.2 6.2 0 1 1-1.9-4.5"/><path d="M16.2 3.5v3.3h-3.3"/></svg><span data-i18n="rail.review">مراجعة سريعة</span></a>
+      <a href="mistakes.html" title="أخطائي" data-i18n-title="rail.mistakes"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.4a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2z"/><path d="M6.9 10.2l2.1 2.1 4.2-4.5"/></svg><span data-i18n="rail.mistakes">أخطائي</span></a>
+      <a href="formulas.html" title="ورقة القوانين" data-i18n-title="rail.formulas"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.4 3.4h6.2l3 3v10.2H5.4z"/><path d="M11.6 3.4v3h3"/><path d="M7.7 10.4h4.6M7.7 13.2h3.1"/></svg><span data-i18n="rail.formulas">ورقة القوانين</span></a>
+      <a href="graph.html" title="الرسم البياني" data-i18n-title="rail.graph"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 16.4h13.2"/><path d="M4.7 15.1 8.3 9.2l3 3 4.3-6.7"/></svg><span data-i18n="rail.graph">الرسم البياني</span></a>
+      <button type="button" id="rsearchbtn" aria-expanded="false" aria-controls="rfind" title="البحث" data-i18n-title="rail.search"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.1 3.6a5.4 5.4 0 1 0 0 10.8 5.4 5.4 0 0 0 0-10.8z"/><path d="M13.2 13.2 17 17"/></svg><span data-i18n="rail.search">البحث</span></button>
+    </nav>
+    <div class="rfind" id="rfind" hidden>
+      <div class="find">
+        <input id="m101search" type="search" autocomplete="off" placeholder="ابحث: مشتقة، limit، مسألة 12…" aria-label="ابحث في الموقع" data-i18n-ph="rail.searchPh" data-i18n-aria="rail.searchAria">
+        <div class="findres" id="m101find" hidden></div>
+      </div>
+    </div>
+    <div class="rsec" data-i18n="rail.courses">الكورسات</div>
+    <a class="rc" href="math1.html">
+      <b data-short="M1">Math 1</b>
+      <em data-i18n="c.math1.railMeta">رياضيات 1 · MAT 101</em>
+      <div class="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="تقدّمك في Math 1" data-i18n-aria="rail.progAria"><i id="rb1"></i></div>
+      <div class="rpc"><b id="rp1">0%</b><span id="rpd">0/330 خطوة</span></div>
+    </a>
+    <div class="rc locked">
+      <b data-short="M2">Math 2</b>
+      <em data-i18n="c.math2.railMeta">رياضيات 2 · الترم التاني</em>
+      <div class="rbar"><i></i></div>
+      <div class="rpc"><span data-i18n="rail.locked">لسه مش مفتوح</span></div>
+    </div>
+    <div class="rsec" data-i18n="rail.track">مسار الشرح</div>
+    <div class="tsw" role="group" aria-label="مسار الشرح" data-i18n-aria="rail.trackAria">
+      <button type="button" data-track="ar" aria-pressed="true" data-i18n="track.ar">عربي</button>
+      <button type="button" data-track="lg" aria-pressed="false" data-i18n="track.lg">لغات</button>
+    </div>
+  </aside>
 <div class="wrap">
+<div class="topbar">
+      <a class="tbmark" href="index.html">Eto.Edu<span>MAT 101</span></a>
+      <div class="tbbtns">
+        <button class="menu" id="railbtn" type="button" aria-expanded="false" aria-controls="rail" aria-label="افتح القائمة" data-i18n-aria="menu.aria"><span class="gi gi-bars" aria-hidden="true"></span><span data-i18n="menu.label">القائمة</span></button>
+      </div>
+    </div>
   <header class="head">
     <div>
       <div class="kicker"><b class="brand">Eto.Edu</b> · MAT 101</div>
       <h1>امتحن نفسك<em>Ten questions a chapter</em></h1>
       <p class="lede">عشرة أسئلة على كل فصل، من نفس نوع مسائل الحل. تصحيح فوري، وفي الآخر قايمة بالظبط اللي تراجعه ولينك يوديك للمشهد اللي بيشرحه.</p>
     </div>
-    <a class="back" dir="ltr" href="math1.html">← Math 1</a>
   </header>
 
   <div class="chips" id="chips"></div>
@@ -134,11 +188,16 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
     <div class="review" id="review"></div>
     <div class="acts">
       <button class="btn" id="again" type="button">أعد الفصل ده</button>
-      <a class="btn ghost" href="math1.html">رجوع للكورس</a>
     </div>
   </section>
 
-  <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
+  <footer class="fsite">
+    <div class="fin">
+      <p class="feye"><span dir="ltr">Eto.Edu · MAT 101</span></p>
+      <p class="fcopy"><span dir="ltr">© Eto.Edu - Mohammed Saad</span></p>
+      <p class="fsup"><span class="flab" data-i18n="foot.support">الدعم والاستفسارات</span><a class="fnum" data-phone href="tel:+201096925903">01096925903</a></p>
+    </div>
+  </footer>
 </div>
 <script>
 (function(){
@@ -257,5 +316,6 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
 })();
 </script>
 <script src="gloss.js"></script>
+</div>
 </body>
 </html>

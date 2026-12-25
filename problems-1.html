@@ -1,6 +1,8 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="ui.js"></script>
+<script src="cursor.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1C2430">
@@ -175,7 +177,7 @@ function home(){
 function player(L){
   document.body.classList.add('player');
   document.body.insertAdjacentHTML('afterbegin',`
-  <header><a class="btn" href="index.html">الرئيسية | Home</a><div id="ttl">${tt(L.title)}</div></header>
+  <header><div id="ttl">${tt(L.title)}</div></header>
   <div id="top" dir="ltr"><span id="cnt">0:00 / 0:00</span><input id="bar" type="range" min="0" max="1000" value="0" aria-label="Progress"></div>
   <main><div id="stage"><div id="chip"></div><div id="scene"></div><div id="scriptBox" hidden></div><button id="start" aria-label="Play"></button></div></main>
   <nav id="ctl" dir="ltr">

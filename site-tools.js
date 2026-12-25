@@ -15,7 +15,7 @@
     else document.documentElement.removeAttribute('data-theme');
     var b = document.getElementById('m101theme');
     if (b) {
-      b.innerHTML = icon(t === 'dark' ? 'sun' : 'moon') + L(t === 'dark' ? 'theme.light' : 'theme.dark', t === 'dark' ? 'نهاري' : 'ليلي');
+      b.innerHTML = icon(t === 'dark' ? 'sun' : 'moon') + '<span class="tlb">' + L(t === 'dark' ? 'theme.light' : 'theme.dark', t === 'dark' ? 'نهاري' : 'ليلي') + '</span>';
       b.setAttribute('aria-label', L('theme.aria', 'تبديل الوضع الليلي'));
       b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
       b.title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
@@ -147,7 +147,55 @@
     apply(current());
   }
 
-  function boot() { css(); btn(); wire(); }
+  /* ------------------------------------------------------- the rail drawer */
+  function railDrawer() {
+    var rail = document.getElementById('rail'), scrim = document.getElementById('rscrim'), btn = document.getElementById('railbtn');
+    if (!rail || !btn) return;
+    function open(v) {
+      if (v) document.body.setAttribute('data-rail', 'open'); else document.body.removeAttribute('data-rail');
+      btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+      btn.setAttribute('aria-label', L(v ? 'menu.ariaOpen' : 'menu.aria', v ? 'اقفل القائمة' : 'افتح القائمة'));
+      if (scrim) scrim.classList.toggle('on', !!v);
+    }
+    btn.addEventListener('click', function () { open(document.body.getAttribute('data-rail') !== 'open'); });
+    if (scrim) scrim.addEventListener('click', function () { open(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && document.body.getAttribute('data-rail') === 'open') { open(false); btn.focus(); }
+    });
+    rail.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
+    window.addEventListener('resize', function () { if (window.innerWidth >= 900) open(false); });
+  }
+
+  /* ------------------------------------------------------- collapsible rail */
+  function railMini() {
+    var b = document.getElementById('rmini');
+    if (!b) return;
+    var root = document.documentElement;
+    function set(mini, keep) {
+      if (mini) root.setAttribute('data-rail-mini', '1');
+      else root.removeAttribute('data-rail-mini');
+      b.setAttribute('aria-expanded', mini ? 'false' : 'true');
+      b.setAttribute('aria-label', L(mini ? 'rail.expand' : 'rail.collapse', mini ? 'وسّع القائمة' : 'صغّر القائمة'));
+      if (keep) { try { localStorage.setItem('mat101.rail', mini ? 'mini' : 'full'); } catch (e) {} }
+    }
+    set(root.getAttribute('data-rail-mini') === '1', false);
+    b.addEventListener('click', function () { set(root.getAttribute('data-rail-mini') !== '1', true); });
+    var s = document.getElementById('rsearchbtn');
+    if (s) s.addEventListener('click', function () {
+      if (root.getAttribute('data-rail-mini') === '1') set(false, true);
+    }, true);
+  }
+
+  function boot() {
+    css(); btn(); railDrawer(); railMini(); wire();
+    /* A page with no dictionary cannot switch language: i18n.js is what carries the
+       English track. Leaving the switch there makes a dead control, so it is hidden
+       until that page has a dictionary. Remove this block to show it everywhere. */
+    if (!(window.M101I18N && window.M101I18N.t)) document.documentElement.setAttribute('data-no-i18n', '');
+    /* the pill is painted the moment this file runs, which is before the dictionary has
+       decided anything: repaint it when the language lands so it never keeps a stale label */
+    document.addEventListener('m101:lang', function () { apply(current()); });
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();

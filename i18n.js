@@ -25,7 +25,7 @@
       'strip.chapters': 'فصول',
       'strip.scenes': 'مشهد بصوت',
       'strip.problems': 'مسألة محلولة',
-      'strip.hours': 'ساعة صوت لكل مسار',
+      'strip.hours': 'ساعة صوت للمسارين',
       'sec.courses': 'الكورسات',
       'sec.courses.em': 'Courses',
       'sec.here': 'إيه اللي موجود على الموقع',
@@ -79,6 +79,10 @@
       'rail.formulas': 'ورقة القوانين',
       'rail.graph': 'الرسم البياني',
       'rail.search': 'البحث',
+      'back.label': 'رجوع',
+      'foot.support': 'الدعم والاستفسارات',
+      'rail.collapse': 'صغّر القائمة',
+      'rail.expand': 'وسّع القائمة',
       'rail.courses': 'الكورسات',
       'rail.track': 'مسار الشرح',
       'rail.trackAria': 'مسار الشرح',
@@ -153,7 +157,7 @@
       'strip.chapters': 'chapters',
       'strip.scenes': 'narrated scenes',
       'strip.problems': 'worked problems',
-      'strip.hours': 'hours of audio per track',
+      'strip.hours': 'hours of audio, both tracks',
       'sec.courses': 'Courses',
       'sec.courses.em': '',
       'sec.here': 'What is on the site',
@@ -207,6 +211,10 @@
       'rail.formulas': 'Formula sheet',
       'rail.graph': 'Graph',
       'rail.search': 'Search',
+      'back.label': 'Go back',
+      'foot.support': 'Support',
+      'rail.collapse': 'Collapse the menu',
+      'rail.expand': 'Expand the menu',
       'rail.courses': 'Courses',
       'rail.track': 'Track',
       'rail.trackAria': 'Track',
@@ -300,6 +308,8 @@
       if (document.title) document.title = t(h.getAttribute('data-title-key') || 'meta.title');
     }
     h.removeAttribute('data-i18n-pending');
+    /* anything the page built before the language was known can redraw on this */
+    try { document.dispatchEvent(new CustomEvent('m101:lang', { detail: { lang: L } })); } catch (e) {}
   }
   /* translate into a named language, for strings built before a track is chosen */
   function tIn(L, key, vars) {

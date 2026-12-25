@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="ui.js"></script>
+<script src="cursor.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الرياضيات · Eto.Edu — Mathematics</title>
@@ -11,6 +13,7 @@
 <script src="site-tools.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="chrome.css">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
@@ -197,102 +200,9 @@ html[data-theme="dark"] .close .cta a.p{color:#12151A}
 @media print{.cc.locked,.feat,.close .art{display:none}}
 
 
-/* ===== side rail (RTL) ================================================= */
-body{--railw:236px}
-.shell{display:grid;grid-template-columns:var(--railw) minmax(0,1fr);align-items:start}
-.rail{position:sticky;top:0;align-self:start;height:100vh;height:100dvh;overflow:auto;overscroll-behavior:contain;
-  display:flex;flex-direction:column;gap:var(--s3);padding:var(--s4) var(--s4) var(--s5);
-  border-inline-end:1px solid var(--line);background:var(--paper)}
-.rail>*{flex:0 0 auto}
-html[data-theme="dark"] .rail{background:#0E1116}
-.rtop{display:flex;align-items:flex-start;gap:var(--s2);justify-content:space-between}
-.mark{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;font:800 13px/1 Cairo;letter-spacing:.01em;color:var(--ink);text-decoration:none}
-.mark .rlogo{display:block;width:21px;height:30px;overflow:hidden;margin:0 0 9px}
-.mark .rlogo img{display:block;width:52.4px;height:52.4px;margin:-12px 0 0 -16.4px;max-width:none;mix-blend-mode:darken}
-html[data-theme="dark"] .mark .rlogo img{filter:invert(1);mix-blend-mode:lighten}
-.mark span{font:700 9px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.tt{font:700 12px/1 Cairo,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;
-  padding:6px 11px;cursor:pointer;opacity:.8;white-space:nowrap}
-.tt:hover{opacity:1}
-.rnav{display:grid;gap:1px}
-.rnav a,.rnav button,.rnav .off{display:flex;align-items:center;gap:8px;width:100%;text-align:start;
-  font:700 12.5px/1.25 Cairo,sans-serif;color:var(--mute);background:none;border:0;border-radius:10px;
-  padding:7px 9px;cursor:pointer}
-.rnav a:hover,.rnav button:hover{background:rgba(28,36,48,.055);color:var(--ink)}
-.rnav a.on{background:rgba(36,70,214,.09);color:var(--hi)}
-.rnav .off{cursor:default;opacity:.72}
-.rnav .off i{font:700 10.5px/1 Cairo;font-style:normal;letter-spacing:.06em;border:1px solid var(--line);
-  border-radius:999px;padding:3px 6px;margin-inline-start:auto;color:var(--mute)}
-html[data-theme="dark"] .rnav a:hover,html[data-theme="dark"] .rnav button:hover{background:rgba(236,232,223,.07)}
-html[data-theme="dark"] .rnav a.on{background:rgba(138,166,255,.14)}
-.rsec{font:700 11px/1 Cairo;color:var(--mute);padding:0 9px}
-.rfind .find{margin:0}
-.rfind .find input{font-size:12.5px;padding:9px 11px;border-radius:11px}
-.rfind .findres a{font-size:12px;padding:8px 10px}
-.rfind .findres .e{display:none}
-.rc{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit}
-.rc:hover{border-color:#C9BFAB}
-.rc b{font:800 12.5px/1.25 Cairo}
-.rc em{font:600 10px/1.25 Cairo;font-style:normal;color:var(--mute)}
-.rbar{height:5px;border-radius:999px;background:#EDE7DA;overflow:hidden}
-.rbar i{display:block;height:100%;border-radius:999px;background:var(--hi);width:0;transition:width .4s ease}
-html[data-theme="dark"] .rbar{background:#2B313B}
-.rpc{display:flex;gap:6px;align-items:baseline;font:700 10.5px/1 Cairo;color:var(--mute);font-variant-numeric:tabular-nums}
-.rpc b{font:800 11px/1 Cairo;color:var(--ink)}
-.rc.locked{opacity:.92}
-.tsw{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
-.tsw button{flex:1;font:700 11.5px/1 Cairo,sans-serif;padding:7px 0;border-radius:999px;border:0;background:none;
-  color:var(--mute);cursor:pointer}
-.tsw button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-html[data-theme="dark"] .tsw button[aria-pressed="true"]{background:#ECE8DF;color:#12151A}
-.topbar{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s5)}
-.tbmark{display:none;flex-direction:column;gap:3px;font:800 13px/1 Cairo;color:var(--ink)}
-.tbmark span{font:700 9px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
-.tbbtns{display:flex;align-items:center;gap:var(--s2);margin-inline-start:auto}
-.menu{display:none;align-items:center;gap:6px;font:800 12px/1 Cairo,sans-serif;color:var(--ink);
-  background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
-.menu:hover{border-color:#C9BFAB}
-.menu:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
-.rscrim{position:fixed;inset:0;z-index:55;background:rgba(18,22,28,.44);opacity:0;pointer-events:none;
-  transition:opacity .22s ease}
-.rscrim.on{opacity:1;pointer-events:auto}
-@media (max-width:1100px){.hero{grid-template-columns:1fr;gap:var(--s5)}.heroArt{order:2}}
-@media (max-width:899px){
-  .shell{grid-template-columns:minmax(0,1fr)}
-  .rail{position:fixed;top:0;right:0;bottom:0;width:min(84vw,306px);height:100%;z-index:60;
-    transform:translateX(101%);transition:transform .24s cubic-bezier(.2,.7,.3,1);visibility:hidden;
-    border-inline-end:0;border-inline-start:1px solid var(--line);background:var(--paper);
-    box-shadow:-30px 0 70px -46px rgba(20,26,34,.8)}
-  html[data-theme="dark"] .rail{background:#171B22}
-  .rnav a,.rnav button,.rnav .off{padding:10px 9px}
-  body[data-rail="open"] .rail{transform:none;visibility:visible}
-  body[data-rail="open"]{overflow:hidden}
-  .tbmark{display:flex}
-  .menu{display:inline-flex}
-  .topbar{margin-bottom:var(--s4)}
-}
-@media (min-width:900px){.rscrim{display:none}}
-@media (prefers-reduced-motion:reduce){.rail{transition:none}.rscrim{transition:none}.rbar i{transition:none}}
-@media print{.rail,.rscrim,.menu,.tt,.topbar{display:none!important}.shell{display:block}}
 
-/* ===== language mode (لغات): English + LTR ============================== */
-html[data-i18n-pending] body{opacity:0}
-html[data-i18n-pending]{background:#F6F3EC}
-html[data-theme="dark"][data-i18n-pending]{background:#12151A}
-[hidden]{display:none!important}
-.sec em:empty{display:none}
-html[lang="en"] .hero h1{letter-spacing:-.025em}
-html[lang="en"] .hero p{max-width:34em}
-html[lang="en"] .rnav a,html[lang="en"] .rnav button,html[lang="en"] .rnav .off{font-size:13px}
-html[lang="en"] .rc b{letter-spacing:.01em}
-html[lang="en"] .close .cta a{letter-spacing:.01em}
-@media (max-width:899px){
-  html[lang="en"] .rail{right:auto;left:0;border-inline-start:0;border-inline-end:1px solid var(--line);
-    transform:translateX(-101%);box-shadow:30px 0 70px -46px rgba(20,26,34,.8)}
-  html[lang="en"] body[data-rail="open"] .rail{transform:none}
-}
 
-/* selection + the ring cursor (cursor.js) */
+/* selection (cursor.js draws the pointer) */
 ::selection{background:#D7DEF8;color:#12151A}
 html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
 .tt{display:inline-flex;align-items:center;gap:5px}
@@ -305,22 +215,26 @@ html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
 <link rel="preload" as="image" href="img/hero-1.webp" type="image/webp">
 </head>
 <body>
+<div class="vframe" aria-hidden="true"></div>
 <div class="shell">
   <aside class="rail" id="rail" aria-label="التنقل السريع" data-i18n-aria="rail.aria">
     <div class="rtop">
       <a class="mark" href="index.html"><span class="rlogo"><img src="icon-192.png" alt="" width="192" height="192" decoding="async"></span><b>Eto.Edu</b><span>MAT 101</span></a>
-      <button class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي" data-i18n-aria="theme.aria"><span class="gi gi-moon" aria-hidden="true"></span>ليلي</button>
+      <div class="rtools">
+        <button id="m101theme" class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي" data-i18n-aria="theme.aria"><span class="gi gi-moon" aria-hidden="true"></span><span class="tlb">ليلي</span></button>
+        <button class="rmini" id="rmini" type="button" aria-controls="rail" aria-expanded="true" aria-label="صغّر القائمة" data-i18n-aria="rail.collapse"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.4 4.6 7 10l5.4 5.4"/></svg></button>
+      </div>
     </div>
     <nav class="rnav" aria-label="أقسام الموقع" data-i18n-aria="rail.navAria">
-      <a href="index.html" class="on" aria-current="page" data-i18n="rail.home">الرئيسية</a>
-      <a href="math1.html">Math 1</a>
-      <span class="off" aria-disabled="true">Math 2 <i data-i18n="rail.soon">قريبًا</i></span>
-      <a href="plan.html" data-i18n="rail.plan">خطة الليلة</a>
-      <a href="review.html" data-i18n="rail.review">مراجعة سريعة</a>
-      <a href="mistakes.html" data-i18n="rail.mistakes">أخطائي</a>
-      <a href="formulas.html" data-i18n="rail.formulas">ورقة القوانين</a>
-      <a href="graph.html" data-i18n="rail.graph">الرسم البياني</a>
-      <button type="button" id="rsearchbtn" aria-expanded="false" aria-controls="rfind" data-i18n="rail.search">البحث</button>
+      <a href="index.html" class="on" aria-current="page" title="الرئيسية" data-i18n-title="rail.home"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 9.7 10 3.5l6.8 6.2V17a.7.7 0 0 1-.7.7h-4V13H7.9v4.7h-4A.7.7 0 0 1 3.2 17z"/></svg><span data-i18n="rail.home">الرئيسية</span></a>
+      <a href="math1.html" title="Math 1"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.4c-1.5-1.1-3.3-1.7-5.2-1.7v11c1.9 0 3.7.6 5.2 1.7 1.5-1.1 3.3-1.7 5.2-1.7v-11c-1.9 0-3.7.6-5.2 1.7z"/><path d="M10 5.4v11"/></svg><span>Math 1</span></a>
+      <span class="off" aria-disabled="true" title="Math 2"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 5.4c-1.5-1.1-3.3-1.7-5.2-1.7v11c1.9 0 3.7.6 5.2 1.7 1.5-1.1 3.3-1.7 5.2-1.7v-11c-1.9 0-3.7.6-5.2 1.7z"/><path d="M10 5.4v11"/></svg><span>Math 2</span><i data-i18n="rail.soon">قريبًا</i></span>
+      <a href="plan.html" title="خطة الليلة" data-i18n-title="rail.plan"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.6 6.4h12.8v9.9H3.6z"/><path d="M3.6 6.4V4.5h12.8v1.9"/><path d="M7 3.1v2.7M13 3.1v2.7"/></svg><span data-i18n="rail.plan">خطة الليلة</span></a>
+      <a href="review.html" title="مراجعة سريعة" data-i18n-title="rail.review"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.2 10a6.2 6.2 0 1 1-1.9-4.5"/><path d="M16.2 3.5v3.3h-3.3"/></svg><span data-i18n="rail.review">مراجعة سريعة</span></a>
+      <a href="mistakes.html" title="أخطائي" data-i18n-title="rail.mistakes"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3.4a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2z"/><path d="M6.9 10.2l2.1 2.1 4.2-4.5"/></svg><span data-i18n="rail.mistakes">أخطائي</span></a>
+      <a href="formulas.html" title="ورقة القوانين" data-i18n-title="rail.formulas"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.4 3.4h6.2l3 3v10.2H5.4z"/><path d="M11.6 3.4v3h3"/><path d="M7.7 10.4h4.6M7.7 13.2h3.1"/></svg><span data-i18n="rail.formulas">ورقة القوانين</span></a>
+      <a href="graph.html" title="الرسم البياني" data-i18n-title="rail.graph"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.4 16.4h13.2"/><path d="M4.7 15.1 8.3 9.2l3 3 4.3-6.7"/></svg><span data-i18n="rail.graph">الرسم البياني</span></a>
+      <button type="button" id="rsearchbtn" aria-expanded="false" aria-controls="rfind" title="البحث" data-i18n-title="rail.search"><svg class="ni" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.1 3.6a5.4 5.4 0 1 0 0 10.8 5.4 5.4 0 0 0 0-10.8z"/><path d="M13.2 13.2 17 17"/></svg><span data-i18n="rail.search">البحث</span></button>
     </nav>
     <div class="rfind" id="rfind" hidden>
       <div class="find">
@@ -330,13 +244,13 @@ html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
     </div>
     <div class="rsec" data-i18n="rail.courses">الكورسات</div>
     <a class="rc" href="math1.html">
-      <b>Math 1</b>
+      <b data-short="M1">Math 1</b>
       <em data-i18n="c.math1.railMeta">رياضيات 1 · MAT 101</em>
       <div class="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="تقدّمك في Math 1" data-i18n-aria="rail.progAria"><i id="rb1"></i></div>
       <div class="rpc"><b id="rp1">0%</b><span id="rpd">0/330 خطوة</span></div>
     </a>
     <div class="rc locked">
-      <b>Math 2</b>
+      <b data-short="M2">Math 2</b>
       <em data-i18n="c.math2.railMeta">رياضيات 2 · الترم التاني</em>
       <div class="rbar"><i></i></div>
       <div class="rpc"><span data-i18n="rail.locked">لسه مش مفتوح</span></div>
@@ -352,7 +266,6 @@ html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
     <div class="topbar">
       <a class="tbmark" href="index.html">Eto.Edu<span>MAT 101</span></a>
       <div class="tbbtns">
-        <button id="m101theme" class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي" data-i18n-aria="theme.aria"><span class="gi gi-moon" aria-hidden="true"></span>ليلي</button>
         <button class="menu" id="railbtn" type="button" aria-expanded="false" aria-controls="rail" aria-label="افتح القائمة" data-i18n-aria="menu.aria"><span class="gi gi-bars" aria-hidden="true"></span><span data-i18n="menu.label">القائمة</span></button>
       </div>
     </div>
@@ -381,7 +294,7 @@ html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
     <div><b id="stChapters">5</b><span data-i18n="strip.chapters">فصول</span></div>
     <div><b id="stScenes">80</b><span data-i18n="strip.scenes">مشهد بصوت</span></div>
     <div><b id="stProblems">250</b><span data-i18n="strip.problems">مسألة محلولة</span></div>
-    <div><b id="stHours">2.3</b><span data-i18n="strip.hours">ساعة صوت لكل مسار</span></div>
+    <div><b id="stHours">4.6</b><span data-i18n="strip.hours">ساعة صوت للمسارين</span></div>
   </div>
 
   <h2 class="sec"><span data-i18n="sec.courses">الكورسات</span> <em data-i18n="sec.courses.em">Courses</em></h2>
@@ -410,7 +323,13 @@ html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
     <figure class="art"><img src="assets/art/course-1.svg" width="480" height="220" alt=""></figure>
   </section>
 
-  <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
+  <footer class="fsite">
+    <div class="fin">
+      <p class="feye"><span dir="ltr">Eto.Edu · MAT 101</span></p>
+      <p class="fcopy"><span dir="ltr">© Eto.Edu - Mohammed Saad</span></p>
+      <p class="fsup"><span class="flab" data-i18n="foot.support">الدعم والاستفسارات</span><a class="fnum" data-phone href="tel:+201096925903">01096925903</a></p>
+    </div>
+  </footer>
   </div>
 </div>
 <div class="rscrim" id="rscrim"></div>
@@ -564,7 +483,8 @@ var COURSES = [
   function paint() {
     for (var i = 0; i < btns.length; i++) {
       btns[i].innerHTML = '<span class="gi gi-' + (isDark() ? 'sun' : 'moon') + '" aria-hidden="true"></span>' +
-        (isDark() ? T('theme.light', 'نهاري') : T('theme.dark', 'ليلي'));
+        '<span class="tlb">' + (isDark() ? T('theme.light', 'نهاري') : T('theme.dark', 'ليلي')) + '</span>';
+      btns[i].setAttribute('aria-label', T('theme.aria', 'تبديل الوضع الليلي'));
       btns[i].setAttribute('aria-pressed', isDark() ? 'true' : 'false');
       btns[i].title = isDark() ? 'Switch to light' : 'Switch to dark';
     }
@@ -581,23 +501,6 @@ var COURSES = [
   if (window.MutationObserver) new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* drawer under 900px */
-  var rail = document.getElementById('rail'), scrim = document.getElementById('rscrim'), btn = document.getElementById('railbtn');
-  function open(v) {
-    if (v) document.body.setAttribute('data-rail', 'open'); else document.body.removeAttribute('data-rail');
-    if (btn) {
-      btn.setAttribute('aria-expanded', v ? 'true' : 'false');
-      btn.setAttribute('aria-label', T(v ? 'menu.ariaOpen' : 'menu.aria', v ? 'اقفل القائمة' : 'افتح القائمة'));
-    }
-    if (scrim) scrim.classList.toggle('on', !!v);
-  }
-  if (btn) btn.addEventListener('click', function () { open(document.body.getAttribute('data-rail') !== 'open'); });
-  if (scrim) scrim.addEventListener('click', function () { open(false); });
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && document.body.getAttribute('data-rail') === 'open') { open(false); if (btn) btn.focus(); }
-  });
-  if (rail) rail.addEventListener('click', function (e) { if (e.target.closest('a')) open(false); });
-  window.addEventListener('resize', function () { if (window.innerWidth >= 900) open(false); });
-
   /* progress */
   (function () {
     var o = {};
@@ -639,6 +542,5 @@ var COURSES = [
   }
 })();
 </script>
-<script src="cursor.js"></script>
 </body>
 </html>
