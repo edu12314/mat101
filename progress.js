@@ -142,7 +142,7 @@
     var rows = CH.map(function (c) {
       var a = cnt(o, 'ch', c.n), b = cnt(o, 'pr', c.n), tot = c.s + PRN, done = a + b;
       return '<div class="pch">' +
-        '<div class="ph"><b>' + ('0' + c.n) + '</b><span>' + c.ar + '</span><em dir="ltr">' + done + '/' + tot + '</em></div>' +
+        '<div class="ph"><b>' + ('0' + c.n) + '</b><span>' + L('c.math1.ch' + c.n, c.ar) + '</span><em dir="ltr">' + done + '/' + tot + '</em></div>' +
         '<div class="pbar"><i style="width:' + pct(done, tot) + '%"></i></div>' +
         '<div class="pc2"><span>' + L('prog.ch', 'شرح') + ' <bdi dir="ltr">' + a + '/' + c.s + '</bdi></span>' +
         '<span>' + L('prog.pr', 'حل') + ' <bdi dir="ltr">' + b + '/' + PRN + '</bdi></span></div>' +
@@ -205,6 +205,13 @@
     var chip = document.getElementById('chip');
     if (chip) {
       var sync = function () {
+        /* the player marks the chip with the scene index, so an English-only chip still tracks */
+        var d = chip.getAttribute('data-si');
+        if (d !== null && d !== '') {
+          var di = +d;
+          if (di !== cur) { cur = di; save(); }
+          return;
+        }
         var idx = byTitle[(chip.textContent || '').trim()];
         if (idx === undefined || idx === cur) return;
         cur = idx;
@@ -242,7 +249,7 @@
       b.className = 'btn';
       b.id = 'm101resume';
       b.type = 'button';
-      b.textContent = 'كمّل من هنا · ' + (last.i + 1);
+      b.textContent = L('prog.resume', 'كمّل من هنا') + ' · ' + (last.i + 1);
       b.title = 'Resume at scene ' + (last.i + 1);
       b.onclick = function () { if (jump(last.i)) b.remove(); };
       ctl.appendChild(b);
