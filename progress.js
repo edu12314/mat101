@@ -1,4 +1,4 @@
-/* Eto.Edu · MAT 101 — progress + resume. Local only, no backend. */
+/* Eto.Edu · Mathematics — progress + resume. Local only, no backend. */
 (function () {
   var KEY = 'mat101.prog.v1';
   /* every string this file writes goes through the site dictionary when it is loaded */

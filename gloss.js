@@ -1,4 +1,4 @@
-/* Eto.Edu · MAT 101 — tap an English math term, see it in Arabic. No backend. */
+/* Eto.Edu · Mathematics — tap an English math term, see it in Arabic. No backend. */
 (function () {
   'use strict';
 

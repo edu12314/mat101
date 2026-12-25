@@ -1,4 +1,4 @@
-/* Eto.Edu · MAT 101 — the pointer carries the site letter E on a short chain.
+/* Eto.Edu · Mathematics — the pointer carries the site letter E on a short chain.
    One requestAnimationFrame loop, transforms and opacity only, no layout reads inside
    the loop. The E eases toward a point just under the pointer with a damped spring and
    swings from the horizontal velocity of that target, so it leads on the way out and

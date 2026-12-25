@@ -1,4 +1,4 @@
-/* Eto.Edu · MAT 101 — the fifty quiz questions, shared by quiz.html and exam.html */
+/* Eto.Edu · Mathematics — the fifty quiz questions, shared by quiz.html and exam.html */
 window.MAT101_Q=(function(){
   var Q={};
   Q[1]=[

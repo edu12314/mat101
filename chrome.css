@@ -1,4 +1,4 @@
-/* Eto.Edu · MAT 101 — the chrome every page shares: the side rail, the mobile menu
+/* Eto.Edu · Mathematics — the chrome every page shares: the side rail, the mobile menu
    button, the scrim and the viewport frame. Loaded before each page's own styles. */
 /* ===== side rail (RTL) ================================================= */
 body{--railw:236px}
@@ -13,6 +13,7 @@ html[data-theme="dark"] .rail{background:#0E1116}
 .mark .rlogo{position:relative;display:block;width:21px;height:30px;overflow:hidden;margin:0 0 9px}
 .mark .rlogo img{position:absolute;top:-12px;left:-16.4px;display:block;width:52.4px;height:52.4px;max-width:none;mix-blend-mode:darken}
 html[data-theme="dark"] .mark .rlogo img{filter:invert(1);mix-blend-mode:lighten}
+.mark>span:not(.rlogo){font:700 9.5px/1 Cairo;letter-spacing:.08em;text-transform:none;color:var(--mute)}
 .mark span{font:700 9px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 /* the two wordmark lines are Latin inside an RTL rail: keep each one whole and LTR */
 .mark b,.mark>span:not(.rlogo){direction:ltr;unicode-bidi:isolate;display:block}
@@ -53,7 +54,7 @@ html[data-theme="dark"] .tsw button[aria-pressed="true"]{background:#ECE8DF;colo
 .topbar{display:flex;align-items:center;gap:var(--s3);margin:0 0 var(--s5)}
 @media (min-width:900px){.topbar{display:none}}
 .tbmark{display:none;flex-direction:column;gap:3px;font:800 13px/1 Cairo;color:var(--ink)}
-.tbmark span{font:700 9px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.tbmark span{font:700 9.5px/1 Cairo;letter-spacing:.08em;color:var(--mute)}
 .tbbtns{display:flex;align-items:center;gap:var(--s2);margin-inline-start:auto}
 .menu{display:none;align-items:center;gap:6px;font:800 12px/1 Cairo,sans-serif;color:var(--ink);
   background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}

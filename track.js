@@ -1,4 +1,4 @@
-/* MAT 101 · Eto.Edu — track config, entry question, and audio routing.
+/* Mathematics · Eto.Edu — track config, entry question, and audio routing.
    One file, loaded by every page. To publish a لغات audio repo, fill its base in CFG.lg and set ready:true.
    Nothing else in this file needs editing. */
 (function () {
@@ -197,7 +197,7 @@
     el.setAttribute('lang', gl);
     el.innerHTML =
       '<div class="g" role="dialog" aria-modal="true" aria-labelledby="m101q" tabindex="-1">' +
-        '<div class="k"><b>Eto.Edu</b> · MAT 101</div>' +
+        '<div class="k"><b>Eto.Edu</b> · Mathematics</div>' +
         '<h2 id="m101q">' + G('gate.q', 'ثانوية عامة: لغات ولا عربي؟') + '</h2>' +
         '<p>' + G('gate.p', 'في مسار «لغات» كل مصطلح بيتقال بالإنجليزي، وفي مسار «عربي» بيتقال عربي. اختار مسارك وهنشغّلك النسخة بتاعتك.') + '</p>' +
         '<div class="c">' +

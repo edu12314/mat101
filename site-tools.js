@@ -1,4 +1,4 @@
-/* Eto.Edu · MAT 101 — course search + dark mode. No backend. */
+/* Eto.Edu · Mathematics — course search + dark mode. No backend. */
 (function () {
   var TKEY = 'mat101.theme';
   /* every string this file writes goes through the site dictionary when it is loaded */

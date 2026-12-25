@@ -1,4 +1,4 @@
-/* Eto.Edu · MAT 101 — the first frame, and the way one page arrives at the next.
+/* Eto.Edu · Mathematics — the first frame, and the way one page arrives at the next.
    Loaded in <head> on every page, so it runs before the first paint: the theme and the
    rail width come out of storage here, which is why an arriving page never flashes the
    wrong one. It also puts the shared selection colours and the cross-document view
