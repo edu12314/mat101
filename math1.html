@@ -146,6 +146,13 @@ h1 em.ar{font:600 clamp(14px,1.9vw,17px)/1.45 Cairo;letter-spacing:0;color:var(-
 @media (max-width:640px){.entries{grid-template-columns:1fr}.course{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.course,.entry{transition:none}.course:hover,a.entry:hover{transform:none}}
 
+.mlink{margin:var(--s4) 0 0}
+.mlink a{display:inline-flex;align-items:baseline;gap:8px;font:800 13px/1 Cairo;color:var(--hi);border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:var(--card)}
+.mlink a:hover{border-color:#C9BFAB}
+.mlink .msub{font:600 12px/1 Cairo;color:var(--mute)}
+
+::selection{background:#D7DEF8;color:#12151A}
+html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
 </style>
 </head>
 <body>
@@ -165,7 +172,7 @@ h1 em.ar{font:600 clamp(14px,1.9vw,17px)/1.45 Cairo;letter-spacing:0;color:var(-
   </div>
 
   <div class="prog" id="m101prog" data-mode="full" hidden></div>
-  <div class="misses" id="m101misses" hidden></div>
+  <p class="mlink"><a href="mistakes.html"><span>أخطائي ←</span><span class="msub">الأسئلة اللي غلطت فيها</span></a></p>
 
   <div class="entries">
     <a class="entry" href="explain.html">
@@ -217,5 +224,6 @@ h1 em.ar{font:600 clamp(14px,1.9vw,17px)/1.45 Cairo;letter-spacing:0;color:var(-
 
   <footer><span dir="ltr">© Eto.Edu - Mohammed Saad</span></footer>
 </div>
+<script src="cursor.js"></script>
 </body>
 </html>

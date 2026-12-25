@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الرياضيات · Eto.Edu — Mathematics</title>
+<script src="i18n.js"></script>
+<script>setTimeout(function(){var h=document.documentElement;if(h.getAttribute("data-i18n-pending"))h.removeAttribute("data-i18n-pending");},1600);</script>
 <script src="track.js"></script>
 <script src="search-index.js"></script>
 <script src="site-tools.js"></script>
@@ -15,20 +17,20 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#F6F3EC">
-<meta name="description" content="الرياضيات في مكان واحد: كل كورس مشروح بصوت ومرئي، 250 مسألة محلولة، امتحانات، ورقة قوانين للطباعة، ورسم بياني تفاعلي.">
+<meta name="description" content="الرياضيات في مكان واحد: كل كورس مشروح بصوت ومرئي، 250 مسألة محلولة، امتحانات، ورقة قوانين للطباعة، ورسم بياني تفاعلي." data-i18n-meta="meta.desc">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eto.Edu">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://edu12314.github.io/mat101/">
-<meta property="og:title" content="الرياضيات · Eto.Edu">
-<meta property="og:description" content="كل كورسات الرياضيات في مكان واحد — شرح، مسائل محلولة، امتحانات، وورقة قوانين.">
+<meta property="og:title" content="الرياضيات · Eto.Edu" data-i18n-meta="og.title">
+<meta property="og:description" content="كل كورسات الرياضيات في مكان واحد — شرح، مسائل محلولة، امتحانات، وورقة قوانين." data-i18n-meta="og.desc">
 <meta property="og:image" content="https://edu12314.github.io/mat101/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Eto.Edu · MAT 101 — الدوال والمشتقات">
+<meta property="og:image:alt" content="Eto.Edu · MAT 101 — الدوال والمشتقات" data-i18n-meta="og.alt">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="الرياضيات · Eto.Edu">
-<meta name="twitter:description" content="كل كورسات الرياضيات في مكان واحد.">
+<meta name="twitter:title" content="الرياضيات · Eto.Edu" data-i18n-meta="tw.title">
+<meta name="twitter:description" content="كل كورسات الرياضيات في مكان واحد." data-i18n-meta="tw.desc">
 <meta name="twitter:image" content="https://edu12314.github.io/mat101/share.png">
 <style>
 
@@ -170,6 +172,9 @@ html[data-theme="dark"] .cc .note{color:#EBCE8A}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--s3);margin-top:var(--s4)}
 .feat div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:var(--s4)}
 .feat img{display:block;width:34px;height:34px;margin-bottom:var(--s3)}
+/* the line art is ink + blue on a transparent field: invert the lightness, keep the hue */
+html[data-theme="dark"] .feat img{filter:invert(1) hue-rotate(180deg) brightness(1.06) saturate(1.05)}
+html[data-theme="dark"] .close .art img{filter:invert(1) hue-rotate(180deg) brightness(1.02);opacity:.8}
 .feat b{display:block;font:800 13.5px/1.4 Cairo}
 .feat span{display:block;margin-top:4px;font:600 12.5px/1.65 Cairo;color:var(--mute)}
 .close{margin-top:var(--s7);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);
@@ -200,8 +205,11 @@ body{--railw:236px}
   border-inline-end:1px solid var(--line);background:var(--paper)}
 .rail>*{flex:0 0 auto}
 html[data-theme="dark"] .rail{background:#0E1116}
-.rtop{display:flex;align-items:center;gap:var(--s2);justify-content:space-between}
-.mark{display:inline-flex;flex-direction:column;gap:3px;font:800 13px/1 Cairo;letter-spacing:.01em;color:var(--ink)}
+.rtop{display:flex;align-items:flex-start;gap:var(--s2);justify-content:space-between}
+.mark{display:inline-flex;flex-direction:column;align-items:flex-start;gap:3px;font:800 13px/1 Cairo;letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.mark .rlogo{display:block;width:21px;height:30px;overflow:hidden;margin:0 0 9px}
+.mark .rlogo img{display:block;width:52.4px;height:52.4px;margin:-12px 0 0 -16.4px;max-width:none;mix-blend-mode:darken}
+html[data-theme="dark"] .mark .rlogo img{filter:invert(1);mix-blend-mode:lighten}
 .mark span{font:700 9px/1 Cairo;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
 .tt{font:700 12px/1 Cairo,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;
   padding:6px 11px;cursor:pointer;opacity:.8;white-space:nowrap}
@@ -225,7 +233,7 @@ html[data-theme="dark"] .rnav a.on{background:rgba(138,166,255,.14)}
 .rc{display:grid;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit}
 .rc:hover{border-color:#C9BFAB}
 .rc b{font:800 12.5px/1.25 Cairo}
-.rc em{font:600 10px/1.25 Cairo;font-style:normal;color:var(--mute);direction:rtl}
+.rc em{font:600 10px/1.25 Cairo;font-style:normal;color:var(--mute)}
 .rbar{height:5px;border-radius:999px;background:#EDE7DA;overflow:hidden}
 .rbar i{display:block;height:100%;border-radius:999px;background:var(--hi);width:0;transition:width .4s ease}
 html[data-theme="dark"] .rbar{background:#2B313B}
@@ -266,49 +274,77 @@ html[data-theme="dark"] .tsw button[aria-pressed="true"]{background:#ECE8DF;colo
 @media (min-width:900px){.rscrim{display:none}}
 @media (prefers-reduced-motion:reduce){.rail{transition:none}.rscrim{transition:none}.rbar i{transition:none}}
 @media print{.rail,.rscrim,.menu,.tt,.topbar{display:none!important}.shell{display:block}}
+
+/* ===== language mode (لغات): English + LTR ============================== */
+html[data-i18n-pending] body{opacity:0}
+html[data-i18n-pending]{background:#F6F3EC}
+html[data-theme="dark"][data-i18n-pending]{background:#12151A}
+[hidden]{display:none!important}
+.sec em:empty{display:none}
+html[lang="en"] .hero h1{letter-spacing:-.025em}
+html[lang="en"] .hero p{max-width:34em}
+html[lang="en"] .rnav a,html[lang="en"] .rnav button,html[lang="en"] .rnav .off{font-size:13px}
+html[lang="en"] .rc b{letter-spacing:.01em}
+html[lang="en"] .close .cta a{letter-spacing:.01em}
+@media (max-width:899px){
+  html[lang="en"] .rail{right:auto;left:0;border-inline-start:0;border-inline-end:1px solid var(--line);
+    transform:translateX(-101%);box-shadow:30px 0 70px -46px rgba(20,26,34,.8)}
+  html[lang="en"] body[data-rail="open"] .rail{transform:none}
+}
+
+/* selection + the ring cursor (cursor.js) */
+::selection{background:#D7DEF8;color:#12151A}
+html[data-theme="dark"] ::selection{background:#3B4A78;color:#F4F1E9}
+.tt{display:inline-flex;align-items:center;gap:5px}
+.gi{display:inline-block;flex:0 0 auto;width:10px;height:10px;vertical-align:-1px}
+.gi-moon{border-radius:50%;box-shadow:inset -2.3px 1.5px 0 0 currentColor}
+.gi-sun{--sun:url("data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%20fill%3D%22%23000%22%2F%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%201.5v2.3M10%2016.2v2.3M1.5%2010h2.3M16.2%2010h2.3M4%204l1.6%201.6M14.4%2014.4l1.6%201.6M16%204l-1.6%201.6M5.6%2014.4L4%2016%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");width:11px;height:11px;background:currentColor;-webkit-mask:var(--sun) center/contain no-repeat;mask:var(--sun) center/contain no-repeat}
+.gi-bars{width:11px;height:9px;border-radius:1px;
+  background:repeating-linear-gradient(currentColor 0 1.6px,transparent 1.6px 4px)}
 </style>
 <link rel="preload" as="image" href="img/hero-1.webp" type="image/webp">
 </head>
 <body>
 <div class="shell">
-  <aside class="rail" id="rail" aria-label="التنقل السريع">
+  <aside class="rail" id="rail" aria-label="التنقل السريع" data-i18n-aria="rail.aria">
     <div class="rtop">
-      <a class="mark" href="index.html">Eto.Edu<span>MAT 101</span></a>
-      <button class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي">☾ ليلي</button>
+      <a class="mark" href="index.html"><span class="rlogo"><img src="icon-192.png" alt="" width="192" height="192" decoding="async"></span><b>Eto.Edu</b><span>MAT 101</span></a>
+      <button class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي" data-i18n-aria="theme.aria"><span class="gi gi-moon" aria-hidden="true"></span>ليلي</button>
     </div>
-    <nav class="rnav" aria-label="أقسام الموقع">
-      <a href="index.html" class="on" aria-current="page">الرئيسية</a>
+    <nav class="rnav" aria-label="أقسام الموقع" data-i18n-aria="rail.navAria">
+      <a href="index.html" class="on" aria-current="page" data-i18n="rail.home">الرئيسية</a>
       <a href="math1.html">Math 1</a>
-      <span class="off" aria-disabled="true">Math 2 <i>قريبًا</i></span>
-      <a href="plan.html">خطة الليلة</a>
-      <a href="review.html">مراجعة سريعة</a>
-      <a href="formulas.html">ورقة القوانين</a>
-      <a href="graph.html">الرسم البياني</a>
-      <button type="button" id="rsearchbtn" aria-expanded="false" aria-controls="rfind">البحث</button>
+      <span class="off" aria-disabled="true">Math 2 <i data-i18n="rail.soon">قريبًا</i></span>
+      <a href="plan.html" data-i18n="rail.plan">خطة الليلة</a>
+      <a href="review.html" data-i18n="rail.review">مراجعة سريعة</a>
+      <a href="mistakes.html" data-i18n="rail.mistakes">أخطائي</a>
+      <a href="formulas.html" data-i18n="rail.formulas">ورقة القوانين</a>
+      <a href="graph.html" data-i18n="rail.graph">الرسم البياني</a>
+      <button type="button" id="rsearchbtn" aria-expanded="false" aria-controls="rfind" data-i18n="rail.search">البحث</button>
     </nav>
     <div class="rfind" id="rfind" hidden>
       <div class="find">
-        <input id="m101search" type="search" autocomplete="off" placeholder="ابحث: مشتقة، limit، مسألة 12…" aria-label="ابحث في الموقع">
+        <input id="m101search" type="search" autocomplete="off" placeholder="ابحث: مشتقة، limit، مسألة 12…" aria-label="ابحث في الموقع" data-i18n-ph="rail.searchPh" data-i18n-aria="rail.searchAria">
         <div class="findres" id="m101find" hidden></div>
       </div>
     </div>
-    <div class="rsec">الكورسات</div>
+    <div class="rsec" data-i18n="rail.courses">الكورسات</div>
     <a class="rc" href="math1.html">
       <b>Math 1</b>
-      <em>رياضيات 1 · MAT 101</em>
-      <div class="rbar"><i id="rb1"></i></div>
+      <em data-i18n="c.math1.railMeta">رياضيات 1 · MAT 101</em>
+      <div class="rbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="تقدّمك في Math 1" data-i18n-aria="rail.progAria"><i id="rb1"></i></div>
       <div class="rpc"><b id="rp1">0%</b><span id="rpd">0/330 خطوة</span></div>
     </a>
     <div class="rc locked">
       <b>Math 2</b>
-      <em>رياضيات 2 · الترم التاني</em>
+      <em data-i18n="c.math2.railMeta">رياضيات 2 · الترم التاني</em>
       <div class="rbar"><i></i></div>
-      <div class="rpc"><span>لسه مش مفتوح</span></div>
+      <div class="rpc"><span data-i18n="rail.locked">لسه مش مفتوح</span></div>
     </div>
-    <div class="rsec">مسار الشرح</div>
-    <div class="tsw" role="group" aria-label="مسار الشرح">
-      <button type="button" data-track="ar" aria-pressed="true">عربي</button>
-      <button type="button" data-track="lg" aria-pressed="false">لغات</button>
+    <div class="rsec" data-i18n="rail.track">مسار الشرح</div>
+    <div class="tsw" role="group" aria-label="مسار الشرح" data-i18n-aria="rail.trackAria">
+      <button type="button" data-track="ar" aria-pressed="true" data-i18n="track.ar">عربي</button>
+      <button type="button" data-track="lg" aria-pressed="false" data-i18n="track.lg">لغات</button>
     </div>
   </aside>
 
@@ -316,24 +352,24 @@ html[data-theme="dark"] .tsw button[aria-pressed="true"]{background:#ECE8DF;colo
     <div class="topbar">
       <a class="tbmark" href="index.html">Eto.Edu<span>MAT 101</span></a>
       <div class="tbbtns">
-        <button id="m101theme" class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي">☾ ليلي</button>
-        <button class="menu" id="railbtn" type="button" aria-expanded="false" aria-controls="rail">☰ القائمة</button>
+        <button id="m101theme" class="tt" type="button" data-theme-btn aria-label="تبديل الوضع الليلي" data-i18n-aria="theme.aria"><span class="gi gi-moon" aria-hidden="true"></span>ليلي</button>
+        <button class="menu" id="railbtn" type="button" aria-expanded="false" aria-controls="rail" aria-label="افتح القائمة" data-i18n-aria="menu.aria"><span class="gi gi-bars" aria-hidden="true"></span><span data-i18n="menu.label">القائمة</span></button>
       </div>
     </div>
   <header class="hero">
     <div>
       <div class="sub"><b>Eto.Edu</b> · Mathematics</div>
-      <h1>الرياضيات<em>Mathematics — every course, in one place</em></h1>
-      <p>كل كورسات الرياضيات في مكان واحد: كل فصل مشروح بالصوت والصورة، ومسائل محلولة خطوة بخطوة، وامتحانات بتصحح نفسها، وورقة قوانين تطبعها وتاخدها معاك. ابدأ بـ Math 1، والباقي بييجي ورا بعضه.</p>
+      <h1><span data-i18n="hero.h1">الرياضيات</span><em data-i18n="hero.em">Mathematics — every course, in one place</em></h1>
+      <p data-i18n="hero.p">كل كورسات الرياضيات في مكان واحد: كل فصل مشروح بالصوت والصورة، ومسائل محلولة خطوة بخطوة، وامتحانات بتصحح نفسها، وورقة قوانين تطبعها وتاخدها معاك. ابدأ بـ Math 1، والباقي بييجي ورا بعضه.</p>
       <div class="presence">
         <span class="pdot" aria-hidden="true"></span>
         <b id="presenceNum" dir="ltr">1,040</b>
-        <span>طالب فاتح دلوقتي</span>
-        <span class="pest">· تقديري</span>
+        <span data-i18n="presence.label">طالب فاتح دلوقتي</span>
+        <span class="pest" data-i18n="presence.est">· تقديري</span>
       </div>
     </div>
     <figure class="heroArt" id="heroArt">
-    <div class="hf on"><picture><source srcset="img/hero-1.webp" type="image/webp"><img src="img/hero-1.jpg" width="1100" height="734" alt="كتاب رياضيات مفتوح على صفحة تكاملات، وعدسة مكبّرة فوق معادلة" fetchpriority="high" decoding="async"></picture></div>
+    <div class="hf on"><picture><source srcset="img/hero-1.webp" type="image/webp"><img src="img/hero-1.jpg" width="1100" height="734" alt="كتاب رياضيات مفتوح على صفحة تكاملات، وعدسة مكبّرة فوق معادلة" data-i18n-alt="alt.hero1" fetchpriority="high" decoding="async"></picture></div>
     <div class="hf"><picture><source data-srcset="img/hero-2.webp" type="image/webp"><img data-src="img/hero-2.jpg" width="1100" height="825" alt="" decoding="async"></picture></div>
     <div class="hf"><picture><source data-srcset="img/hero-3.webp" type="image/webp"><img data-src="img/hero-3.jpg" width="1100" height="825" alt="" decoding="async"></picture></div>
     <div class="hf"><picture><source data-srcset="img/hero-4.webp" type="image/webp"><img data-src="img/hero-4.jpg" width="1100" height="734" alt="" decoding="async"></picture></div>
@@ -341,34 +377,34 @@ html[data-theme="dark"] .tsw button[aria-pressed="true"]{background:#ECE8DF;colo
   </header>
 
   <div class="strip">
-    <div><b id="stCourses">1</b><span>كورس مفتوح</span></div>
-    <div><b id="stChapters">5</b><span>فصول</span></div>
-    <div><b id="stScenes">80</b><span>مشهد بصوت</span></div>
-    <div><b id="stProblems">250</b><span>مسألة محلولة</span></div>
-    <div><b id="stHours">2.3</b><span>ساعة صوت لكل مسار</span></div>
+    <div><b id="stCourses">1</b><span data-i18n="strip.courses">كورس مفتوح</span></div>
+    <div><b id="stChapters">5</b><span data-i18n="strip.chapters">فصول</span></div>
+    <div><b id="stScenes">80</b><span data-i18n="strip.scenes">مشهد بصوت</span></div>
+    <div><b id="stProblems">250</b><span data-i18n="strip.problems">مسألة محلولة</span></div>
+    <div><b id="stHours">2.3</b><span data-i18n="strip.hours">ساعة صوت لكل مسار</span></div>
   </div>
 
-  <h2 class="sec">الكورسات <em>Courses</em></h2>
+  <h2 class="sec"><span data-i18n="sec.courses">الكورسات</span> <em data-i18n="sec.courses.em">Courses</em></h2>
   <div class="grid" id="courses"></div>
 
-  <h2 class="sec">إيه اللي موجود على الموقع <em>What is here</em></h2>
+  <h2 class="sec"><span data-i18n="sec.here">إيه اللي موجود على الموقع</span> <em data-i18n="sec.here.em">What is here</em></h2>
   <div class="feat">
-    <div><img src="assets/art/feat-narration.svg" width="34" height="34" alt=""><b>شرح صوتي بمسارين</b><span>كل مشهد بصوته وشرحه، تختار عربي أو لغات في أول مرة.</span></div>
-    <div><img src="assets/art/feat-problems.svg" width="34" height="34" alt=""><b>250 مسألة محلولة</b><span>خمسين مسألة لكل فصل، كل خطوة مشروحة لوحدها.</span></div>
-    <div><img src="assets/art/feat-exams.svg" width="34" height="34" alt=""><b>امتحانات وورقة متوقعة</b><span>50 سؤال اختياري على الفصول، امتحان 20 سؤال، وورقة متوقعة بنموذج إجابة.</span></div>
-    <div><img src="assets/art/feat-formulas.svg" width="34" height="34" alt=""><b>ورقة قوانين للطباعة</b><span>127 قانون مع مثال تحت كل قانون، جاهزة على A4.</span></div>
-    <div><img src="assets/art/feat-graph.svg" width="34" height="34" alt=""><b>رسم بياني تفاعلي</b><span>اكتب أي دالة، حرّك النقطة، وشوف المشتقة على نفس المحاور.</span></div>
-    <div><img src="assets/art/feat-offline.svg" width="34" height="34" alt=""><b>يشتغل أوفلاين</b><span>بعد أول زيارة الصفحات بتتخزن على جهازك، وتفضل شغالة من غير نت.</span></div>
+    <div><img src="assets/art/feat-narration.svg" width="34" height="34" alt=""><b data-i18n="feat.1.b">شرح صوتي بمسارين</b><span data-i18n="feat.1.d">كل مشهد بصوته وشرحه، تختار عربي أو لغات في أول مرة.</span></div>
+    <div><img src="assets/art/feat-problems.svg" width="34" height="34" alt=""><b data-i18n="feat.2.b">250 مسألة محلولة</b><span data-i18n="feat.2.d">خمسين مسألة لكل فصل، كل خطوة مشروحة لوحدها.</span></div>
+    <div><img src="assets/art/feat-exams.svg" width="34" height="34" alt=""><b data-i18n="feat.3.b">امتحانات وورقة متوقعة</b><span data-i18n="feat.3.d">50 سؤال اختياري على الفصول، امتحان 20 سؤال، وورقة متوقعة بنموذج إجابة.</span></div>
+    <div><img src="assets/art/feat-formulas.svg" width="34" height="34" alt=""><b data-i18n="feat.4.b">ورقة قوانين للطباعة</b><span data-i18n="feat.4.d">127 قانون مع مثال تحت كل قانون، جاهزة على A4.</span></div>
+    <div><img src="assets/art/feat-graph.svg" width="34" height="34" alt=""><b data-i18n="feat.5.b">رسم بياني تفاعلي</b><span data-i18n="feat.5.d">اكتب أي دالة، حرّك النقطة، وشوف المشتقة على نفس المحاور.</span></div>
+    <div><img src="assets/art/feat-offline.svg" width="34" height="34" alt=""><b data-i18n="feat.6.b">يشتغل أوفلاين</b><span data-i18n="feat.6.d">بعد أول زيارة الصفحات بتتخزن على جهازك، وتفضل شغالة من غير نت.</span></div>
   </div>
 
   <section class="close">
     <div>
-      <h2>ابدأ من هنا</h2>
-      <p>افتح Math 1 وامشي على الفصول بالترتيب، أو لو الوقت ضايق، اعمل خطة على الوقت اللي فاضلك وهي تقولك تشوف إيه الأول وتحل إيه.</p>
+      <h2 data-i18n="close.h2">ابدأ من هنا</h2>
+      <p data-i18n="close.p">افتح Math 1 وامشي على الفصول بالترتيب، أو لو الوقت ضايق، اعمل خطة على الوقت اللي فاضلك وهي تقولك تشوف إيه الأول وتحل إيه.</p>
       <div class="cta">
-        <a class="p" href="math1.html">افتح Math 1 ←</a>
-        <a class="s" href="plan.html">خطة الليلة ←</a>
-        <a class="s" href="review.html">مراجعة سريعة ←</a>
+        <a class="p" href="math1.html" data-i18n="close.cta1">افتح Math 1 ←</a>
+        <a class="s" href="plan.html" data-i18n="close.cta2">خطة الليلة ←</a>
+        <a class="s" href="review.html" data-i18n="close.cta3">مراجعة سريعة ←</a>
       </div>
     </div>
     <figure class="art"><img src="assets/art/course-1.svg" width="480" height="220" alt=""></figure>
@@ -379,52 +415,48 @@ html[data-theme="dark"] .tsw button[aria-pressed="true"]{background:#ECE8DF;colo
 </div>
 <div class="rscrim" id="rscrim"></div>
 <script>
-/* add a course here and the grid follows — no markup to touch */
+/* one course table: every visible string is a dictionary key, so the grid follows both
+   the course list and the language. Add a course here, no markup to touch. */
+var T = window.M101I18N ? window.M101I18N.t : function (k) { return k; };
 var COURSES = [
   {
-    id: 'math1', name: 'Math 1', ar: 'رياضيات 1', sub: 'MAT 101 · Calculus & algebra',
-    live: true, href: 'math1.html', art: {webp: 'img/course-1.webp', jpg: 'img/course-1.jpg', w: 800, h: 532, alt: 'ورقة فيها أرقام وحسابات'},
-    
-    desc: 'الأساسيات الجبرية، الدوال، النهايات والاتصال، المشتقات، وتطبيقات المشتقة.',
-    stats: [['5', 'فصول'], ['80', 'مشهد'], ['250', 'مسألة'], ['50', 'سؤال']],
-    chapters: ['الأساسيات الجبرية', 'الدوال', 'النهايات والاتصال', 'المشتقات', 'تطبيقات المشتقة']
+    id: 'math1', live: true, href: 'math1.html',
+    art: {webp: 'img/course-1.webp', jpg: 'img/course-1.jpg', w: 800, h: 532, altKey: 'alt.course1'},
+    keys: {ar: 'c.math1.ar', sub: 'c.math1.sub', desc: 'c.math1.desc', tag: 'c.math1.tag', go: 'c.math1.go'},
+    stats: [['5', 'c.math1.s1'], ['80', 'c.math1.s2'], ['250', 'c.math1.s3'], ['50', 'c.math1.s4']],
+    chapters: ['c.math1.ch1', 'c.math1.ch2', 'c.math1.ch3', 'c.math1.ch4', 'c.math1.ch5']
   },
   {
-    id: 'math2', name: 'Math 2', ar: 'رياضيات 2', sub: 'MAT 102 · coming next term',
-    live: false, href: 'math2.html', tag: 'الترم التاني', art: {webp: 'img/course-2.webp', jpg: 'img/course-2.jpg', w: 800, h: 450, alt: 'يد بتكتب تكامل بالطباشير على سبورة خضرا'},
-    
-    desc: 'التكامل والمتتابعات والمتسلسلات. الكورس ده لسه بيتجهز وهينزل الترم الجاي.',
-    stats: [], chapters: [],
-    note: 'Math 2 لسه مش مفتوح — بينزل الترم التاني إن شاء الله.'
+    id: 'math2', live: false, href: 'math2.html',
+    art: {webp: 'img/course-2.webp', jpg: 'img/course-2.jpg', w: 800, h: 450, altKey: 'alt.course2'},
+    keys: {ar: 'c.math2.ar', sub: 'c.math2.sub', desc: 'c.math2.desc', tag: 'c.math2.tag', go: 'c.math2.locked', note: 'c.math2.note'},
+    stats: [], chapters: []
   }
 ];
 
 (function () {
   var el = document.getElementById('courses');
   el.innerHTML = COURSES.map(function (c) {
-    var tag = c.live ? '<span class="tag">مفتوح</span>' : '<span class="tag soon">' + (c.tag || 'قريبًا') + '</span>';
-    var art = c.art ? '<div class="art"><picture><source srcset="' + c.art.webp + '" type="image/webp">' +
-      '<img src="' + c.art.jpg + '" width="' + c.art.w + '" height="' + c.art.h + '" alt="' + c.art.alt + '" loading="lazy"></picture></div>' : '';
+    var tag = '<span class="tag' + (c.live ? '' : ' soon') + '">' + T(c.keys.tag) + '</span>';
+    var art = '<div class="art"><picture><source srcset="' + c.art.webp + '" type="image/webp">' +
+      '<img src="' + c.art.jpg + '" width="' + c.art.w + '" height="' + c.art.h + '" alt="' + T(c.art.altKey) + '" loading="lazy"></picture></div>';
     var stats = c.stats.length ? '<div class="stats">' + c.stats.map(function (s) {
-      return '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>';
+      return '<div><b>' + s[0] + '</b><span>' + T(s[1]) + '</span></div>';
     }).join('') + '</div>' : '';
-    var chs = c.chapters.length ? '<div class="chs">' + c.chapters.map(function (x) {
-      return '<span>' + x + '</span>';
+    var chs = c.chapters.length ? '<div class="chs">' + c.chapters.map(function (k) {
+      return '<span>' + T(k) + '</span>';
     }).join('') + '</div>' : '';
-    var go = c.live ? 'افتح الكورس ←' : 'لسه مش مفتوح';
+    var head = '<h3>' + T(c.keys.ar) + '<em>' + T(c.keys.sub) + '</em></h3>' +
+      '<p>' + T(c.keys.desc) + '</p>';
     if (c.live) {
       return '<a class="cc live" href="' + c.href + '">' +
-        '<div class="top">' + tag + '</div>' + art +
-        '<h3>' + c.ar + '<em>' + c.name + ' · ' + c.sub + '</em></h3>' +
-        '<p>' + c.desc + '</p>' + stats + chs +
-        '<span class="go">' + go + '</span></a>';
+        '<div class="top">' + tag + '</div>' + art + head + stats + chs +
+        '<span class="go">' + T(c.keys.go) + '</span></a>';
     }
     return '<div class="cc locked">' +
-      '<div class="top">' + tag + '</div>' + art +
-      '<h3>' + c.ar + '<em>' + c.name + ' · ' + c.sub + '</em></h3>' +
-      '<p>' + c.desc + '</p>' +
-      '<button class="go" type="button" data-note="' + c.id + '">' + go + '</button>' +
-      '<div class="note" id="note-' + c.id + '">' + (c.note || 'قريبًا.') + '</div></div>';
+      '<div class="top">' + tag + '</div>' + art + head +
+      '<button class="go" type="button" data-note="' + c.id + '">' + T(c.keys.go) + '</button>' +
+      '<div class="note" id="note-' + c.id + '">' + T(c.keys.note) + '</div></div>';
   }).join('');
 
   [].forEach.call(el.querySelectorAll('button[data-note]'), function (b) {
@@ -521,15 +553,18 @@ var COURSES = [
 </script>
 <script>
 /* side rail: theme mirror, mobile drawer, progress, track switch, rail search.
+   Every string comes from i18n.js, so the rail speaks whatever track is active.
    progress is read from the same localStorage store progress.js writes (mat101.prog.v1):
    80 scenes + 5x50 problems = 330 steps. Nothing leaves the device. */
 (function () {
   var root = document.documentElement, TKEY = 'mat101.theme';
+  var T = window.M101I18N ? window.M101I18N.t : function (k, fb) { return fb || k; };
   var btns = [].slice.call(document.querySelectorAll('[data-theme-btn]'));
   function isDark() { return root.getAttribute('data-theme') === 'dark'; }
   function paint() {
     for (var i = 0; i < btns.length; i++) {
-      btns[i].textContent = isDark() ? '☀ نهاري' : '☾ ليلي';
+      btns[i].innerHTML = '<span class="gi gi-' + (isDark() ? 'sun' : 'moon') + '" aria-hidden="true"></span>' +
+        (isDark() ? T('theme.light', 'نهاري') : T('theme.dark', 'ليلي'));
       btns[i].setAttribute('aria-pressed', isDark() ? 'true' : 'false');
       btns[i].title = isDark() ? 'Switch to light' : 'Switch to dark';
     }
@@ -542,13 +577,17 @@ var COURSES = [
   }
   for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', toggle);
   paint();
+  document.addEventListener('DOMContentLoaded', paint);
   if (window.MutationObserver) new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
 
   /* drawer under 900px */
   var rail = document.getElementById('rail'), scrim = document.getElementById('rscrim'), btn = document.getElementById('railbtn');
   function open(v) {
     if (v) document.body.setAttribute('data-rail', 'open'); else document.body.removeAttribute('data-rail');
-    if (btn) btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+    if (btn) {
+      btn.setAttribute('aria-expanded', v ? 'true' : 'false');
+      btn.setAttribute('aria-label', T(v ? 'menu.ariaOpen' : 'menu.aria', v ? 'اقفل القائمة' : 'افتح القائمة'));
+    }
     if (scrim) scrim.classList.toggle('on', !!v);
   }
   if (btn) btn.addEventListener('click', function () { open(document.body.getAttribute('data-rail') !== 'open'); });
@@ -570,7 +609,9 @@ var COURSES = [
     var bar = document.getElementById('rb1'), pc = document.getElementById('rp1'), pd = document.getElementById('rpd');
     if (bar) bar.style.width = p + '%';
     if (pc) pc.textContent = p + '%';
-    if (pd) pd.textContent = t + '/' + TOTAL + ' خطوة';
+    if (pd) pd.textContent = T('rail.steps', '{done}/{total} خطوة').replace('{done}', t).replace('{total}', TOTAL);
+    var track = document.querySelector('.rc [role="progressbar"]');
+    if (track) track.setAttribute('aria-valuenow', p);
   })();
 
   /* track switch — same store track.js owns; a change reloads into that track */
@@ -598,5 +639,6 @@ var COURSES = [
   }
 })();
 </script>
+<script src="cursor.js"></script>
 </body>
 </html>

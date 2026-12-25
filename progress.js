@@ -1,6 +1,8 @@
 /* Eto.Edu · MAT 101 — progress + resume. Local only, no backend. */
 (function () {
   var KEY = 'mat101.prog.v1';
+  /* every string this file writes goes through the site dictionary when it is loaded */
+  function L(k, fb) { return (window.M101I18N && window.M101I18N.t) ? window.M101I18N.t(k) : fb; }
   var CH = [
     { n: 1, ar: 'الأساسيات الجبرية', en: 'Algebraic fundamentals', s: 12 },
     { n: 2, ar: 'الدوال', en: 'Functions', s: 15 },
@@ -114,7 +116,7 @@
     el.hidden = false;
 
     if (mode === 'mini') {
-      el.innerHTML = '<div class="ph"><b>تقدّمك</b><span class="pc">' + p + '%</span></div>' +
+      el.innerHTML = '<div class="ph"><b>' + L('prog.title', 'تقدّمك') + '</b><span class="pc">' + p + '%</span></div>' +
         '<div class="pbar"><i style="width:' + p + '%"></i></div>' +
         (t ? resumeLink(o, 'mini') : '');
       return;
@@ -125,12 +127,12 @@
       return '<div class="pch">' +
         '<div class="ph"><b>' + ('0' + c.n) + '</b><span>' + c.ar + '</span><em dir="ltr">' + done + '/' + tot + '</em></div>' +
         '<div class="pbar"><i style="width:' + pct(done, tot) + '%"></i></div>' +
-        '<div class="pc2"><span>شرح <bdi dir="ltr">' + a + '/' + c.s + '</bdi></span>' +
-        '<span>حل <bdi dir="ltr">' + b + '/' + PRN + '</bdi></span></div>' +
+        '<div class="pc2"><span>' + L('prog.ch', 'شرح') + ' <bdi dir="ltr">' + a + '/' + c.s + '</bdi></span>' +
+        '<span>' + L('prog.pr', 'حل') + ' <bdi dir="ltr">' + b + '/' + PRN + '</bdi></span></div>' +
         '</div>';
     }).join('');
 
-    el.innerHTML = '<div class="ph"><b>تقدّمك</b><span class="pn">خلصت <bdi dir="ltr">' + t + '/' + TOTAL + '</bdi> خطوة</span>' +
+    el.innerHTML = '<div class="ph"><b>' + L('prog.title', 'تقدّمك') + '</b><span class="pn">' + L('prog.done', 'خلصت {done}/{total} خطوة').replace('{done}', '<bdi dir="ltr">' + t + '</bdi>').replace('{total}', TOTAL) + '</span>' +
       '<span class="pc">' + p + '%</span></div>' +
       '<div class="pbar"><i style="width:' + p + '%"></i></div>' +
       rows + (t ? resumeLink(o, 'full') : '');
@@ -141,8 +143,9 @@
     if (!l) return '';
     var c = CH[l.n - 1];
     if (!c) return '';
-    var label = (l.kind === 'ch' ? 'الفصل ' + ord(l.n) : 'مسائل الفصل ' + ord(l.n)) + ' · المشهد ' + (l.i + 1);
-    return '<a class="presume" href="' + target(l.kind, l.n) + '#go">كمّل من هنا <span>' + label + '</span></a>';
+    var label = (l.kind === 'ch' ? L('prog.chapter', 'الفصل {n}') : L('prog.problems', 'مسائل الفصل {n}')).replace('{n}', l.n) +
+      ' · ' + L('prog.scene', 'المشهد {n}').replace('{n}', l.i + 1);
+    return '<a class="presume" href="' + target(l.kind, l.n) + '#go">' + L('prog.resume', 'كمّل من هنا') + ' <span>' + label + '</span></a>';
   }
 
   /* ---------------------------------------------------------------- tracking */
@@ -271,20 +274,20 @@
           '<circle cx="160" cy="94" r="24" stroke="#2446D6" stroke-width="2.4"/>' +
           '<path d="M150 94l7 7 14-16" stroke="#2446D6" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
         '</svg>' +
-        '<div><b>لسه مفيش حاجة غلطت فيها</b><span>أول ما تغلط في سؤال في الكويز أو في الامتحان، المسألة اللي بتشرح نفس الفكرة هتظهر هنا، وتقدر تعلّمها «عرفتها» لما تظبطها.</span></div>' +
+        '<div><b>' + L('misses.emptyB', 'لسه مفيش حاجة غلطت فيها') + '</b><span>' + L('misses.emptyD', 'أول ما تغلط في سؤال في الكويز أو في الامتحان، المسألة اللي بتشرح نفس الفكرة هتظهر هنا، وتقدر تعلّمها «عرفتها» لما تظبطها.') + '</span></div>' +
       '</div>';
       return;
     }
     el.hidden = false;
-    el.innerHTML = '<div class="ph"><b>اللي غلطت فيه</b><span class="pn">' + rows.length +
-      (rows.length === 1 ? ' مسألة' : ' مسائل') + '</span></div><ul>' +
+    el.innerHTML = '<div class="ph"><b>' + L('misses.title', 'اللي غلطت فيه') + '</b><span class="pn">' + rows.length +
+      ' ' + (rows.length === 1 ? L('misses.count1', 'مسألة') : L('misses.countN', 'مسائل')) + '</span></div><ul>' +
       rows.map(function (r) {
-        var head = r.p ? ('مسألة ' + r.p) : 'مسائل الفصل';
+        var head = r.p ? L('misses.problem', 'مسألة {n}').replace('{n}', r.p) : L('misses.chapterProblems', 'مسائل الفصل');
         var href = 'problems-' + r.c + '.html' + (r.p ? '#p' + r.p : '');
         return '<li><span class="mn">' + ('0' + r.c) + ' · ' + head + '</span>' +
           '<span class="mt">' + r.topic + '</span>' +
-          '<a href="' + href + '">افتح المسألة ←</a>' +
-          '<button type="button" class="mx" data-c="' + r.c + '" data-p="' + r.q + '">عرفتها ✓</button></li>';
+          '<a href="' + href + '">' + L('misses.open', 'افتح المسألة ←') + '</a>' +
+          '<button type="button" class="mx" data-c="' + r.c + '" data-p="' + r.q + '">' + L('misses.known', 'عرفتها ✓') + '</button></li>';
       }).join('') + '</ul>';
     [].forEach.call(el.querySelectorAll('.mx'), function (b) {
       b.onclick = function () { clearMiss(b.getAttribute('data-c'), b.getAttribute('data-p')); };

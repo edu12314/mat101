@@ -7,6 +7,10 @@
   var KEY = 'mat101.track';        /* 'ar' | 'lg' */
   var DOWN = 'mat101.lg.down';     /* set when a لغات base is selected but not answering */
   var DEF = 'ar';
+  /* the question and the switch label come from the site dictionary when it is loaded,
+     so a first visit in an English browser asks in English and لغات mode answers in English */
+  function G(k, fb) { return (window.M101I18N && window.M101I18N.tIn) ? window.M101I18N.tIn(window.M101I18N.gateLang(), k) : fb; }
+  function L(k, fb) { return (window.M101I18N && window.M101I18N.t) ? window.M101I18N.t(k) : fb; }
 
   /* ------------------------------------------------------------------ config */
   var CFG = {
@@ -155,6 +159,7 @@
     '#m101gate button b{display:block;font:800 clamp(18px,2.6vw,21px)/1.2 Cairo,sans-serif}',
     '#m101gate button span{display:block;margin-top:6px;font:600 12.5px/1.45 Cairo,sans-serif;color:#6B6558}',
     '#m101gate button span.ltr{direction:ltr;text-align:start;font-family:Fraunces,Georgia,serif;font-weight:600}',
+    '#m101gate[lang="en"] button span{font-family:Fraunces,Georgia,serif;font-weight:600;direction:ltr;text-align:start}',
     '#m101gate .f{margin-top:22px;font:600 11.5px/1.7 Cairo,sans-serif;color:#6B6558}',
     '@media (max-width:520px){#m101gate .c{grid-template-columns:1fr}}',
     '@media (prefers-reduced-motion:reduce){#m101gate button{transition:none}#m101gate button:hover{transform:none}}',
@@ -185,16 +190,21 @@
     var cur = get();
     var el = document.createElement('div');
     el.id = 'm101gate';
+    /* the question can be English while the page behind it is still Arabic, and English
+       punctuation reorders inside an RTL paragraph, so the gate declares its own direction */
+    var gl = (window.M101I18N && window.M101I18N.gateLang) ? window.M101I18N.gateLang() : 'ar';
+    el.setAttribute('dir', gl === 'en' ? 'ltr' : 'rtl');
+    el.setAttribute('lang', gl);
     el.innerHTML =
       '<div class="g" role="dialog" aria-modal="true" aria-labelledby="m101q" tabindex="-1">' +
         '<div class="k"><b>Eto.Edu</b> · MAT 101</div>' +
-        '<h2 id="m101q">ثانوية عامة: لغات ولا عربي؟</h2>' +
-        '<p>في مسار «لغات» كل مصطلح بيتقال بالإنجليزي، وفي مسار «عربي» بيتقال عربي. اختار مسارك وهنشغّلك النسخة بتاعتك.</p>' +
+        '<h2 id="m101q">' + G('gate.q', 'ثانوية عامة: لغات ولا عربي؟') + '</h2>' +
+        '<p>' + G('gate.p', 'في مسار «لغات» كل مصطلح بيتقال بالإنجليزي، وفي مسار «عربي» بيتقال عربي. اختار مسارك وهنشغّلك النسخة بتاعتك.') + '</p>' +
         '<div class="c">' +
-          '<button type="button" data-t="lg" aria-pressed="false"><b>لغات</b><span class="ltr">power, derivative, limit</span></button>' +
-          '<button type="button" data-t="ar" aria-pressed="false"><b>عربي</b><span>الأس، المشتقة، النهاية</span></button>' +
+          '<button type="button" data-t="lg" aria-pressed="false"><b>' + G('gate.lg', 'لغات') + '</b><span class="ltr">' + G('gate.lgSub', 'power, derivative, limit') + '</span></button>' +
+          '<button type="button" data-t="ar" aria-pressed="false"><b>' + G('gate.ar', 'عربي') + '</b><span>' + G('gate.arSub', 'الأس، المشتقة، النهاية') + '</span></button>' +
         '</div>' +
-        '<div class="f">هتتسأل مرة واحدة بس، وتقدر تغيّر المسار من تحت الصفحة في أي وقت.</div>' +
+        '<div class="f">' + G('gate.f', 'هتتسأل مرة واحدة بس، وتقدر تغيّر المسار من تحت الصفحة في أي وقت.') + '</div>' +
       '</div>';
 
     var btns = el.querySelectorAll('button[data-t]');
@@ -235,7 +245,7 @@
   /* ------------------------------------------------------- change-track control */
   function labelSwitch() {
     var b = document.getElementById('m101sw');
-    if (b) b.textContent = 'تغيير المسار';
+    if (b) b.textContent = L('sw.change', 'تغيير المسار');
   }
 
   function mountSwitch() {
@@ -250,7 +260,7 @@
       b.id = 'm101sw';
       b.type = 'button';
       b.className = 'm101sw';
-      b.textContent = 'تغيير المسار';
+      b.textContent = L('sw.change', 'تغيير المسار');
       b.addEventListener('click', gate);
       foot.appendChild(sep);
       foot.appendChild(b);
@@ -262,7 +272,7 @@
       t1.id = 'm101sw';
       t1.type = 'button';
       t1.className = 'm101sw m101sw-top';
-      t1.textContent = 'تغيير المسار';
+      t1.textContent = L('sw.change', 'تغيير المسار');
       t1.title = 'Track: ' + (get() === 'lg' ? 'English terms' : 'Arabic terms');
       t1.addEventListener('click', gate);
       top.appendChild(t1);
@@ -274,7 +284,7 @@
       b2.id = 'm101sw';
       b2.type = 'button';
       b2.className = 'btn m101sw-ctl';
-      b2.textContent = 'تغيير المسار';
+      b2.textContent = L('sw.change', 'تغيير المسار');
       b2.title = 'Track: ' + (get() === 'lg' ? 'English terms' : 'Arabic terms');
       b2.addEventListener('click', gate);
       ctl.appendChild(b2);

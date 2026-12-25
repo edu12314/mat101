@@ -1,6 +1,11 @@
 /* Eto.Edu · MAT 101 — course search + dark mode. No backend. */
 (function () {
   var TKEY = 'mat101.theme';
+  /* every string this file writes goes through the site dictionary when it is loaded */
+  function L(k, fb) { return (window.M101I18N && window.M101I18N.t) ? window.M101I18N.t(k) : fb; }
+  /* the crescent and the sun are drawn in CSS: those two glyphs are missing from some font
+     stacks and came out as a bracket and an asterisk in the English pass */
+  function icon(k) { return '<span class="gi gi-' + k + '" aria-hidden="true"></span>'; }
 
   /* ------------------------------------------------------------------ theme */
   var mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
@@ -10,7 +15,8 @@
     else document.documentElement.removeAttribute('data-theme');
     var b = document.getElementById('m101theme');
     if (b) {
-      b.textContent = t === 'dark' ? '☀ نهاري' : '☾ ليلي';
+      b.innerHTML = icon(t === 'dark' ? 'sun' : 'moon') + L(t === 'dark' ? 'theme.light' : 'theme.dark', t === 'dark' ? 'نهاري' : 'ليلي');
+      b.setAttribute('aria-label', L('theme.aria', 'تبديل الوضع الليلي'));
       b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
       b.title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
     }
@@ -57,7 +63,11 @@
       'html[data-theme="dark"] .opt.ok{background:#12301F;border-color:#2C6B4A}',
       'html[data-theme="dark"] .opt.no{background:#331B19;border-color:#7A3B36}',
       'html[data-theme="dark"] .stat b,html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3{color:#ECE8DF}',
-      '#m101theme{font:700 12px/1 Cairo,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:6px 11px;cursor:pointer;opacity:.8}',
+      '#m101theme{font:700 12px/1 Cairo,sans-serif;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;padding:6px 11px;cursor:pointer;opacity:.8;display:inline-flex;align-items:center;gap:5px}',
+      '.gi{display:inline-block;flex:0 0 auto;width:10px;height:10px;vertical-align:-1px}',
+      '.gi-moon{border-radius:50%;box-shadow:inset -2.3px 1.5px 0 0 currentColor}',
+      '.gi-sun{--sun:url("data:image/svg+xml;charset=utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2020%2020%22%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2210%22%20r%3D%224.5%22%20fill%3D%22%23000%22%2F%3E%3Cg%20stroke%3D%22%23000%22%20stroke-width%3D%221.9%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M10%201.5v2.3M10%2016.2v2.3M1.5%2010h2.3M16.2%2010h2.3M4%204l1.6%201.6M14.4%2014.4l1.6%201.6M16%204l-1.6%201.6M5.6%2014.4L4%2016%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");width:11px;height:11px;background:currentColor;-webkit-mask:var(--sun) center/contain no-repeat;mask:var(--sun) center/contain no-repeat}',
+      '.gi-bars{width:11px;height:9px;border-radius:1px;background:repeating-linear-gradient(currentColor 0 1.6px,transparent 1.6px 4px)}',
       '#m101theme:hover{opacity:1}',
       '.find{position:relative;margin-top:var(--s6)}',
       '.find input{width:100%;font:600 14.5px/1 Cairo,sans-serif;color:inherit;background:var(--card,#FFFDF8);border:1px solid var(--line,#E2DCDD);border-radius:14px;padding:14px 16px}',
@@ -103,9 +113,9 @@
       if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
       var res = search(q);
       box.hidden = false;
-      if (!res.length) { box.innerHTML = '<div class="none">مفيش حاجة بالاسم ده. جرّب كلمة تانية زي «مشتقة» أو «limit».</div>'; return; }
+      if (!res.length) { box.innerHTML = '<div class="none">' + L('find.none', 'مفيش حاجة بالاسم ده. جرّب كلمة تانية زي «مشتقة» أو «limit».') + '</div>'; return; }
       box.innerHTML = res.map(function (r) {
-        var kind = r.k === 'ch' ? 'شرح' : 'مسألة';
+        var kind = r.k === 'ch' ? L('find.ch', 'شرح') : L('find.pr', 'مسألة');
         return '<a href="' + r.p + '#p' + (r.i + 1) + '"><span class="k">' + kind + '</span>' +
           '<span class="t">' + (r.ar || r.en) + '</span><span class="e">' + (r.en || '') + '</span></a>';
       }).join('');
