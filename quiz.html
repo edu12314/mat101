@@ -239,7 +239,7 @@ footer{margin-top:var(--s7);padding-top:var(--s4);border-top:1px solid var(--lin
       box.innerHTML='<h3>راجع إيه</h3><ul>'+wrong.map(function(w){
         var q=Q[ci][w.i];
         var pn=(PMAP[ci]||[])[w.i]||0;
-        return '<li><span class="n">'+('0'+(w.i+1))+'</span><span>'+w.topic+'</span>'+
+        return '<li><span class="n">'+(w.i+1<10?'0':'')+(w.i+1)+'</span><span>'+w.topic+'</span>'+
           '<a href="chapter-'+ci+'.html#p'+q.sc+'">الشرح ←</a>'+
           (pn?'<a href="problems-'+ci+'.html#p'+pn+'">المسألة '+pn+' ←</a>':'')+'</li>';
       }).join('')+'</ul>';

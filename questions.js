@@ -81,7 +81,7 @@ window.MAT101_Q=(function(){
     w:'الـ derivative بتاعة ln x = 1/x. والـ 1/(x ln a) للـ log_a.'},
    {t:'<span class="m">y = (3x + 1)⁵</span>: الـ derivative؟',o:['15(3x + 1)⁴','5(3x + 1)⁴','15(3x + 1)⁵','3(3x + 1)⁴'],a:0,topic:'chain rule',sc:10,
     w:'5(3x+1)⁴ × 3 = 15(3x+1)⁴. الـ 3 دي derivative الداخل (chain rule).'},
-   {t:'<span class="m">y = x²eˣ</span>: الـ derivative؟',o:['xeˣ(2 + x)','2xeˣ','x²eˣ','eˣ(2x + x²)'],a:0,topic:'exponential and logarithmic',sc:9,
+   {t:'<span class="m">y = x²eˣ</span>: الـ derivative؟',o:['xeˣ(2 + x)','2xeˣ','x²eˣ','2x + eˣ'],a:0,topic:'exponential and logarithmic',sc:9,
     w:'بالـ product rule: 2xeˣ + x²eˣ = xeˣ(2 + x).'},
    {t:'<span class="m">d/dx tan⁻¹x</span>؟',o:['1/(1 + x²)','1/√(1 − x²)','sec²x','−1/(1 + x²)'],a:0,topic:'derivatives of inverse functions',sc:13,
     w:'دي derivatives الـ inverse trig: tan⁻¹ → 1/(1+x²)، و sin⁻¹ → 1/√(1−x²).'},
@@ -117,9 +117,9 @@ window.MAT101_Q=(function(){
   ];
 
   /* which solved problem (1..50) practises the same technique as each question, per chapter; 0 = none */
-  var PMAP={1:[1,31,41,43,35,44,45,49,46,13],2:[7,9,11,27,46,47,33,48,49,19],
-            3:[7,49,50,8,9,30,10,31,43,44],4:[6,12,31,43,23,44,0,0,37,0],
-            5:[0,0,0,0,1,2,38,32,27,7]};
+  var PMAP={1:[21,32,44,45,36,41,46,47,50,14],2:[7,9,15,30,0,0,33,17,46,20],
+            3:[7,49,50,8,11,34,10,30,43,45],4:[6,12,31,44,29,15,0,0,37,0],
+            5:[0,0,0,0,6,3,38,44,27,7]};
   window.MAT101_PMAP=PMAP;
   return Q;
 })();

@@ -234,14 +234,27 @@
     try { localStorage.setItem(MKEY, JSON.stringify(m)); } catch (e) {}
     renderMisses();
   }
+  /* the store is keyed by the QUESTION number (quiz.html / exam.html write m[ch][q+1]);
+     the panel has to show the solved PROBLEM that practises the same technique, so it
+     translates through PMAP. An entry that carries its own problem number wins. */
+  function problemOf(c, key, entry) {
+    if (entry && entry.p) return entry.p;
+    var arr = (window.MAT101_PMAP || {})[c] || [];
+    return arr[key - 1] || 0;
+  }
   function renderMisses() {
     var el = document.getElementById('m101misses');
     if (!el) return;
-    var m = readM(), rows = [];
+    var m = readM(), rows = [], seen = {};
     for (var c = 1; c <= 5; c++) {
       var o = m[c] || {};
-      Object.keys(o).map(Number).sort(function (a, b) { return a - b; }).forEach(function (p) {
-        rows.push({ c: c, p: p, topic: (o[p] || {}).topic || '' });
+      Object.keys(o).map(Number).sort(function (a, b) { return a - b; }).forEach(function (q) {
+        var entry = o[q] || {};
+        var p = problemOf(c, q, entry);
+        var k = c + '/' + (p || 'q' + q);
+        if (seen[k]) return;
+        seen[k] = 1;
+        rows.push({ c: c, q: q, p: p, topic: entry.topic || '' });
       });
     }
     if (!rows.length) { el.hidden = true; el.innerHTML = ''; return; }
@@ -249,10 +262,12 @@
     el.innerHTML = '<div class="ph"><b>اللي غلطت فيه</b><span class="pn">' + rows.length +
       (rows.length === 1 ? ' مسألة' : ' مسائل') + '</span></div><ul>' +
       rows.map(function (r) {
-        return '<li><span class="mn">' + ('0' + r.c) + ' · مسألة ' + r.p + '</span>' +
+        var head = r.p ? ('مسألة ' + r.p) : 'مسائل الفصل';
+        var href = 'problems-' + r.c + '.html' + (r.p ? '#p' + r.p : '');
+        return '<li><span class="mn">' + ('0' + r.c) + ' · ' + head + '</span>' +
           '<span class="mt">' + r.topic + '</span>' +
-          '<a href="problems-' + r.c + '.html#p' + r.p + '">افتح المسألة ←</a>' +
-          '<button type="button" class="mx" data-c="' + r.c + '" data-p="' + r.p + '">عرفتها ✓</button></li>';
+          '<a href="' + href + '">افتح المسألة ←</a>' +
+          '<button type="button" class="mx" data-c="' + r.c + '" data-p="' + r.q + '">عرفتها ✓</button></li>';
       }).join('') + '</ul>';
     [].forEach.call(el.querySelectorAll('.mx'), function (b) {
       b.onclick = function () { clearMiss(b.getAttribute('data-c'), b.getAttribute('data-p')); };
