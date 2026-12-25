@@ -52,7 +52,7 @@
       <span class="qtitle">Curve analysis and sketch</span>
       <span class="marks">20 marks</span>
     </div>
-    <p class="stem">Consider the function <code>f(x) = 3x<sup>5</sup> − 20x<sup>3</sup></code>.</p>
+    <p class="stem">Consider the function $f(x)=3x^{5}-20x^{3}$.</p>
 
     <div class="part">
       <h3>8. Summarize all results in the following table. <span>(7 marks)</span></h3>
@@ -74,7 +74,7 @@
       <div class="charts">
         <div class="chart">
           <h4>f ′(x)</h4>
-          <div class="intervals"><span>x &lt; −2</span><span>−2 &lt; x &lt; 2</span><span>x &gt; 2</span><span>at x = 0</span></div>
+          <div class="intervals"><span>$x<-2$</span><span>$-2<x<2$</span><span>$x>2$</span><span>$x=0$</span></div>
           <div class="cells" id="sp">
             <button class="cell" type="button" data-v="" aria-label="Sign of f prime for x less than minus 2"></button>
             <button class="cell" type="button" data-v="" aria-label="Sign of f prime between minus 2 and 2"></button>
@@ -84,7 +84,7 @@
         </div>
         <div class="chart">
           <h4>f ″(x)</h4>
-          <div class="intervals"><span>x &lt; −1.414</span><span>−1.414 &lt; x &lt; 0</span><span>0 &lt; x &lt; 1.414</span><span>x &gt; 1.414</span></div>
+          <div class="intervals"><span>$x<-1.414$</span><span>$-1.414<x<0$</span><span>$0<x<1.414$</span><span>$x>1.414$</span></div>
           <div class="cells" id="sd">
             <button class="cell" type="button" data-v="" aria-label="Sign of f double prime, first interval"></button>
             <button class="cell" type="button" data-v="" aria-label="Sign of f double prime, second interval"></button>
@@ -117,7 +117,7 @@
 
     <div class="part">
       <h3>(a) <span>(5 marks)</span></h3>
-      <p class="expr">lim<sub><i>x</i> → 0</sub> ( √(3 + <i>x</i>) − √3 ) / <i>x</i></p>
+      <p class="expr">$\\displaystyle\\lim_{x\\to 0}\\frac{\\sqrt{3+x}-\\sqrt{3}}{x}$</p>
       <textarea class="work" id="w2a" rows="4" aria-label="Working for part a"></textarea>
       <div class="ansrow"><label for="a2a">Answer</label><input id="a2a" type="text" placeholder="the value of the limit" aria-label="Answer for part a"></div>
       <details class="marking"><summary>Marking panel</summary>
@@ -128,7 +128,7 @@
 
     <div class="part">
       <h3>(b) <span>(5 marks)</span></h3>
-      <p class="expr">lim<sub><i>x</i> → 2</sub> ( √(<i>x</i> + 2) − 2 ) / ( <i>x</i> − 2 )</p>
+      <p class="expr">$\\displaystyle\\lim_{x\\to 2}\\frac{\\sqrt{x+2}-2}{x-2}$</p>
       <textarea class="work" id="w2b" rows="4" aria-label="Working for part b"></textarea>
       <div class="ansrow"><label for="a2b">Answer</label><input id="a2b" type="text" placeholder="the value of the limit" aria-label="Answer for part b"></div>
       <details class="marking"><summary>Marking panel</summary>
@@ -147,10 +147,10 @@
     </div>
 
     <div class="part">
-      <h3>(a) Prove that <span class="mono">d/d<i>x</i> (sin⁻¹<i>x</i>) = 1 / √(1 − <i>x</i>²)</span>, and hence find <span class="mono">d/d<i>x</i> (tan⁻¹<i>x</i>)</span>. <span>(6 marks)</span></h3>
+      <h3>(a) Prove that $\\dfrac{d}{dx}\\left(\\sin^{-1}x\\right)=\\dfrac{1}{\\sqrt{1-x^{2}}}$, and hence find $\\dfrac{d}{dx}\\left(\\tan^{-1}x\\right)$. <span>(6 marks)</span></h3>
       <textarea class="work" id="w3a" rows="7" aria-label="Proof and the derivative of tan inverse"></textarea>
-      <div class="ansrow"><label class="math" for="a3a">d/d<i>x</i> (sin⁻¹<i>x</i>)</label><input id="a3a" type="text" placeholder="the derivative" aria-label="Derivative of sin inverse"></div>
-      <div class="ansrow"><label class="math" for="a3b">d/d<i>x</i> (tan⁻¹<i>x</i>)</label><input id="a3b" type="text" placeholder="the derivative" aria-label="Derivative of tan inverse"></div>
+      <div class="ansrow"><label class="math" for="a3a">$\\dfrac{d}{dx}\\left(\\sin^{-1}x\\right)$</label><input id="a3a" type="text" placeholder="the derivative" aria-label="Derivative of sin inverse"></div>
+      <div class="ansrow"><label class="math" for="a3b">$\\dfrac{d}{dx}\\left(\\tan^{-1}x\\right)$</label><input id="a3b" type="text" placeholder="the derivative" aria-label="Derivative of tan inverse"></div>
       <details class="marking"><summary>Marking panel</summary>
         <p class="key"><b>Key</b>Let <i>y</i> = sin⁻¹<i>x</i>, so sin <i>y</i> = <i>x</i> with −π/2 ≤ <i>y</i> ≤ π/2. Differentiating implicitly gives cos <i>y</i> · <i>y</i>′ = 1. On that interval cos <i>y</i> ≥ 0, so cos <i>y</i> = √(1 − <i>x</i>²) and <i>y</i>′ = 1/√(1 − <i>x</i>²) for −1 &lt; <i>x</i> &lt; 1. For tan⁻¹, tan <i>y</i> = <i>x</i> gives sec²<i>y</i> · <i>y</i>′ = 1, so <i>y</i>′ = 1/(1 + <i>x</i>²).</p>
         <div class="mk"><label>Marks <input id="m3a" type="number" min="0" max="6" step="1"></label><span>/ 6</span></div>
@@ -158,10 +158,10 @@
     </div>
 
     <div class="part">
-      <h3>(b) Find the derivative of: <span class="mono"><i>y</i> = ln(cosh <i>x</i>)</span>, <span class="mono"><i>y</i> = <i>x</i> tanh <i>x</i></span>, <span class="mono"><i>y</i> = sinh 5<i>x</i></span>. <span>(4 marks)</span></h3>
-      <div class="ansrow"><label class="math" for="a3c"><i>y</i> = ln(cosh <i>x</i>)</label><input id="a3c" type="text" placeholder="y′ =" aria-label="Derivative of ln cosh x"></div>
-      <div class="ansrow"><label class="math" for="a3d"><i>y</i> = <i>x</i> tanh <i>x</i></label><input id="a3d" type="text" placeholder="y′ =" aria-label="Derivative of x tanh x"></div>
-      <div class="ansrow"><label class="math" for="a3e"><i>y</i> = sinh 5<i>x</i></label><input id="a3e" type="text" placeholder="y′ =" aria-label="Derivative of sinh 5x"></div>
+      <h3>(b) Find the derivative of: $y=\\ln(\\cosh x)$, $y=x\\tanh x$, $y=\\sinh 5x$. <span>(4 marks)</span></h3>
+      <div class="ansrow"><label class="math" for="a3c">$y=\\ln(\\cosh x)$</label><input id="a3c" type="text" placeholder="y′ =" aria-label="Derivative of ln cosh x"></div>
+      <div class="ansrow"><label class="math" for="a3d">$y=x\\tanh x$</label><input id="a3d" type="text" placeholder="y′ =" aria-label="Derivative of x tanh x"></div>
+      <div class="ansrow"><label class="math" for="a3e">$y=\\sinh 5x$</label><input id="a3e" type="text" placeholder="y′ =" aria-label="Derivative of sinh 5x"></div>
       <textarea class="work" id="w3b" rows="3" aria-label="Working for part b"></textarea>
       <details class="marking"><summary>Marking panel</summary>
         <p class="key"><b>Key</b><i>y</i>′ = tanh <i>x</i>; <i>y</i>′ = tanh <i>x</i> + <i>x</i> sech²<i>x</i>; <i>y</i>′ = 5 cosh 5<i>x</i>.</p>
@@ -243,7 +243,7 @@
 
   var AR_ALL = [
     ['.marks', ['\u0662\u0660 \u062f\u0631\u062c\u0629', '\u0661\u0660 \u062f\u0631\u062c\u0629', '\u0661\u0660 \u062f\u0631\u062c\u0629']],
-    ['.ansrow label', '\u0627\u0644\u0625\u062c\u0627\u0628\u0629'],
+    ['.ansrow label:not(.math)', '\u0627\u0644\u0625\u062c\u0627\u0628\u0629'],
     ['details.marking summary', '\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u0635\u062d\u064a\u062d'],
     ['.marking .key b', '\u0627\u0644\u0625\u062c\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062c\u064a\u0629'],
     ['.marking .mk label', function (i, el) {
@@ -290,6 +290,7 @@
     translate();
     document.addEventListener('m101:lang', translate);
     boot();
+    typeset(host);
   }
 
   /* ---------------------------------------------------------------- logic */
@@ -520,8 +521,12 @@
       var td1 = document.createElement('td'); td1.className = 'k'; td1.textContent = 'MCQ ' + (qi + 1);
       var td2 = document.createElement('td'); td2.setAttribute('dir', 'ltr');
       var p = a.mcq.picks[qi];
-      td2.textContent = p == null ? '—' : ('ABCD'.charAt(p) + ' · ' + q.opts[p] +
-        (a.mcq.checked ? (p === q.a ? '  ✓' : '  ✗ (' + 'ABCD'.charAt(q.a) + ')') : ''));
+      if (p == null) td2.textContent = '—';
+      else {
+        td2.innerHTML = 'ABCD'.charAt(p) + ' · ' + q.opts[p] +
+          (a.mcq.checked ? (p === q.a ? '  ✓' : '  ✗ (' + 'ABCD'.charAt(q.a) + ')') : '');
+        typeset(td2);
+      }
       tr.appendChild(td1); tr.appendChild(td2); body.appendChild(tr);
     });
     [['Increasing', a.rows.inc], ['Decreasing', a.rows.dec], ['Max', a.rows.max], ['Min', a.rows.min],
@@ -628,58 +633,214 @@
      built the way he builds them. One idea per question, no two the same. The
      key stays out of the page until Check is pressed. */
   var MCQ = [
-    { stem: 'lim<sub><i>x</i> → 3</sub> ( <i>x</i>² − 9 ) / ( <i>x</i>² − 2<i>x</i> − 3 ) =',
-      opts: ['3/2', '2/3', '6', '1'], a: 0,
-      why: 'Both factor: (x − 3)(x + 3) over (x − 3)(x + 1), so it is (x + 3)/(x + 1) → 6/4 = 3/2.' },
-    { stem: 'lim<sub><i>x</i> → 0</sub> ( √(<i>x</i> + 4) − 2 ) / <i>x</i> =',
-      opts: ['0', '1/4', '1/2', '4'], a: 1,
-      why: '0/0, so multiply by the conjugate √(x + 4) + 2: the x cancels and the limit is 1/(√4 + 2) = 1/4.' },
-    { stem: 'lim<sub><i>x</i> → 0</sub> sin 5<i>x</i> / 3<i>x</i> =',
-      opts: ['3/5', '5', '5/3', '1'], a: 2,
-      why: 'Write it as (5/3)·(sin 5x / 5x), and sin u / u → 1, so the limit is 5/3.' },
-    { stem: 'lim<sub><i>x</i> → 0</sub> ( <i>e</i><sup><i>x</i></sup> − 1 − <i>x</i> ) / <i>x</i>² =',
-      opts: ['1', '1/2', '0', '2'], a: 1,
-      why: '0/0, so l’Hôpital twice: (eˣ − 1)/(2x) → eˣ/2 → 1/2.' },
-    { stem: 'lim<sub><i>x</i> → 2<sup>−</sup></sub> | <i>x</i> − 2 | / ( <i>x</i> − 2 ) =',
-      opts: ['1', '−1', '0', 'does not exist'], a: 1,
-      why: 'Coming from the left x < 2, so |x − 2| = −(x − 2) and the quotient is −1 throughout.' },
-    { stem: 'f(<i>x</i>) = ( <i>x</i>² − 4 ) / ( <i>x</i> − 2 ) for <i>x</i> ≠ 2, and f(2) = <i>k</i>. The value of <i>k</i> that makes f continuous at <i>x</i> = 2 is',
-      opts: ['0', '2', '4', 'no value of k works'], a: 2,
-      why: 'f(2) has to equal the limit: (x² − 4)/(x − 2) = x + 2 → 4, so k = 4.' },
-    { stem: 'f(<i>x</i>) = 1/<i>x</i>. Using the definition of the derivative, f ′(2) =',
-      opts: ['1/4', '−1/4', '−1/2', '−4'], a: 1,
-      why: 'The difference quotient is −1/(x(x + h)), which tends to −1/x², so at x = 2 it is −1/4.' },
-    { stem: '<i>y</i> = √( <i>x</i>² + 1 ),  <i>y</i>′ =',
-      opts: ['2x/√(x² + 1)', 'x/√(x² + 1)', '1/(2√(x² + 1))', 'x/(2√(x² + 1))'], a: 1,
-      why: 'Chain rule: ½(x² + 1)^(−½) · 2x = x/√(x² + 1).' },
-    { stem: '<i>x</i>² + <i>xy</i> + <i>y</i>² = 7,  <i>y</i>′ =',
-      opts: ['−(2x + y)/(x + 2y)', '(2x + y)/(x + 2y)', '−(2x + y)/(2x + 2y)', '−(x + 2y)/(2x + y)'], a: 0,
-      why: 'Differentiate implicitly: 2x + y + x y′ + 2y y′ = 0, so y′ = −(2x + y)/(x + 2y).' },
-    { stem: '<i>y</i> = <i>e</i><sup><i>x</i></sup> ln <i>x</i>,  <i>y</i>′ =',
-      opts: ['eˣ/x', 'eˣ(ln x + 1/x)', 'eˣ ln x', 'eˣ(ln x − 1/x)'], a: 1,
-      why: 'Product rule: eˣ ln x + eˣ · 1/x = eˣ(ln x + 1/x).' },
-    { stem: 'd/d<i>x</i> ( cot <i>x</i> ) =',
-      opts: ['csc²x', '−sec²x', '−csc²x', 'tan²x'], a: 2,
-      why: 'cot goes to −csc²x, the partner of tan going to sec²x.' },
-    { stem: '<i>y</i> = sinh( <i>x</i>² ),  <i>y</i>′ =',
-      opts: ['cosh(x²)', '2x sinh(x²)', '2x cosh(2x)', '2x cosh(x²)'], a: 3,
-      why: 'sinh′ = cosh, and the chain rule brings the 2x down: 2x cosh(x²).' },
-    { stem: '<i>y</i> = sin⁻¹( 2<i>x</i> ),  <i>y</i>′ =',
-      opts: ['1/√(1 − 4x²)', '2/√(1 − 4x²)', '2/√(1 − x²)', '1/√(1 − 2x²)'], a: 1,
-      why: 'sin⁻¹u goes to u′/√(1 − u²) with u = 2x, so 2/√(1 − 4x²).' },
-    { stem: 'f(<i>x</i>) = <i>x</i>³ − 3<i>x</i> is decreasing on',
-      opts: ['(−1, 1)', '(−∞, −1) ∪ (1, ∞)', '(−∞, 0)', '(1, ∞)'], a: 0,
-      why: 'f ′ = 3x² − 3 = 3(x − 1)(x + 1), which is negative exactly between the roots.' },
-    { stem: 'f(<i>x</i>) = <i>x</i>³ − 6<i>x</i>² + 9<i>x</i> + 1 has a local maximum at',
-      opts: ['(3, 1)', '(0, 1)', '(1, 5)', '(1, 3)'], a: 2,
-      why: 'f ′ = 3(x − 1)(x − 3) and f ″ = 6x − 12 < 0 at x = 1, so the maximum is (1, 5).' },
-    { stem: 'f(<i>x</i>) = <i>x</i>⁴ − 4<i>x</i>³ is concave up on',
-      opts: ['(0, 2)', '(−∞, 0) ∪ (2, ∞)', '(2, ∞)', '(−∞, 0)'], a: 1,
-      why: 'f ″ = 12x² − 24x = 12x(x − 2), which is positive outside the roots 0 and 2.' },
-    { stem: 'The mean value theorem applied to f(<i>x</i>) = <i>x</i>³ on [0, 3] gives <i>c</i> =',
-      opts: ['3', '√3', '3/2', '9'], a: 1,
-      why: '3c² = (f(3) − f(0))/(3 − 0) = 9, so c² = 3 and c = √3, which lies in (0, 3).' }
-  ];
+  {
+    "stem": "$\\displaystyle \\lim_{x\\to 3}\\frac{x^{2}-9}{x^{2}-2x-3}=$",
+    "opts": [
+      "$\\dfrac{3}{2}$",
+      "$\\dfrac{2}{3}$",
+      "$6$",
+      "$1$"
+    ],
+    "a": 0,
+    "why": "Both factor: $\\dfrac{(x-3)(x+3)}{(x-3)(x+1)}=\\dfrac{x+3}{x+1}\\to\\dfrac{6}{4}=\\dfrac{3}{2}$."
+  },
+  {
+    "stem": "$\\displaystyle \\lim_{x\\to 0}\\frac{\\sqrt{x+4}-2}{x}=$",
+    "opts": [
+      "$0$",
+      "$\\dfrac{1}{4}$",
+      "$\\dfrac{1}{2}$",
+      "$4$"
+    ],
+    "a": 1,
+    "why": "$0/0$, so multiply by the conjugate $\\sqrt{x+4}+2$: the $x$ cancels and the limit is $\\dfrac{1}{\\sqrt{4}+2}=\\dfrac{1}{4}$."
+  },
+  {
+    "stem": "$\\displaystyle \\lim_{x\\to 0}\\frac{\\sin 5x}{3x}=$",
+    "opts": [
+      "$\\dfrac{3}{5}$",
+      "$5$",
+      "$\\dfrac{5}{3}$",
+      "$1$"
+    ],
+    "a": 2,
+    "why": "Write it as $\\dfrac{5}{3}\\cdot\\dfrac{\\sin 5x}{5x}$, and $\\dfrac{\\sin u}{u}\\to 1$, so the limit is $\\dfrac{5}{3}$."
+  },
+  {
+    "stem": "$\\displaystyle \\lim_{x\\to 0}\\frac{e^{x}-1-x}{x^{2}}=$",
+    "opts": [
+      "$1$",
+      "$\\dfrac{1}{2}$",
+      "$0$",
+      "$2$"
+    ],
+    "a": 1,
+    "why": "$0/0$, so l’Hôpital twice: $\\dfrac{e^{x}-1}{2x}\\to\\dfrac{e^{x}}{2}\\to\\dfrac{1}{2}$."
+  },
+  {
+    "stem": "$\\displaystyle \\lim_{x\\to 2^{-}}\\frac{|x-2|}{x-2}=$",
+    "opts": [
+      "$1$",
+      "$-1$",
+      "$0$",
+      "does not exist"
+    ],
+    "a": 1,
+    "why": "Coming from the left $x<2$, so $|x-2|=-(x-2)$ and the quotient is $-1$ throughout."
+  },
+  {
+    "stem": "$f(x)=\\dfrac{x^{2}-4}{x-2}$ for $x\\neq 2$, and $f(2)=k$. The value of $k$ that makes $f$ continuous at $x=2$ is",
+    "opts": [
+      "$0$",
+      "$2$",
+      "$4$",
+      "no value of $k$ works"
+    ],
+    "a": 2,
+    "why": "$f(2)$ has to equal the limit: $\\dfrac{x^{2}-4}{x-2}=x+2\\to 4$, so $k=4$."
+  },
+  {
+    "stem": "$f(x)=\\dfrac{1}{x}$. Using the definition of the derivative, $f'(2)=$",
+    "opts": [
+      "$\\dfrac{1}{4}$",
+      "$-\\dfrac{1}{4}$",
+      "$-\\dfrac{1}{2}$",
+      "$-4$"
+    ],
+    "a": 1,
+    "why": "The difference quotient is $-\\dfrac{1}{x(x+h)}$, which tends to $-\\dfrac{1}{x^{2}}$, so at $x=2$ it is $-\\dfrac{1}{4}$."
+  },
+  {
+    "stem": "$y=\\sqrt{x^{2}+1}$,  $y'=$",
+    "opts": [
+      "$\\dfrac{2x}{\\sqrt{x^{2}+1}}$",
+      "$\\dfrac{x}{\\sqrt{x^{2}+1}}$",
+      "$\\dfrac{1}{2\\sqrt{x^{2}+1}}$",
+      "$\\dfrac{x}{2\\sqrt{x^{2}+1}}$"
+    ],
+    "a": 1,
+    "why": "Chain rule: $\\dfrac{1}{2}\\left(x^{2}+1\\right)^{-1/2}\\cdot 2x=\\dfrac{x}{\\sqrt{x^{2}+1}}$."
+  },
+  {
+    "stem": "$x^{2}+xy+y^{2}=7$,  $y'=$",
+    "opts": [
+      "$-\\dfrac{2x+y}{x+2y}$",
+      "$\\dfrac{2x+y}{x+2y}$",
+      "$-\\dfrac{2x+y}{2x+2y}$",
+      "$-\\dfrac{x+2y}{2x+y}$"
+    ],
+    "a": 0,
+    "why": "Differentiate implicitly: $2x+y+xy'+2yy'=0$, so $y'=-\\dfrac{2x+y}{x+2y}$."
+  },
+  {
+    "stem": "$y=e^{x}\\ln x$,  $y'=$",
+    "opts": [
+      "$\\dfrac{e^{x}}{x}$",
+      "$e^{x}\\left(\\ln x+\\dfrac{1}{x}\\right)$",
+      "$e^{x}\\ln x$",
+      "$e^{x}\\left(\\ln x-\\dfrac{1}{x}\\right)$"
+    ],
+    "a": 1,
+    "why": "Product rule: $e^{x}\\ln x+e^{x}\\cdot\\dfrac{1}{x}=e^{x}\\left(\\ln x+\\dfrac{1}{x}\\right)$."
+  },
+  {
+    "stem": "$\\dfrac{d}{dx}\\left(\\cot x\\right)=$",
+    "opts": [
+      "$\\csc^{2}x$",
+      "$-\\sec^{2}x$",
+      "$-\\csc^{2}x$",
+      "$\\tan^{2}x$"
+    ],
+    "a": 2,
+    "why": "$\\cot$ goes to $-\\csc^{2}x$, the partner of $\\tan$ going to $\\sec^{2}x$."
+  },
+  {
+    "stem": "$y=\\sinh\\left(x^{2}\\right)$,  $y'=$",
+    "opts": [
+      "$\\cosh\\left(x^{2}\\right)$",
+      "$2x\\sinh\\left(x^{2}\\right)$",
+      "$2x\\cosh(2x)$",
+      "$2x\\cosh\\left(x^{2}\\right)$"
+    ],
+    "a": 3,
+    "why": "$\\sinh'=\\cosh$, and the chain rule brings the $2x$ down: $2x\\cosh\\left(x^{2}\\right)$."
+  },
+  {
+    "stem": "$y=\\sin^{-1}(2x)$,  $y'=$",
+    "opts": [
+      "$\\dfrac{1}{\\sqrt{1-4x^{2}}}$",
+      "$\\dfrac{2}{\\sqrt{1-4x^{2}}}$",
+      "$\\dfrac{2}{\\sqrt{1-x^{2}}}$",
+      "$\\dfrac{1}{\\sqrt{1-2x^{2}}}$"
+    ],
+    "a": 1,
+    "why": "$\\sin^{-1}u$ goes to $\\dfrac{u'}{\\sqrt{1-u^{2}}}$ with $u=2x$, so $\\dfrac{2}{\\sqrt{1-4x^{2}}}$."
+  },
+  {
+    "stem": "$f(x)=x^{3}-3x$ is decreasing on",
+    "opts": [
+      "$(-1,\\,1)$",
+      "$(-\\infty,\\,-1)\\cup(1,\\,\\infty)$",
+      "$(-\\infty,\\,0)$",
+      "$(1,\\,\\infty)$"
+    ],
+    "a": 0,
+    "why": "$f'=3x^{2}-3=3(x-1)(x+1)$, which is negative exactly between the roots."
+  },
+  {
+    "stem": "$f(x)=x^{3}-6x^{2}+9x+1$ has a local maximum at",
+    "opts": [
+      "$(3,\\,1)$",
+      "$(0,\\,1)$",
+      "$(1,\\,5)$",
+      "$(1,\\,3)$"
+    ],
+    "a": 2,
+    "why": "$f'=3(x-1)(x-3)$ and $f''=6x-12<0$ at $x=1$, so the maximum is $(1,\\,5)$."
+  },
+  {
+    "stem": "$f(x)=x^{4}-4x^{3}$ is concave up on",
+    "opts": [
+      "$(0,\\,2)$",
+      "$(-\\infty,\\,0)\\cup(2,\\,\\infty)$",
+      "$(2,\\,\\infty)$",
+      "$(-\\infty,\\,0)$"
+    ],
+    "a": 1,
+    "why": "$f''=12x^{2}-24x=12x(x-2)$, which is positive outside the roots $0$ and $2$."
+  },
+  {
+    "stem": "The mean value theorem applied to $f(x)=x^{3}$ on $[0,\\,3]$ gives $c=$",
+    "opts": [
+      "$3$",
+      "$\\sqrt{3}$",
+      "$\\dfrac{3}{2}$",
+      "$9$"
+    ],
+    "a": 1,
+    "why": "$3c^{2}=\\dfrac{f(3)-f(0)}{3-0}=9$, so $c^{2}=3$ and $c=\\sqrt{3}$, which lies in $(0,\\,3)$."
+  }
+];
+
+  /* --------------------------------------------------------------- typesetting
+     The maths on this paper is real maths: KaTeX renders the stems, the options
+     and the reasons. Both files are the site's own, under assets/katex. */
+  function katexHTML(tex) {
+    try { if (window.katex) return window.katex.renderToString(tex, { throwOnError: false, displayMode: false }); }
+    catch (e) {}
+    return tex;
+  }
+  function typeset(el) {
+    if (!el || !window.renderMathInElement) return;
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [{ left: '$', right: '$', display: false }],
+        throwOnError: false,
+        ignoredTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code', 'option'],
+        ignoredClasses: ['katex']
+      });
+    } catch (e) {}
+  }
 
   var mcqPicks = MCQ.map(function () { return null; });
   var mcqChecked = false, mcqRight = 0;
@@ -704,6 +865,7 @@
       out += '</div><p class="mwhy" hidden></p></li>';
     });
     list.innerHTML = out;
+    typeset(list);
     [].forEach.call(list.querySelectorAll('.opt'), function (b) {
       b.addEventListener('click', function () {
         if (mcqChecked) return;
@@ -748,6 +910,7 @@
             ? T('Not answered. Correct: ' + letter + '.', 'مش مجاوب. الصح ' + letter + '.')
             : T('Correct: ' + letter + '.', 'الصح ' + letter + '.'));
       why.innerHTML = '<span class="st">' + st + '</span><span class="rt">' + q.why + '</span>';
+      typeset(why);
     });
     mcqRight = right;
     var sc = document.getElementById('mscore');
