@@ -158,14 +158,14 @@ html[data-theme="dark"] .selfmark input{background:#1E242D;border-color:#2B313B;
       <div class="badge"><i></i>ورقة متوقعة — مش الامتحان الرسمي</div>
       <p class="lede">مبني على شكل ورقة بكرة: 17 سؤال اختياري و3 أسئلة مقالية، موزّعين على الخمس فصول وبتقل على الفصول الأخيرة زي ما بيتقال. التصحيح في الآخر، والمقالي بتصححه انت من نموذج الإجابة.</p>
     </div>
-    <div class="timer" id="timer"><span>⏱</span><span id="tleft">90:00</span></div>
+    <div class="timer" id="timer"><span>⏱</span><span id="tleft">120:00</span></div>
     <a class="back" dir="ltr" href="math1.html">← Math 1</a>
   </header>
 
   <section class="card" id="intro">
     <ul class="rules">
       <li><b>01</b><span>17 سؤال اختياري (درجة لكل سؤال) + 3 أسئلة مقالية (20 درجة).</span></li>
-      <li><b>02</b><span>الوقت المقترح 90 دقيقة. العدّاد بيبدأ مع أول سؤال وبيوقف لوحده في الآخر.</span></li>
+      <li><b>02</b><span>الوقت المقترح 120 دقيقة. العدّاد بيبدأ مع أول سؤال وبيوقف لوحده في الآخر.</span></li>
       <li><b>03</b><span>مفيش تصحيح أثناء الامتحان: تختار وتكمّل.</span></li>
       <li><b>04</b><span>في الآخر: النتيجة، تقسيم الفصول، ونموذج إجابة لكل مقالي بدرجات كل خطوة — بتكتب درجتك بنفسك.</span></li>
     </ul>
@@ -220,7 +220,7 @@ html[data-theme="dark"] .selfmark input{background:#1E242D;border-color:#2B313B;
   var CH = [{"n":1,"ar":"الأساسيات الجبرية","en":"Algebra basics"},{"n":2,"ar":"الدوال","en":"Functions"},{"n":3,"ar":"النهايات والاتصال","en":"Limits & continuity"},{"n":4,"ar":"المشتقات","en":"Derivatives"},{"n":5,"ar":"تطبيقات المشتقة","en":"Applications"}];
   var TOTAL = Q.length, MCMARKS = TOTAL, ESSTOTAL = ESS.reduce(function (s, e) { return s + e.marks; }, 0);
   var EKEY = 'mat101.expected.v1';
-  var LIMIT = 90 * 60;
+  var LIMIT = 120 * 60;
   var m = /[?&]mins=(\d+)/.exec(location.search); if (m) LIMIT = Math.max(1, parseInt(m[1], 10)) * 60;
   var ms = /[?&]secs=(\d+)/.exec(location.search); if (ms) LIMIT = Math.max(3, parseInt(ms[1], 10));
 
