@@ -351,7 +351,20 @@ function player(L){
   $('#bNext').onclick=()=>go(S.i+1);
   $('#bRe').onclick=()=>go(S.i);
   $('#bar').oninput=e=>jump(e.target.value/1000*(S.dur||S.end));
-  $('#rate').onchange=e=>{S.rate=+e.target.value;A.playbackRate=S.rate};
+  (function(){
+    var sel=$('#rate');
+    if(sel&&![...sel.options].some(o=>o.value==='2')){var o2=document.createElement('option');o2.value='2';o2.textContent='2';sel.appendChild(o2)}
+    var r=0;try{r=parseFloat(localStorage.getItem('lessonRate'))||0}catch(e){}
+    if(r>=0.5&&r<=2.5){S.rate=r;A.defaultPlaybackRate=r;A.playbackRate=r;if(sel){if(![...sel.options].some(o=>+o.value===r)){var o3=document.createElement('option');o3.value=String(r);o3.textContent=String(r);sel.appendChild(o3)}sel.value=String(r)}}
+  })();
+  $('#rate').onchange=e=>{S.rate=+e.target.value;A.defaultPlaybackRate=S.rate;A.playbackRate=S.rate;try{localStorage.setItem('lessonRate',S.rate)}catch(err){}};
+  (function(){
+    var b=document.createElement('button');
+    b.className='btn';b.id='m101b10';b.type='button';b.textContent='\u21ba 10';b.title='Back 10 seconds';
+    b.onclick=function(){jump(Math.max(0,S.pos-10000))};
+    var ctl=$('#ctl'),rate=$('#rate');
+    if(ctl){ctl.insertBefore(b,rate)}
+  })();
   $('#bSkip').onclick=()=>{if(S.holding)endHold()};
   $('#bVol').onclick=toggleMute;
   $('#vbar').oninput=e=>setVol(e.target.value/100);
