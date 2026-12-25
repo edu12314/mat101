@@ -3,6 +3,9 @@
   var TKEY = 'mat101.theme';
   /* every string this file writes goes through the site dictionary when it is loaded */
   function L(k, fb) { return (window.M101I18N && window.M101I18N.t) ? window.M101I18N.t(k) : fb; }
+  /* in the English track the result reads English first; the English subtitle would then
+     just repeat the title, so it is dropped */
+  function isEn() { return !!(window.M101I18N && window.M101I18N.lang && window.M101I18N.lang() === 'en'); }
   /* the crescent and the sun are drawn in CSS: those two glyphs are missing from some font
      stacks and came out as a bracket and an asterisk in the English pass */
   function icon(k) { return '<span class="gi gi-' + k + '" aria-hidden="true"></span>'; }
@@ -117,7 +120,7 @@
       box.innerHTML = res.map(function (r) {
         var kind = r.k === 'ch' ? L('find.ch', 'شرح') : L('find.pr', 'مسألة');
         return '<a href="' + r.p + '#p' + (r.i + 1) + '"><span class="k">' + kind + '</span>' +
-          '<span class="t">' + (r.ar || r.en) + '</span><span class="e">' + (r.en || '') + '</span></a>';
+          '<span class="t">' + (isEn() ? (r.en || r.ar) : (r.ar || r.en)) + '</span><span class="e">' + (isEn() ? '' : (r.en || '')) + '</span></a>';
       }).join('');
     };
     inp.addEventListener('input', run);
