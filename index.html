@@ -495,7 +495,7 @@ var COURSES = [
     try { localStorage.setItem(TKEY, t); } catch (e) {}
     paint();
   }
-  for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', toggle);
+  /* the click is wired once, in site-tools.js, so the two handlers can't cancel each other */
   paint();
   document.addEventListener('DOMContentLoaded', paint);
   if (window.MutationObserver) new MutationObserver(paint).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
