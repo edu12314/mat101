@@ -15,6 +15,44 @@
   var T = {
     ar: {
       'title': 'أدوات · Mathematics — Eto.Edu',
+      'lxTitle': 'حساب النهايات · أدوات · Mathematics — Eto.Edu',
+      'lxH1': 'حساب النهايات',
+      'lxH1em': 'Where the function is heading',
+      'lxLede': 'اكتب الدالة والنقطة اللي x بتقرّب منها، وشوف الحد، وسلوك الدالة من الشمال ومن اليمين، وخطوات الحل.',
+      'ltip': 'الدالة في الخانة الأولى، والنقطة في التانية. ∞ موجود في الكيبورد، وينفع تكتب pi/2 كمان.',
+      'kInf': 'بلا نهاية',
+      'lFx': 'f(x) =',
+      'lAt': 'x →',
+      'lsolH': 'الحد',
+      'ltabH': 'سلوك الدالة',
+      'lstepsH': 'خطوات الحل',
+      'lLeft': 'من الشمال (x < a)',
+      'lRight': 'من اليمين (x > a)',
+      'lBig': 'لما x يكبر',
+      'lBadAt': 'النقطة دي مش رقم مفهوم. اكتب رقم أو ∞.',
+      'lS1': 'نعوّض بالنقطة في الدالة',
+      'lS1inf': 'بنشوف الدالة لما x يكبر بلا نهاية',
+      'lS1ok': 'التعويض طلع رقم، والدالة متصلة هناك، فالحد هو نفس القيمة',
+      'lIndet': 'التعويض بيدينا صورة غير معيّنة، فمحتاجين خطوة تانية',
+      'lS3': 'نبسّط المقدار بالاختصار',
+      'lS3b': 'وبالتعويض في الصورة المبسّطة',
+      'lS4': 'قاعدة لوبيتال: نشتق البسط والمقام',
+      'lS4b': 'وحد الناتج',
+      'lNoSym': 'الاختصار ولوبيتال مش كفاية هنا، فالقيمة جاية من القيم حوالين النقطة',
+      'lS5': 'بنقرّب من الناحيتين ونشوف القيم بتروح فين (الجدول تحت)',
+      'lS6': 'الحكم',
+      'lNoExist': 'الحد مش موجود',
+      'lWhy_jump': 'الناحيتين مش بتروحوا لنفس القيمة',
+      'lWhy_inf': 'الدالة بتزيد بلا نهاية من الناحيتين',
+      'lWhy_inf1': 'ناحية بتروح لرقم والتانية بتروح لبلا نهاية',
+      'lWhy_inf2': 'ناحية بتروح لـ +∞ والتانية لـ −∞',
+      'lWhy_infUndef': 'ناحية مش معرّفة والتانية بتروح لبلا نهاية',
+      'lWhy_unstable': 'القيم مش بتستقر، فمفيش رقم واحد بتقرب منه',
+      'lWhy_undef': 'الدالة مش معرّفة حوالين النقطة',
+      'lLeftS': 'من الشمال',
+      'lRightS': 'من اليمين',
+      'lUnstable': 'مش مستقرة',
+      'lTableHint': 'شوف جدول القيم تحت: بنقرّب من الناحية دي شوية بشوية.',
       'back': 'كل الأدوات',
       'toolsKicker': 'أدوات',
       'fxTitle': 'محلل الدوال · أدوات · Mathematics — Eto.Edu',
@@ -79,6 +117,44 @@
     },
     en: {
       'title': 'Tools · Mathematics — Eto.Edu',
+      'lxTitle': 'Limits · Tools · Mathematics — Eto.Edu',
+      'lxH1': 'Limits',
+      'lxH1em': 'Where the function is heading',
+      'lxLede': 'Type the function and the point x approaches, and see the limit, what the function does from the left and from the right, and the worked steps.',
+      'ltip': 'The function in the first box, the point in the second. Infinity is on the keypad, and pi/2 works too.',
+      'kInf': 'infinity',
+      'lFx': 'f(x) =',
+      'lAt': 'x →',
+      'lsolH': 'The limit',
+      'ltabH': 'What the function does',
+      'lstepsH': 'Worked steps',
+      'lLeft': 'From the left (x < a)',
+      'lRight': 'From the right (x > a)',
+      'lBig': 'As x grows',
+      'lBadAt': 'That point is not a number. Type a number or infinity.',
+      'lS1': 'Put the point into the function',
+      'lS1inf': 'Look at the function as x grows without bound',
+      'lS1ok': 'That came out as a number and the function is continuous there, so the limit is that value',
+      'lIndet': 'That gives an indeterminate form, so it needs another move',
+      'lS3': 'Simplify by cancelling',
+      'lS3b': 'Then put the point into the simplified form',
+      'lS4': "L'Hôpital: differentiate the top and the bottom",
+      'lS4b': 'which goes to',
+      'lNoSym': 'Cancelling and L\'Hôpital do not settle it here, so the value comes from the values around the point',
+      'lS5': 'Approach from both sides and watch where the values go (the table below)',
+      'lS6': 'The verdict',
+      'lNoExist': 'The limit does not exist',
+      'lWhy_jump': 'the two sides do not go to the same value',
+      'lWhy_inf': 'the function grows without bound on both sides',
+      'lWhy_inf1': 'one side goes to a number and the other runs away',
+      'lWhy_inf2': 'one side goes to +∞ and the other to −∞',
+      'lWhy_infUndef': 'one side is undefined and the other runs away',
+      'lWhy_unstable': 'the values never settle, so there is no single number to approach',
+      'lWhy_undef': 'the function is not defined around the point',
+      'lLeftS': 'from the left',
+      'lRightS': 'from the right',
+      'lUnstable': 'unsettled',
+      'lTableHint': 'See the table below: the point is approached a step at a time from that side.',
       'back': 'All tools',
       'toolsKicker': 'Tools',
       'fxTitle': 'Function analyzer · Tools · Mathematics — Eto.Edu',
@@ -835,6 +911,7 @@
       inp.setAttribute('data-ph', t('ph'));
     }
     if (FS) solveRun();
+    if (LX.F) limRun();
     if (kbtn) {
       kbtn.setAttribute('aria-label', t('kbtn'));
       kbtn.title = t('kbtn');
@@ -1146,8 +1223,323 @@
     else if (!symbolicOk) { rich(more, t('sApprox')); more.hidden = false; }
   }
   function afterEdit(F) {
-    if (F === FS) solveRun(); else run();
+    if (F === FS) solveRun();
+    else if (LX.F && (F === LX.F || F === LX.at)) limRun();
+    else run();
   }
+  /* ============================================================ tool three: limits */
+  /* A limit is decided by what the function does around the point, so the number is read
+     off the values on both sides. The algebra is used only for the two moves a student is
+     expected to show - cancelling a common factor, and one round of L'Hopital - and only
+     when the algebra itself lands on a value. When nothing settles, the tool says so. */
+  var LX = { F: null, at: null, prev: null, sol: null, tab: null, err: null, steps: null, btn: null, abtn: null };
+
+  var ROWS_A = [
+    { lab: 'kNum', cols: 4, colsm: 4, num: true, keys: [
+      { t: '7', ins: '7' }, { t: '8', ins: '8' }, { t: '9', ins: '9' }, { t: '\u00f7', ins: '/' },
+      { t: '4', ins: '4' }, { t: '5', ins: '5' }, { t: '6', ins: '6' }, { t: '\u00d7', ins: '*' },
+      { t: '1', ins: '1' }, { t: '2', ins: '2' }, { t: '3', ins: '3' }, { t: '\u2212', ins: '-' },
+      { t: '0', ins: '0' }, { t: '.', ins: '.' }, { t: '\u03c0', ins: 'pi', cls: 'fn' }, { t: '+', ins: '+' }
+    ] },
+    { lab: 'kInf', cols: 3, colsm: 3, keys: [
+      { t: '\u221e', ins: 'inf', cls: 'fn' }, { t: '\u2212\u221e', ins: '-inf', cls: 'fn' },
+      { t: '( )', ins: '()', back: 1, cls: 'fn' }
+    ] }
+  ];
+
+  function numOrNaN(v) {
+    if (typeof v === 'number') return v === v ? v : NaN;
+    if (v && typeof v.re === 'number') return Math.abs(v.im || 0) < 1e-12 ? v.re : NaN;
+    if (v && typeof v.toNumber === 'function') { try { return numOrNaN(v.toNumber()); } catch (e) { return NaN; } }
+    return NaN;
+  }
+  function limCompile(s) {
+    if (!window.math) return null;
+    try {
+      var code = math.parse(clean(s)).compile();
+      return function (x) {
+        try { return numOrNaN(code.evaluate({ x: x })); } catch (e) { return NaN; }
+      };
+    } catch (e) { return null; }
+  }
+  function atValue(s) {
+    var raw = String(s || '').replace(/\u221e/g, 'inf').replace(/\s+/g, '');
+    if (!raw) return 0;
+    if (/^\+?inf(inity)?$/i.test(raw)) return Infinity;
+    if (/^-inf(inity)?$/i.test(raw)) return -Infinity;
+    try { return numOrNaN(math.evaluate(clean(raw))); } catch (e) { return NaN; }
+  }
+  function samples(f, a, dir) {
+    var out = [], k, h, x;
+    if (!isFinite(a)) {
+      for (k = 1; k <= 6; k++) { x = dir * Math.pow(10, k); out.push({ x: x, y: f(x) }); }
+      return out;
+    }
+    var scale = Math.max(1, Math.abs(a));
+    for (k = 2; k <= 6; k++) { h = scale * Math.pow(10, -k); x = a + dir * h; out.push({ x: x, y: f(x) }); }
+    return out;
+  }
+  /* what a run of values is doing: settling on a number, running away to a sign of
+     infinity, or neither. Three points is enough for all three, and the tests are
+     deliberately loose because a value read off a table is never exact. */
+  function judge(rows) {
+    var fin = [], i;
+    for (i = 0; i < rows.length; i++) if (isFinite(rows[i].y)) fin.push(rows[i]);
+    if (fin.length < 3) return { kind: 'undef' };
+    var v1 = fin[fin.length - 3].y, v2 = fin[fin.length - 2].y, v3 = fin[fin.length - 1].y;
+    var scale = Math.max(1, Math.abs(v3));
+    if (Math.abs(v3 - v2) <= 1e-3 * scale) return { kind: 'value', v: (v2 + v3) / 2 };
+    var d1 = v3 - v2, d2 = v2 - v1;
+    var sameSign = (v1 > 0 && v2 > 0 && v3 > 0) || (v1 < 0 && v2 < 0 && v3 < 0);
+    if (sameSign && Math.abs(v3) > 5 && Math.abs(d1) >= 0.5 * Math.abs(d2)) {
+      return { kind: 'inf', sign: v3 > 0 ? 1 : -1 };
+    }
+    return { kind: 'unstable' };
+  }
+  function niceVal(v) {
+    if (!isFinite(v)) return { tex: v > 0 ? '\\infty' : '-\\infty', txt: v > 0 ? '\u221e' : '-\u221e' };
+    var q, p;
+    for (q = 1; q <= 12; q++) {
+      p = Math.round(v * q);
+      if (Math.abs(v - p / q) <= 1e-3 * Math.max(1, Math.abs(v))) {
+        if (q === 1) return { tex: String(p), txt: String(p) };
+        return { tex: (p < 0 ? '-' : '') + '\\frac{' + Math.abs(p) + '}{' + q + '}', txt: p + '/' + q };
+      }
+    }
+    var r = v / Math.PI;
+    for (q = 1; q <= 6; q++) {
+      p = Math.round(r * q);
+      if (Math.abs(r - p / q) <= 1e-3) {
+        var top = (p === 1 ? '\\pi' : (p === -1 ? '-\\pi' : p + '\\pi'));
+        if (q === 1) return { tex: top, txt: top.replace(/\\pi/g, '\u03c0') };
+        return { tex: (p < 0 ? '-' : '') + '\\frac{' + Math.abs(p) + '\\pi}{' + q + '}',
+                 txt: p + '\u03c0/' + q };
+      }
+    }
+    var s = Math.abs(v) < 1e-10 ? '0' : String(parseFloat(v.toPrecision(6)));
+    return { tex: s, txt: s };
+  }
+  function fmtX(v) {
+    if (!isFinite(v)) return v > 0 ? '\\infty' : '-\\infty';
+    return Math.abs(v) >= 1e4 || (Math.abs(v) < 1e-3 && v !== 0)
+      ? v.toExponential(1) : String(parseFloat(v.toPrecision(4)));
+  }
+  function texOfSrc(s) {
+    try { return math.parse(clean(s)).toTex({ parenthesis: 'keep' }); } catch (e) { return clean(s); }
+  }
+  /* the top and the bottom of a fraction, split at the slash that is not inside brackets */
+  function splitFrac(s) {
+    var depth = 0, i, c;
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i);
+      if (c === '(' || c === '[') depth++;
+      else if (c === ')' || c === ']') depth--;
+      else if (c === '/' && depth === 0) return { n: s.slice(0, i), d: s.slice(i + 1) };
+    }
+    return null;
+  }
+  /* the two algebraic moves, only when the algebra is cheap and safe to ask for */
+  function limAlgebra(expr, a) {
+    var out = { simplified: null, hopital: null };
+    if (!window.nerdamer) return out;
+    var e = clean(expr);
+    if (e.length > 70) return out;
+    try {
+      var s = nerdamer('simplify(' + e + ')').toString();
+      if (s && s !== e && s.length < 90) {
+        var fs = limCompile(s);
+        if (fs && isFinite(fs(a)) && Math.abs(fs(a)) < 1e12) out.simplified = { s: s, v: fs(a) };
+      }
+    } catch (err) {}
+    if (out.simplified) return out;
+    var parts = splitFrac(e);
+    if (!parts) return out;
+    var fN = limCompile(parts.n), fD = limCompile(parts.d);
+    if (!fN || !fD) return out;
+    var yN = fN(a), yD = fD(a);
+    if (!(Math.abs(yN) < 1e-9 && Math.abs(yD) < 1e-9)) return out;
+    try {
+      var dN = nerdamer('diff(' + parts.n + ',x)').toString();
+      var dD = nerdamer('diff(' + parts.d + ',x)').toString();
+      var fq = limCompile('(' + dN + ')/(' + dD + ')');
+      if (!fq) return out;
+      var j = judge(samples(fq, a, 1)), j2 = judge(samples(fq, a, -1));
+      if (j.kind === 'value' && j2.kind === 'value' &&
+          Math.abs(j.v - j2.v) <= 1e-3 * Math.max(1, Math.abs(j.v))) {
+        out.hopital = { n: dN, d: dD, v: (j.v + j2.v) / 2 };
+      }
+    } catch (err2) {}
+    return out;
+  }
+
+  /* Arabic is right-to-left, so a leading minus on a number inside Arabic text or an
+     Arabic table cell gets reordered to the trailing side and "-100" reads as "100-".
+     Every number and every signed infinity is therefore wrapped in its own LTR isolate. */
+  function ltrFrag(text) {
+    var frag = document.createDocumentFragment();
+    var re = /([-\u2212+]?(?:\u221e|[0-9][0-9.,]*(?:[eE][-\u2212+]?[0-9]+)?)(?:\/[0-9]+)?)/g;
+    var last = 0, m;
+    while ((m = re.exec(text))) {
+      if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var sp = document.createElement('span');
+      sp.className = 'ltr';
+      sp.setAttribute('dir', 'ltr');
+      sp.textContent = m[1];
+      frag.appendChild(sp);
+      last = re.lastIndex;
+    }
+    if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    return frag;
+  }
+
+  function limRun() {
+    if (!LX.F) return;
+    var expr = LX.F.read().trim();
+    var atRaw = LX.at ? LX.at.read().trim() : '0';
+    var prev = LX.prev, out = LX.sol, err = LX.err, tabEl = LX.tab, steps = LX.steps;
+    if (!prev || !out || !tabEl || !steps) return;
+    steps.innerHTML = ''; tabEl.innerHTML = ''; out.innerHTML = ''; prev.innerHTML = '';
+    err.textContent = '';
+    if (!expr) { prev.classList.add('off'); return; }
+    prev.classList.remove('off');
+
+    var f = limCompile(expr);
+    if (!f) { err.textContent = t('bad'); prev.classList.add('off'); return; }
+    var a = atValue(atRaw);
+    if (a !== a) { err.textContent = t('lBadAt'); return; }
+
+    var fTex = texOfSrc(expr);
+    var aTex = isFinite(a) ? texOfSrc(atRaw || '0') : (a > 0 ? '\\infty' : '-\\infty');
+    tex(prev, '\\lim_{x \\to ' + aTex + '} ' + fTex, 20);
+
+    var twoSided = isFinite(a);
+    var L = twoSided ? judge(samples(f, a, -1)) : null;
+    var R = judge(samples(f, a, 1));
+    var atY = isFinite(a) ? f(a) : NaN;
+    var atFinite = isFinite(atY) && Math.abs(atY) < 1e12;
+
+    /* ---- the table: what the function actually does on the way in */
+    var rowsL = twoSided ? samples(f, a, -1) : [];
+    var rowsR = samples(f, a, 1);
+    function tbl(title, rows) {
+      var box = document.createElement('div');
+      box.className = 'lblock';
+      var h = document.createElement('div');
+      h.className = 'lh';
+      h.textContent = title;
+      box.appendChild(h);
+      var tb = document.createElement('table');
+      tb.className = 'ltabx';
+      var body = '';
+      for (var i = 0; i < rows.length; i++) {
+        var y = rows[i].y;
+        var ys = isFinite(y) ? String(parseFloat(y.toPrecision(6))) : (y > 0 ? '\u221e' : (y < 0 ? '-\u221e' : '\u2014'));
+        var xs = isFinite(rows[i].x) ? String(parseFloat(rows[i].x.toPrecision(8))) : (rows[i].x > 0 ? '\u221e' : '-\u221e');
+        body += '<tr><td><span dir="ltr">' + xs + '</span></td><td><span dir="ltr">' + ys + '</span></td></tr>';
+      }
+      tb.innerHTML = '<tr><th><span dir="ltr">x</span></th><th><span dir="ltr">f(x)</span></th></tr>' + body;
+      box.appendChild(tb);
+      tabEl.appendChild(box);
+    }
+    if (twoSided) tbl(t('lLeft'), rowsL);
+    tbl(twoSided ? t('lRight') : t('lBig'), rowsR);
+
+    /* ---- the verdict */
+    var exists = false, val = null, why = '';
+    if (!twoSided) {
+      if (R.kind === 'value') { exists = true; val = R.v; }
+      else if (R.kind === 'inf') why = 'inf';
+      else why = R.kind === 'undef' ? 'undef' : 'unstable';
+    } else if (L.kind === 'value' && R.kind === 'value') {
+      if (Math.abs(L.v - R.v) <= 1e-3 * Math.max(1, Math.abs(L.v))) { exists = true; val = (L.v + R.v) / 2; }
+      else why = 'jump';
+    } else if (L.kind === 'inf' && R.kind === 'inf') why = L.sign === R.sign ? 'inf' : 'inf2';
+    else if (L.kind === 'inf' || R.kind === 'inf') why = (L.kind === 'undef' || R.kind === 'undef') ? 'infUndef' : 'inf1';
+    else if (L.kind === 'undef' && R.kind === 'undef') why = 'undef';
+    else why = 'unstable';
+
+    /* ---- the solution card */
+    var big = document.createElement('div');
+    big.className = 'lval' + (exists ? '' : ' no');
+    if (exists) {
+      tex(big, niceVal(val).tex, 30);
+    } else {
+      var tag = document.createElement('span');
+      tag.className = 'lnone';
+      tag.textContent = t('lNoExist');
+      big.appendChild(tag);
+    }
+    out.appendChild(big);
+    if (!exists) {
+      var sub = document.createElement('p');
+      sub.className = 'lsub';
+      sub.appendChild(ltrFrag(t('lWhy_' + why)));
+      sub.appendChild(document.createTextNode(' \u2014 '));
+      if (twoSided) {
+        sub.appendChild(document.createTextNode(t('lLeftS') + ' '));
+        sub.appendChild(ltrFrag(sideVal(L)));
+        sub.appendChild(document.createTextNode((document.documentElement.getAttribute('dir') === 'rtl' ? ' \u060c ' : ', ') + t('lRightS') + ' '));
+        sub.appendChild(ltrFrag(sideVal(R)));
+      } else {
+        sub.appendChild(ltrFrag(sideVal(R)));
+      }
+      out.appendChild(sub);
+    }
+
+    function sideVal(j) {
+      if (!j) return '\u2014';
+      if (j.kind === 'value') return niceVal(j.v).txt;
+      if (j.kind === 'inf') return j.sign > 0 ? '\u221e' : '-\u221e';
+      if (j.kind === 'undef') return '\u2014';
+      return t('lUnstable');
+    }
+    function note(i, label, text, cls) {
+      var el = stepEl(i, label, null, cls);
+      if (text) {
+        var p = document.createElement('p');
+        p.className = 'snote';
+        p.appendChild(ltrFrag(text));
+        el.appendChild(p);
+      }
+      steps.appendChild(el);
+      return el;
+    }
+
+    /* ---- the steps */
+    var n = 0;
+    if (!twoSided) {
+      steps.appendChild(stepEl(++n, t('lS1inf'), '\\lim_{x \\to ' + aTex + '} ' + fTex));
+      note(++n, t('lS5'), null);
+    } else if (atFinite) {
+      steps.appendChild(stepEl(++n, t('lS1'), 'f\\left(' + aTex + '\\right) = ' + niceVal(atY).tex));
+      if (exists && Math.abs(atY - val) <= 1e-3 * Math.max(1, Math.abs(val))) {
+        steps.appendChild(stepEl(++n, t('lS1ok'), 'f\\left(' + aTex + '\\right) = ' + niceVal(val).tex));
+      } else {
+        note(++n, t('lS5'), null);
+      }
+    } else {
+      note(++n, t('lS1'), t('lIndet'));
+      var alg = limAlgebra(expr, a);
+      if (alg.simplified) {
+        steps.appendChild(stepEl(++n, t('lS3'), 'f(x) = ' + texOfSrc(alg.simplified.s)));
+        steps.appendChild(stepEl(++n, t('lS3b'), 'f\\left(' + aTex + '\\right) = ' + niceVal(alg.simplified.v).tex));
+      } else if (alg.hopital) {
+        steps.appendChild(stepEl(++n, t('lS4'), '\\frac{' + texOfSrc(alg.hopital.n) + '}{' + texOfSrc(alg.hopital.d) + '}'));
+        steps.appendChild(stepEl(++n, t('lS4b'), '\\to ' + niceVal(alg.hopital.v).tex));
+      } else {
+        note(++n, t('lNoSym'), null);
+      }
+      note(++n, t('lS5'), null);
+    }
+
+    if (exists) {
+      steps.appendChild(stepEl(++n, t('lS6'),
+        '\\lim_{x \\to ' + aTex + '} ' + fTex + ' = ' + niceVal(val).tex, 'ok'));
+    } else {
+      note(++n, t('lS6'), t('lWhy_' + why), 'bad');
+    }
+  }
+
   function wireField(F, onChange) {
     F.el.addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); onChange(); return; }
@@ -1180,9 +1572,13 @@
   }
   var timers = {};
   function scheduleFor(F) {
-    var k = F === FS ? 'sx' : 'fx';
+    var k = F === FS ? 'sx' : (LX.F && F === LX.F ? 'lx' : (LX.at && F === LX.at ? 'lat' : 'fx'));
     clearTimeout(timers[k]);
-    timers[k] = setTimeout(function () { if (F === FS) solveRun(); else run(); }, 120);
+    timers[k] = setTimeout(function () {
+      if (F === FS) solveRun();
+      else if (LX.F && (F === LX.F || F === LX.at)) limRun();
+      else run();
+    }, 120);
   }
 
   /* ---------------------------------------------------------------------- boot */
@@ -1212,6 +1608,23 @@
       });
     }
 
+    if ($('lx')) {
+      LX.F = Field($('lx'));
+      LX.at = Field($('lxat'));
+      LX.prev = $('lprev'); LX.sol = $('lsol'); LX.tab = $('ltab'); LX.err = $('lerr'); LX.steps = $('lsteps');
+      LX.btn = $('lkbtn'); LX.abtn = $('lakbtn');
+      wireField(LX.F, limRun);
+      wireField(LX.at, limRun);
+      if (LX.btn) LX.btn.addEventListener('click', function () {
+        if (kpal && !kpal.hidden && activeF === LX.F) { closePal(true); return; }
+        openPalFor(LX.btn, LX.F, ROWS);
+      });
+      if (LX.abtn) LX.abtn.addEventListener('click', function () {
+        if (kpal && !kpal.hidden && activeF === LX.at) { closePal(true); return; }
+        openPalFor(LX.abtn, LX.at, ROWS_A);
+      });
+    }
+
     if ($('sx')) {
       FS = Field($('sx'));
       SX.prev = $('sxprev'); SX.out = $('solset'); SX.err = $('sxerr'); SX.more = $('smore'); SX.btn = $('skbtn');
@@ -1235,6 +1648,16 @@
     } catch (e) {}
     if (FA) setExpr(fromUrl || 'x^3 - 3x');
     if (FS) { FS.set(fromUrlS || 'x^2 - 5x + 6 = 0'); solveRun(); }
+    if (LX.F) {
+      var fromUrlA = '';
+      try {
+        var m3 = /(?:^|[?&#])a=([^&]*)/.exec(location.search + location.hash);
+        if (m3) fromUrlA = decodeURIComponent(m3[1].replace(/\+/g, ' '));
+      } catch (e) {}
+      LX.F.set(fromUrl || '(x^2-4)/(x-2)');
+      LX.at.set(fromUrlA || '2');
+      limRun();
+    }
 
     paint();
 
