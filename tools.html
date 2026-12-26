@@ -5,14 +5,14 @@
 <script src="cursor.js" defer></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>أدوات · Mathematics — Eto.Edu</title>
-<meta name="description" content="محلل الدوال: اكتب الدالة وشوف رسمها والمشتقة الأولى والتانية والتالتة ورا بعض لحد ما توصل لصفر — بلا نت، وبكيبورد جاهز لكل حاجة.">
+<title>أدوات الرياضيات · Mathematics — Eto.Edu</title>
+<meta name="description" content="أدوات رياضيات بتشتغل أوفلاين: محلل دوال يرسم الدالة ويطلع المشتقات، وحل معادلات بخطوات الحل. كل أداة في صفحة لوحدها ولها لينك خاص بيها.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Eto.Edu">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:url" content="https://edu12314.github.io/mat101/tools.html">
-<meta property="og:title" content="أدوات · Mathematics — Eto.Edu">
-<meta property="og:description" content="اكتب الدالة، شوف رسمها، واقرا المشتقات واحدة ورا التانية لحد الصفر.">
+<meta property="og:title" content="أدوات الرياضيات · Mathematics — Eto.Edu">
+<meta property="og:description" content="أدوات رياضيات بتشتغل أوفلاين: محلل دوال يرسم الدالة ويطلع المشتقات، وحل معادلات بخطوات الحل. كل أداة في صفحة لوحدها ولها لينك خاص بيها.">
 <meta property="og:image" content="https://edu12314.github.io/mat101/share.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#F6F3EC">
@@ -86,44 +86,15 @@
       </div>
     </div>
 
-  <header class="head">
-    <div class="kicker"><b class="brand">Eto.Edu</b> · <span data-m101tx="kicker">أدوات</span></div>
-    <h1><span data-m101tx="h1">محلل الدوال</span><em data-m101tx="h1em">Type it, see it, differentiate it</em></h1>
-    <p class="lede" data-m101tx="lede">اكتب الدالة على الشمال بالكيبورد اللي تحت، وشوفها بتترسم على اليمين وانت بتكتب. وتحت الرسم طالعة المشتقة الأولى والتانية والتالتة ورا بعض، لحد ما المشتقة تبقى صفر.</p>
+    <header class="head">
+    <div class="kicker"><b class="brand">Eto.Edu</b> · <span data-hubtx="kicker">أدوات</span></div>
+    <h1><span data-hubtx="h1">أدوات الرياضيات</span><em data-hubtx="h1em">Type it, solve it, see it</em></h1>
+    <p class="lede" data-hubtx="lede">كل أداة في صفحة لوحدها، وليها لينك خاص بيها تقدر تبعته لحد. كلها بتشتغل أوفلاين على جهازك.</p>
   </header>
 
-  <nav class="toolsbar" aria-label="الأدوات">
-    <div class="ttabs" role="tablist" id="ttabs"></div>
-  </nav>
-
-  <section class="tool" id="tool-analyzer" role="tabpanel" aria-labelledby="tab-analyzer">
-  <div class="toolgrid">
-    <section class="pad card">
-      <div class="fx">
-        <label class="fl" for="fx">F(x) =</label>
-        <div class="field" id="fx" contenteditable="true" role="textbox" spellcheck="false" autocapitalize="off" autocorrect="off" inputmode="none" aria-label="اكتب الدالة هنا" data-ph="مثال: x³ − 3x"></div>
-        <button class="kbtn" id="kbtn" type="button" aria-expanded="false" aria-controls="kpal" aria-label="افتح الكيبورد" title="افتح الكيبورد"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.6" y="6.4" width="18.8" height="11.2" rx="2.2"/><path d="M6.2 10.1h.01M9.5 10.1h.01M12.8 10.1h.01M16.1 10.1h.01M6.2 13.4h.01M9.5 13.4h.01M12.8 13.4h.01M16.1 13.4h.01M8 16.4h8"/></svg></button>
-      </div>
-      <p class="err" id="err" role="alert"></p>
-      <div class="fxprev off" id="fxprev" aria-live="polite"></div>
-      <p class="ktip" data-m101tx="tip">كل زرار بيكتب مكان المؤشر. تقدر كمان تكتب بالكيبورد العادي، و«×» و«÷» و«^» كلهم شغالين.</p>
-    </section>
-
-    <div class="out">
-      <section class="gcard card" aria-labelledby="gh">
-        <div class="ghead">
-          <h2 id="gh" data-m101tx="graph">الرسم البياني</h2>
-          <div class="fxtex" id="fxtex"></div>
-        </div>
-        <div class="stage"><canvas id="cv" role="img" aria-label="رسم الدالة على المحاور"></canvas></div>
-        <div class="gfoot"><p class="gnote" data-m101tx="graphNote">الرسم بيتحدّث وانت بتكتب. الخطوط اللي مش معرّفة زي 1/x مش بتتوصل عبر القفزة.</p></div>
-      </section>
-      <h2 class="klab" data-m101tx="derivH">المشتقات</h2>
-      <div class="derivs" id="derivs"></div>
-      <p class="dmore" id="more" hidden></p>
-    </div>
-  </div>
-  </section>
+  <!-- One card per entry in tools-list.js. To add a tool: one entry in that array and
+       one page at the repo root called tool-<slug>.html. Nothing else changes here. -->
+  <div class="tgrid" id="tgrid"></div>
 
   <footer class="fsite">
     <div class="fin">
@@ -133,11 +104,7 @@
     </div>
   </footer>
 </div>
-<div class="kpal" id="kpal" role="group" aria-label="كيبورد الدالة" hidden></div>
-<script src="assets/tools/math.min.js"></script>
-<script src="assets/tools/nerdamer.core.min.js"></script>
-<script src="assets/tools/nerdamer-calculus.min.js"></script>
-<script src="assets/katex/katex.min.js"></script>
-<script src="tools.js"></script>
+</div>
+<script src="tools-list.js"></script>
 </body>
 </html>
