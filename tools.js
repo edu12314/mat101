@@ -15,16 +15,26 @@
   var T = {
     ar: {
       'title': 'أدوات · Mathematics — Eto.Edu',
+      'back': 'كل الأدوات',
+      'toolsKicker': 'أدوات',
+      'fxTitle': 'محلل الدوال · أدوات · Mathematics — Eto.Edu',
+      'fxH1': 'محلل الدوال',
+      'fxH1em': 'See it drawn',
+      'fxLede': 'اكتب الدالة وشوف رسمها، وبعدها المشتقة الأولى والتانية والتالتة ورا بعض لحد ما توصل لصفر. كله بيشتغل أوفلاين على جهازك.',
+      'sxTitle': 'حل المعادلات · أدوات · Mathematics — Eto.Edu',
+      'sxH1': 'حل المعادلات',
+      'sxH1em': 'Steps, not just the answer',
+      'sxLede': 'اكتب المعادلة وخد مجموعة الحل، وتحتها خطوات الحل واحدة ورا التانية. كل جذر بيتأكد بالتعويض في الأصل، فمفيش جذر غلط بيعدّي.',
       'kicker': 'أدوات',
-      'h1': 'محلل الدوال',
-      'h1em': 'Type it, see it, differentiate it',
-      'lede': 'اكتب الدالة على الشمال بالكيبورد اللي تحت، وشوفها بتترسم على اليمين وانت بتكتب. وتحت الرسم طالعة المشتقة الأولى والتانية والتالتة ورا بعض، لحد ما المشتقة تبقى صفر.',
+      'h1': 'أدوات الرياضيات',
+      'h1em': 'Type it, solve it, see it',
+      'lede': 'أدوات بتشتغل أوفلاين على جهازك: تحلّل دالة وترسمها وتطلع مشتقاتها، وتحل معادلة وتوريك خطوات الحل. اختار الأداة من فوق.',
       'fxAria': 'اكتب الدالة هنا',
       'ph': 'مثال: x³ − 3x',
       'kbtn': 'افتح الكيبورد',
       'kNum': 'أرقام', 'kOp': 'عمليات', 'kPow': 'أسس وجذور', 'kFn': 'دوال',
       'kTrig': 'مثلثية', 'kInv': 'مثلثية عكسية', 'kEdit': 'مسح',
-      'tip': 'كل زرار بيكتب مكان المؤشر. تقدر كمان تكتب بالكيبورد العادي، وعلامة الضرب والقسمة والأس شغالين زي ما هما.',
+      'tip': 'كل زرار بيكتب مكان المؤشر. تقدر كمان تكتب بالكيبورد العادي، وعلامة الضرب والقسمة والأس كلهم شغالين.',
       'graph': 'الرسم البياني',
       'graphNote': 'الرسم بيتحدّث وانت بتكتب. الخطوط اللي مش معرّفة زي 1/x مش بتتوصل عبر القفزة.',
       'derivH': 'المشتقات',
@@ -39,15 +49,50 @@
       'absZero': 'خد بالك: $|x|$ مش قابلة للاشتقاق عند $x = 0$، فالمشتقة اللي فوق دي صح لكل $x \\neq 0$ بس، وعند الصفر مفيش مشتقة.',
       'absOnly': 'بعد كده كل المشتقات صفر لأي $x \\neq 0$، وعند $x = 0$ نفسها الدالة مش قابلة للاشتقاق، فمفيش فايدة من كتابة الباقي.',
       'unsupported': 'الرسم شغال، بس المشتقة مش قادرة تتحسب للدالة دي.',
+      'solution': 'الحل',
+      'stepsH': 'خطوات الحل',
+      'stip': 'اكتب المعادلة زي ما هي، بعلامة = في النص. الكيبورد فيه = لو محتاجه.',
+      'sxOneEq': 'اكتب معادلة واحدة بس، بعلامة = واحدة.',
+      'sxNoX': 'المعادلة مفيهاش x، فمفيش حاجة نحلها.',
+      'sNoReal': 'مفيش حل حقيقي',
+      'sNoRealStep': 'المميز سالب، فمفيش حل حقيقي',
+      'sMove': 'نودّي كل حاجة في ناحية واحدة',
+      'sIsolate': 'نعزل x',
+      'sDivide': 'نقسم على المعامل',
+      'sCoeffs': 'نطلع المعاملات',
+      'sDisc': 'المميز Delta',
+      'sFormula': 'نعوّض في قانون الحل',
+      'sFactor': 'نفكّك كثيرة الحدود',
+      'sZeroProd': 'كل قوس = صفر',
+      'sSquare': 'نربّع الطرفين',
+      'sTimesDen': 'نضرب الطرفين في المقام',
+      'sCheck': 'الحل',
+      'sVerify': 'نتأكد بالتعويض في المعادلة الأصلية',
+      'sDropped': 'الحل ده مش بيحقق المعادلة الأصلية، فبيتشال',
+      'sGeneric': 'نحل المعادلة',
+      'sIdentity': 'المعادلة دي متحققة لأي قيمة لـ x، يعني مفيش رقم واحد بيحلها',
+      'sSimplify': 'نبسّط',
+      'sApprox': 'الحل اللي فوق تقريبي: الطريقة الرمزية مش عارفة تحل المعادلة دي، فجبناه بالأرقام.',
+      'sOutScope': 'الأداة دي بتحل معادلات كثيرة الحدود والكسور والجذور. الدالة اللي فيها دوال زي sin أو ln محتاجة أداة تانية.',
       'back': 'رجوع',
       'clear': 'امسح'
     },
     en: {
       'title': 'Tools · Mathematics — Eto.Edu',
+      'back': 'All tools',
+      'toolsKicker': 'Tools',
+      'fxTitle': 'Function analyzer · Tools · Mathematics — Eto.Edu',
+      'fxH1': 'Function analyzer',
+      'fxH1em': 'See it drawn',
+      'fxLede': 'Type a function and see it drawn, then its first, second and third derivative one after the other until they die out at zero. All offline on your device.',
+      'sxTitle': 'Equation solver · Tools · Mathematics — Eto.Edu',
+      'sxH1': 'Equation solver',
+      'sxH1em': 'Steps, not just the answer',
+      'sxLede': 'Type an equation and get the solution set, with the worked steps underneath. Every root is checked by putting it back into the original, so a wrong root never gets through.',
       'kicker': 'Tools',
-      'h1': 'Function analyzer',
-      'h1em': 'Type it, see it, differentiate it',
-      'lede': 'Write the function on the left with the keyboard under it, and watch it drawn on the right as you type. Below the graph come the first derivative, the second, the third and on, until a derivative comes out zero.',
+      'h1': 'Math tools',
+      'h1em': 'Type it, solve it, see it',
+      'lede': 'Tools that run on your own device: analyse a function, draw it and read its derivatives, or solve an equation and see the working. Pick one above.',
       'fxAria': 'Type the function here',
       'ph': 'e.g. x³ − 3x',
       'kbtn': 'Open the keypad',
@@ -68,6 +113,31 @@
       'absZero': 'Careful: $|x|$ has no derivative at $x = 0$, so the derivative above holds only for $x \\neq 0$. At zero there is no derivative.',
       'absOnly': 'Past this, every derivative is zero for $x \\neq 0$, and at $x = 0$ the function has no derivative at all, so there is nothing more to write.',
       'unsupported': 'The graph works, but this one cannot be differentiated.',
+      'solution': 'Solution',
+      'stepsH': 'The working',
+      'stip': 'Write the equation as it is, with = in the middle. The keypad has one if you need it.',
+      'sxOneEq': 'One equation at a time, with a single =.',
+      'sxNoX': 'There is no x in this equation, so there is nothing to solve.',
+      'sNoReal': 'no real solution',
+      'sNoRealStep': 'The discriminant is negative, so there is no real solution',
+      'sMove': 'Bring everything to one side',
+      'sIsolate': 'Isolate x',
+      'sDivide': 'Divide by the coefficient',
+      'sCoeffs': 'Read off the coefficients',
+      'sDisc': 'The discriminant',
+      'sFormula': 'Put it into the formula',
+      'sFactor': 'Factor',
+      'sZeroProd': 'Each bracket is zero',
+      'sSquare': 'Square both sides',
+      'sTimesDen': 'Multiply through by the denominator',
+      'sCheck': 'The solution',
+      'sVerify': 'Check by substituting into the original equation',
+      'sDropped': 'This one does not satisfy the original equation, so it is dropped',
+      'sGeneric': 'Solve the equation',
+      'sIdentity': 'This is true for every x, so there is no single number to find',
+      'sSimplify': 'Simplify',
+      'sApprox': 'The answer above is approximate: the symbolic route could not solve this one, so it was found numerically.',
+      'sOutScope': 'This tool solves polynomial, rational and root equations. Anything with sin or ln needs a different tool.',
       'back': 'Back',
       'clear': 'Clear'
     }
@@ -139,128 +209,142 @@
     ] }
   ];
 
+  /* the solver's keypad is the same keyboard with the equals sign and brackets added */
+  var ROWS_S = ROWS.slice(0);
+  ROWS_S.splice(1, 0, { lab: 'kEq', cols: 3, colsm: 3, keys: [
+    { t: '=', ins: '=' }, { t: '( )', ins: '()', back: 1, cls: 'fn' }, { t: 'x', ins: 'x', cls: 'fn' }
+  ] });
+
   var $ = function (id) { return document.getElementById(id); };
   var fx, inp, kbd, canvas, ctx, fxtex, errEl, derivsEl, moreEl, kpal, kbtn, fxprev;
-
-  /* ----------------------------------------------------------------- the shell */
-  /* One page, one tool open at a time. A new tool is one entry in this list plus its
-     panel markup in tools.html; nothing else changes, and nothing links to a second page. */
-  var TOOLS = [
-    { id: 'analyzer', ar: 'محلل الدوال', en: 'Function analyzer', on: true }
-  ];
-  function buildTabs() {
-    var bar = $('ttabs');
-    if (!bar) return;
-    bar.innerHTML = '';
-    for (var i = 0; i < TOOLS.length; i++) {
-      var t = TOOLS[i];
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'ttab';
-      b.id = 'tab-' + t.id;
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-controls', 'tool-' + t.id);
-      b.setAttribute('aria-selected', t.on ? 'true' : 'false');
-      b.setAttribute('data-tool', t.id);
-      b.setAttribute('data-tab', t.id);
-      b.textContent = lang() === 'en' ? t.en : t.ar;
-      b.addEventListener('click', function () { pickTool(this.getAttribute('data-tool')); });
-      bar.appendChild(b);
-    }
-  }
-  function pickTool(id) {
-    var tabs = document.querySelectorAll('.ttab');
-    for (var i = 0; i < tabs.length; i++) {
-      var on = tabs[i].getAttribute('data-tool') === id;
-      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
-    }
-    var panels = document.querySelectorAll('.tool');
-    for (var j = 0; j < panels.length; j++) {
-      var mine = panels[j].id === 'tool-' + id;
-      panels[j].hidden = !mine;
-    }
-  }
 
   /* ------------------------------------------------------- the field itself */
   /* The field is a contenteditable surface, not an input: a power is a real <sup>, so
      x^3 reads x³ on screen. The maths still needs x^3, and that is read back out of the
      DOM by walking the nodes, turning every <sup> into a caret and its contents. */
-  function readExpr() {
-    var out = '';
-    (function walk(n) {
-      for (var c = n.firstChild; c; c = c.nextSibling) {
-        if (c.nodeType === 3) out += c.nodeValue;
-        else if (c.nodeName === 'SUP') {
-          var v = (c.textContent || '').trim();
-          if (!v) continue;
-          out += '^' + (/^[0-9A-Za-z.\-]+$/.test(v) ? v : '(' + v + ')');
-        } else if (c.nodeName === 'BR') out += ' ';
-        else walk(c);
+  /* One field object per editable surface: the analyzer has one, the solver has one.
+     A power is a real <sup>, so x^3 reads x³ on screen; the maths still needs x^3 and
+     that is read back out of the DOM, every <sup> becoming a caret and its contents. */
+  function Field(el) {
+    var pending = false;
+    function read() {
+      var out = '';
+      (function walk(n) {
+        for (var c = n.firstChild; c; c = c.nextSibling) {
+          if (c.nodeType === 3) out += c.nodeValue;
+          else if (c.nodeName === 'SUP') {
+            var v = (c.textContent || '').trim();
+            if (!v) continue;
+            out += '^' + (/^[0-9A-Za-z.\-]+$/.test(v) ? v : '(' + v + ')');
+          } else if (c.nodeName === 'BR') out += ' ';
+          else walk(c);
+        }
+      })(el);
+      return out.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+    function caretIn() {
+      var sel = window.getSelection();
+      if (!sel || !sel.rangeCount) return null;
+      var r = sel.getRangeAt(0);
+      if (!el.contains(r.startContainer)) return null;
+      return r;
+    }
+    function putCaretIn(node, off) {
+      var r = document.createRange();
+      r.setStart(node, Math.max(0, Math.min(off, node.length)));
+      r.collapse(true);
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(r);
+    }
+    /* every insertion is done here rather than left to the browser: Chrome puts a typed
+       character back inside the <sup> that precedes the caret, so the caret is ours to
+       place and the characters are ours to write. */
+    function insertText(str, back) {
+      var r = caretIn();
+      if (!r) {
+        var t0 = document.createTextNode(str);
+        el.appendChild(t0);
+        putCaretIn(t0, str.length - (back || 0));
+        return;
       }
-    })(fx);
-    return out.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
-  }
-  function caretIn() {
-    var sel = window.getSelection();
-    if (!sel || !sel.rangeCount) return null;
-    var r = sel.getRangeAt(0);
-    if (!fx.contains(r.startContainer)) return null;
-    return r;
-  }
-  function putCaretIn(node, off) {
-    var r = document.createRange();
-    r.setStart(node, Math.max(0, Math.min(off, node.length)));
-    r.collapse(true);
-    var sel = window.getSelection();
-    sel.removeAllRanges(); sel.addRange(r);
-  }
-  /* every insertion is done here rather than left to the browser: Chrome puts a typed
-     character back inside the <sup> that precedes the caret, so the caret is ours to
-     place and the characters are ours to write. */
-  function insertText(str, back) {
-    var r = caretIn();
-    if (!r) {
-      var t0 = document.createTextNode(str);
-      fx.appendChild(t0);
-      putCaretIn(t0, str.length - (back || 0));
-      return;
-    }
-    if (!r.collapsed) r.deleteContents();
-    var c = r.startContainer, off = r.startOffset;
-    if (c.nodeType === 3) {
-      c.insertData(off, str);
-      putCaretIn(c, off + str.length - (back || 0));
-    } else {
-      var t = document.createTextNode(str);
-      c.insertBefore(t, c.childNodes[off] || null);
-      putCaretIn(t, str.length - (back || 0));
-    }
-  }
-  function insertSup(v) {
-    var r = caretIn();
-    var sup = document.createElement('sup');
-    sup.textContent = v;
-    if (!r) {
-      fx.appendChild(sup);
-    } else {
       if (!r.collapsed) r.deleteContents();
       var c = r.startContainer, off = r.startOffset;
       if (c.nodeType === 3) {
-        var tail = c.splitText(off);
-        c.parentNode.insertBefore(sup, tail);
+        c.insertData(off, str);
+        putCaretIn(c, off + str.length - (back || 0));
       } else {
-        c.insertBefore(sup, c.childNodes[off] || null);
+        var t = document.createTextNode(str);
+        c.insertBefore(t, c.childNodes[off] || null);
+        putCaretIn(t, str.length - (back || 0));
       }
     }
-    /* the caret goes after the power, in a text node that is already there or a fresh
-       empty one, so the next character lands beside it and not inside it */
-    var nx = sup.nextSibling;
-    if (!nx || nx.nodeType !== 3) {
-      nx = document.createTextNode('');
-      sup.parentNode.insertBefore(nx, sup.nextSibling);
+    function insertSup(v) {
+      var r = caretIn();
+      var sup = document.createElement('sup');
+      sup.textContent = v;
+      if (!r) {
+        el.appendChild(sup);
+      } else {
+        if (!r.collapsed) r.deleteContents();
+        var c = r.startContainer, off = r.startOffset;
+        if (c.nodeType === 3) {
+          var tail = c.splitText(off);
+          c.parentNode.insertBefore(sup, tail);
+        } else {
+          c.insertBefore(sup, c.childNodes[off] || null);
+        }
+      }
+      var nx = sup.nextSibling;
+      if (!nx || nx.nodeType !== 3) {
+        nx = document.createTextNode('');
+        sup.parentNode.insertBefore(nx, sup.nextSibling);
+      }
+      putCaretIn(nx, 0);
     }
-    putCaretIn(nx, 0);
+    function set(str) {
+      el.innerHTML = '';
+      var re = /\^(-?\d+(?:\.\d+)?|[A-Za-z]|\{[^}]*\}|\([^)]*\))/g, last = 0, m;
+      while ((m = re.exec(str))) {
+        if (m.index > last) el.appendChild(document.createTextNode(str.slice(last, m.index)));
+        var v = m[1].replace(/^[{(]|[})]$/g, '');
+        var sup = document.createElement('sup');
+        sup.textContent = v;
+        el.appendChild(sup);
+        last = re.lastIndex;
+      }
+      if (last < str.length) el.appendChild(document.createTextNode(str.slice(last)));
+    }
+    function backspace() {
+      var r = caretIn();
+      if (!r) return;
+      if (!r.collapsed) { r.deleteContents(); return; }
+      var n = r.startContainer, off = r.startOffset;
+      if (n.nodeType === 3 && off === 0 && n.previousSibling && n.previousSibling.nodeName === 'SUP') {
+        n.previousSibling.remove(); return;
+      }
+      var host = n.nodeType === 3 ? n.parentNode : n;
+      if (host && host.nodeName === 'SUP' && n.nodeType === 3 && off === n.length) {
+        if (n.length <= 1) host.remove(); else n.deleteData(off - 1, 1);
+        return;
+      }
+      if (n.nodeType === 3 && off > 0) { n.deleteData(off - 1, 1); return; }
+      if (n === el && off > 0 && el.childNodes[off - 1]) { el.childNodes[off - 1].remove(); }
+    }
+    function clear() { el.innerHTML = ''; el.focus(); }
+    return {
+      el: el, read: read, set: set, clear: clear, backspace: backspace,
+      insertText: insertText, insertSup: insertSup,
+      get pending() { return pending; }, set pending(v) { pending = v; }
+    };
   }
+  var FA = null, FS = null, activeF = null;
+  function readExpr() { return FA.read(); }
+  function setExpr(v) { FA.set(v); }
+  function insertText(a, b) { FA.insertText(a, b); }
+  function insertSup(v) { FA.insertSup(v); }
+  function clearField() { FA.clear(); run(); }
+  function backspace() { FA.backspace(); run(); }
+
   /* one plain string in, nodes out: used for the default function and for ?f= */
   function setExpr(str) {
     fx.innerHTML = '';
@@ -275,33 +359,6 @@
     }
     if (last < str.length) fx.appendChild(document.createTextNode(str.slice(last)));
   }
-  function clearField() {
-    fx.innerHTML = '';
-    fx.focus();
-    run();
-  }
-  /* a caret typed on a keyboard starts a power: the next character becomes the
-     superscript. Pasted text with carets in it is converted the same way. */
-  var pendingSup = false;
-  function backspace() {
-    var r = caretIn();
-    if (!r) return;
-    if (!r.collapsed) { r.deleteContents(); run(); return; }
-    var n = r.startContainer, off = r.startOffset;
-    /* just after a superscript: the whole power goes */
-    if (n.nodeType === 3 && off === 0 && n.previousSibling && n.previousSibling.nodeName === 'SUP') {
-      n.previousSibling.remove(); run(); return;
-    }
-    /* inside a superscript: its last character goes, and the power with it */
-    var host = n.nodeType === 3 ? n.parentNode : n;
-    if (host && host.nodeName === 'SUP' && n.nodeType === 3 && off === n.length) {
-      if (n.length <= 1) host.remove(); else n.deleteData(off - 1, 1);
-      run(); return;
-    }
-    if (n.nodeType === 3 && off > 0) { n.deleteData(off - 1, 1); run(); return; }
-    if (n === fx && off > 0 && fx.childNodes[off - 1]) { fx.childNodes[off - 1].remove(); run(); }
-  }
-
   /* The keypad floats. It is position:fixed and out of the flow, so opening it moves
      nothing on the page: no card grows, no text reflows. It is placed from the button's
      own box each time it opens, opens upward when there is more room above than below,
@@ -339,6 +396,13 @@
     window.removeEventListener('resize', placePal);
     if (focus) kbtn.focus();
   }
+  function openPalFor(btn, F, rows) {
+    if (!kpal) return;
+    kbtn = btn;
+    activeF = F;
+    buildKeyboard(rows);
+    openPal();
+  }
   function openPal() {
     if (!kpal) return;
     kpal.hidden = false;
@@ -349,9 +413,9 @@
     window.addEventListener('resize', placePal);
   }
 
-  function buildKeyboard() {
+  function buildKeyboard(rows) {
     kbd.innerHTML = '';
-    ROWS.forEach(function (row) {
+    (rows || ROWS).forEach(function (row) {
       var lab = document.createElement('div');
       lab.className = 'klab';
       lab.textContent = t(row.lab);
@@ -365,23 +429,25 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'k ' + (k.cls || '');
-        b.innerHTML = k.t;
+        b.innerHTML = k.tkey ? t(k.tkey) : k.t;
         b.setAttribute('data-ins', k.ins == null ? '' : k.ins);
         if (k.act) b.setAttribute('data-act', k.act);
         if (k.tkey) b.setAttribute('data-tkey', k.tkey);
         var name = k.t.replace(/<[^>]+>/g, '');
         b.setAttribute('aria-label', name || (k.act === 'back' ? t('clear') : ''));
         b.addEventListener('click', function () {
-          if (k.act === 'back') backspace();
-          else if (k.act === 'clear') clearField();
+          var F = activeF || FA;
+          if (!F) return;
+          if (k.act === 'back') F.backspace();
+          else if (k.act === 'clear') F.clear();
           else {
-            fx.focus();
-            if (k.pre) insertText(k.pre);
-            if (k.sup) insertSup(k.sup);
-            if (k.pending) pendingSup = true;
-            if (!k.pre && !k.sup && !k.pending) insertText(k.ins, k.back);
-            run();
+            F.el.focus();
+            if (k.pre) F.insertText(k.pre);
+            if (k.sup) F.insertSup(k.sup);
+            if (k.pending) F.pending = true;
+            if (!k.pre && !k.sup && !k.pending) F.insertText(k.ins, k.back);
           }
+          afterEdit(F);
           closePal(false);
         });
         line.appendChild(b);
@@ -676,6 +742,7 @@
     tex(fxprev, 'f(x) = ' + t, 22);
   }
   function run() {
+    if (!FA) return;
     var raw = readExpr();
     if (!raw) {
       preview(null);
@@ -758,7 +825,7 @@
 
   /* ------------------------------------------------------------------ language */
   function paint() {
-    document.title = t('title');
+    document.title = t(document.body.getAttribute('data-m101title') || 'title');
     /* the attribute is namespaced on purpose: track.js puts data-t on the track gate's
        buttons, and a bare [data-t] sweep here would write "lg" over its label */
     var nodes = document.querySelectorAll('[data-m101tx]');
@@ -767,7 +834,7 @@
       inp.setAttribute('aria-label', t('fxAria'));
       inp.setAttribute('data-ph', t('ph'));
     }
-    buildTabs();
+    if (FS) solveRun();
     if (kbtn) {
       kbtn.setAttribute('aria-label', t('kbtn'));
       kbtn.title = t('kbtn');
@@ -781,73 +848,393 @@
     run();
   }
 
+  /* ============================================================ tool two: solver */
+  var SX = { F: null, prev: null, out: null, err: null, more: null, btn: null };
+
+  function splitEq(raw) {
+    var parts = String(raw).split('=');
+    if (parts.length === 1) return { lhs: parts[0], rhs: '0' };
+    if (parts.length > 2) return null;
+    return { lhs: parts[0], rhs: parts[1] };
+  }
+  function texOf(str) {
+    if (str == null) return null;
+    try { return math.parse(clean(str)).toTex({ parenthesis: 'keep' }); } catch (e) {}
+    try { return math.parse(cleanN(str)).toTex({ parenthesis: 'keep' }); } catch (e) { return null; }
+  }
+  /* the algebra library expands into ascending order (-5x + x^2 + 6); a student writes
+     it the other way, so a plain polynomial goes through math.js's simplifier, which
+     keeps the descending order */
+  function texNice(str) {
+    if (!str || str.indexOf('/') >= 0 || str.indexOf('^(-') >= 0) return texOf(str);
+    try { return math.simplify(math.parse(clean(str))).toTex({ parenthesis: 'keep' }); } catch (e) { return texOf(str); }
+  }
+  /* a polynomial written the way a student writes it: highest power first, coefficients
+     in front, and the signs between the terms */
+  function polyTex(cs) {
+    var out = '', first = true;
+    for (var i = cs.length - 1; i >= 0; i--) {
+      var v = num(cs[i]);
+      if (!isFinite(v) || Math.abs(v) < 1e-12) continue;
+      var positive = v > 0;
+      var coef = positive ? cs[i] : neg(cs[i]);
+      var body;
+      if (i === 0) body = texOf(coef);
+      else {
+        var m = Math.abs(num(coef));
+        var head = (Math.abs(m - 1) < 1e-12) ? '' : texOf(coef);
+        body = head + (i === 1 ? 'x' : 'x^{' + i + '}');
+      }
+      out += (first ? (positive ? '' : '-') : (positive ? ' + ' : ' - ')) + body;
+      first = false;
+    }
+    return out || '0';
+  }
+  function neg(str) {
+    try { return nerdamer('(-1)*(' + str + ')').toString(); } catch (e) { return '(-(' + str + '))'; }
+  }
+  function num(str) {
+    try { var v = math.evaluate(cleanN(String(str))); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; }
+  }
+  function isReal(root) { return !/[i]/.test(String(root).replace(/[a-z]+/g, '')) && isFinite(num(root)); }
+  function rootsFrom(sym) {
+    var txt = String(sym).replace(/^\[|\]$/g, '').trim();
+    if (!txt) return [];
+    var out = [], depth = 0, cur = '';
+    for (var i = 0; i < txt.length; i++) {
+      var ch = txt[i];
+      if (ch === '(' || ch === '{') depth++;
+      if (ch === ')' || ch === '}') depth--;
+      if (ch === ',' && depth === 0) { out.push(cur.trim()); cur = ''; } else cur += ch;
+    }
+    if (cur.trim()) out.push(cur.trim());
+    return out;
+  }
+
+  /* a numeric last resort: sign changes of f(x) = lhs - rhs across a window */
+  function numericRoots(f) {
+    var out = [], prevX = -24, prevY = f(prevX);
+    for (var x = -23.95; x <= 24; x += 0.05) {
+      var y = f(x);
+      if (isFinite(prevY) && isFinite(y) && prevY !== 0 && y !== 0 && prevY * y < 0) {
+        var a = prevX, b = x, ya = prevY;
+        for (var k = 0; k < 70; k++) {
+          var m = (a + b) / 2, ym = f(m);
+          if (ya * ym <= 0) b = m; else { a = m; ya = ym; }
+        }
+        var r = (a + b) / 2;
+        if (!out.some(function (v) { return Math.abs(v - r) < 1e-7; })) out.push(r);
+      }
+      prevX = x; prevY = y;
+    }
+    return out;
+  }
+
+  /* every / followed by something with an x in it is a denominator the equation has to
+     be cleared of before it can be solved as a polynomial */
+  function findDens(str) {
+    var out = [], i = 0;
+    while ((i = str.indexOf('/', i)) >= 0) {
+      var j = i + 1, d = '';
+      while (j < str.length && str[j] === ' ') j++;
+      if (str[j] === '(') {
+        var depth = 0, k = j;
+        for (; k < str.length; k++) {
+          if (str[k] === '(') depth++;
+          else if (str[k] === ')') { depth--; if (!depth) { k++; break; } }
+        }
+        d = str.slice(j, k);
+      } else {
+        var k2 = j;
+        while (k2 < str.length && /[A-Za-z0-9_.^]/.test(str[k2])) k2++;
+        d = str.slice(j, k2);
+      }
+      if (/x/i.test(d)) out.push(d);
+      i = j;
+    }
+    return out;
+  }
+
+  function stepEl(i, label, texStr, cls) {
+    var el = document.createElement('div');
+    el.className = 'step' + (cls ? ' ' + cls : '');
+    var lab = document.createElement('div');
+    lab.className = 'slab';
+    var n = document.createElement('span');
+    n.className = 'snum';
+    n.textContent = i;
+    var tx = document.createElement('span');
+    tx.className = 'stxt';
+    tx.textContent = label;
+    lab.appendChild(n); lab.appendChild(tx);
+    var ex = document.createElement('div');
+    ex.className = 'stex';
+    el.appendChild(lab); el.appendChild(ex);
+    if (texStr) tex(ex, texStr, 18);
+    return el;
+  }
+
+  function solveRun() {
+    if (!FS) return;
+    var raw = FS.read();
+    var prev = SX.prev, out = SX.out, err = SX.err, more = SX.more;
+    var steps = $('steps');
+    if (!prev || !out) return;
+    steps.innerHTML = '';
+    more.hidden = true;
+    more.innerHTML = '';
+    err.textContent = '';
+    out.innerHTML = '';
+    prev.innerHTML = '';
+    if (!raw) { prev.classList.add('off'); return; }
+    prev.classList.remove('off');
+
+    var eq = splitEq(raw);
+    if (!eq) { err.textContent = t('sxOneEq'); prev.classList.add('off'); return; }
+    var lhsS = eq.lhs.trim(), rhsS = eq.rhs.trim();
+    var lhsT = texOf(lhsS), rhsT = texOf(rhsS);
+    if (!lhsT || !rhsT) { err.textContent = t('bad'); prev.classList.add('off'); return; }
+    tex(prev, lhsT + ' = ' + rhsT, 22);
+
+    var nL = cleanN(lhsS), nR = cleanN(rhsS);
+    if (!/x/i.test(nL + nR)) { err.textContent = t('sxNoX'); return; }
+
+    /* the difference, which is what gets solved and what gets checked */
+    var diffStr = '(' + nL + ') - (' + nR + ')';
+    var f = null;
+    try {
+      var node = math.parse(clean(diffStr));
+      var comp = node.compile();
+      f = function (x) { try { var v = comp.evaluate({ x: x }); return typeof v === 'number' ? v : NaN; } catch (e) { return NaN; } };
+    } catch (e) { f = null; }
+
+    var steps_list = [];
+    var expanded = null;
+    try { expanded = nerdamer('expand(' + diffStr + ')').toString(); } catch (e) {}
+    var degree = null;
+    try { degree = parseInt(nerdamer('deg(' + (expanded || diffStr) + ',x)').toString(), 10); } catch (e) {}
+    var hasSqrt = /sqrt\s*\(/i.test(nL + nR);
+    var hasFn = /(sin|cos|tan|sec|csc|cot|log|ln|exp)\s*\(/i.test(nL + nR) || /e\s*\^/i.test(nL + nR);
+    var isRat = false;
+    var ratDen = null;
+    try { var dn = nerdamer('denom(' + diffStr + ')').toString(); if (dn && dn !== '1' && /x/i.test(dn)) { isRat = true; ratDen = dn; } } catch (e) {}
+
+    /* the answer */
+    var roots = [], approx = false, symbolicOk = false;
+    try {
+      var sym = nerdamer.solve(nL + '=' + nR, 'x');
+      var all = rootsFrom(sym);
+      symbolicOk = true;
+      roots = all.filter(isReal);
+    } catch (e) { symbolicOk = false; }
+    if (!roots.length && f) {
+      var nr = numericRoots(f);
+      if (nr.length) { roots = nr; approx = true; }
+    }
+    /* a root that does not satisfy the original equation is extraneous: keep it out
+       of the answer but say it came up */
+    var kept = [], dropped = [];
+    for (var i = 0; i < roots.length; i++) {
+      var v = num(roots[i]);
+      var ok = f && isFinite(v) ? Math.abs(f(v)) < 1e-7 : true;
+      (ok ? kept : dropped).push(roots[i]);
+    }
+    kept.sort(function (a, b) { return num(a) - num(b); });
+
+    /* ---- the solution set */
+    if (!kept.length) {
+      var none = document.createElement('span');
+      none.className = 'none';
+      none.textContent = t('sNoReal');
+      out.appendChild(none);
+    } else {
+      for (var k = 0; k < kept.length; k++) {
+        var sp = document.createElement('span');
+        var rt = texOf(kept[k]);
+        var body = approx ? (Math.abs(num(kept[k])) < 1e6 ? String(Math.round(num(kept[k]) * 1e6) / 1e6) : kept[k]) : kept[k];
+        tex(sp, 'x = ' + (approx ? '\\approx ' + texOf(body) : rt), 21);
+        out.appendChild(sp);
+      }
+    }
+
+    /* ---- the steps */
+    function push(label, texStr, cls) { steps_list.push({ label: label, tex: texStr, cls: cls }); }
+    function rootsTex() {
+      return kept.length ? kept.map(function (r) { return 'x = ' + texOf(r); }).join(',\\; ') : 'x \\in \\varnothing';
+    }
+    var dens = findDens(nL + ' / ' + nR);
+    var isIdentity = expanded === '0';
+
+    if (isIdentity) {
+      push(t('sIdentity'), texOf(nL) + ' = ' + texOf(nR), 'last');
+    } else if (hasSqrt) {
+      var sqL = null, sqR = null;
+      try { sqL = nerdamer('expand((' + nL + ')^2)').toString(); } catch (e) {}
+      try { sqR = nerdamer('expand((' + nR + ')^2)').toString(); } catch (e) {}
+      if (sqL && sqR) push(t('sSquare'), texOf(sqL) + ' = ' + texOf(sqR));
+      push(t('sCheck'), rootsTex(), 'last');
+    } else if (dens.length) {
+      var den = dens[0];
+      push(t('sTimesDen'), texOf('(' + nL + ') * (' + den + ')') + ' = ' + texOf('(' + nR + ') * (' + den + ')'));
+      var m1 = null, m2 = null;
+      try { m1 = nerdamer('expand((' + nL + ') * (' + den + '))').toString(); } catch (e) {}
+      try { m2 = nerdamer('expand((' + nR + ') * (' + den + '))').toString(); } catch (e) {}
+      if (m1 && m2 && m1 !== m2) push(t('sSimplify'), texNice(m1) + ' = ' + texNice(m2));
+      push(t('sCheck'), rootsTex(), 'last');
+    } else if (degree === 1 && expanded) {
+      var c1 = null;
+      try { c1 = rootsFrom(nerdamer.coeffs(expanded, 'x').toString()); } catch (e) {}
+      push(t('sMove'), (c1 ? polyTex(c1) : texNice(expanded)) + ' = 0');
+      if (c1 && c1.length === 2) {
+        var nb = neg(c1[0]);
+        push(t('sIsolate'), texOf(c1[1]) + ' \\cdot x = ' + texOf(nb));
+        push(t('sDivide'), 'x = \\frac{' + texOf(nb) + '}{' + texOf(c1[1]) + '}' +
+          (kept.length ? ' = ' + texOf(kept[0]) : ''), 'last');
+      }
+    } else if (degree === 2 && expanded) {
+      var c2 = null;
+      try { c2 = rootsFrom(nerdamer.coeffs(expanded, 'x').toString()); } catch (e) {}
+      push(t('sMove'), (c2 ? polyTex(c2) : texNice(expanded)) + ' = 0');
+      if (c2 && c2.length === 3) {
+        var a = c2[2], b = c2[1], c = c2[0];
+        push(t('sCoeffs'), 'a = ' + texOf(a) + ',\\quad b = ' + texOf(b) + ',\\quad c = ' + texOf(c));
+        var D = num(b) * num(b) - 4 * num(a) * num(c);
+        push(t('sDisc'), '\\Delta = b^{2} - 4ac = ' + texOf(String(Math.round(D * 1e9) / 1e9)));
+        if (D >= 0) {
+          var line = 'x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a} = \\frac{' + texOf(neg(b)) +
+            ' \\pm \\sqrt{' + texOf(String(Math.round(D * 1e9) / 1e9)) + '}}{' + texOf('2 * (' + a + ')') + '}';
+          if (kept.length) line += ' = ' + kept.map(function (r) { return texOf(r); }).join(',\\; ');
+          push(t('sFormula'), line, 'last');
+        } else {
+          push(t('sNoRealStep'), '\\Delta < 0', 'bad');
+        }
+      }
+    } else if (degree >= 3 && expanded) {
+      var c3 = null;
+      try { c3 = rootsFrom(nerdamer.coeffs(expanded, 'x').toString()); } catch (e) {}
+      push(t('sMove'), (c3 ? polyTex(c3) : texNice(expanded)) + ' = 0');
+      var fac = null;
+      try { fac = nerdamer('factor(' + expanded + ')').toString(); } catch (e) {}
+      if (fac && fac !== expanded) push(t('sFactor'), texOf(fac) + ' = 0');
+      push(t('sZeroProd'), rootsTex(), 'last');
+    } else if (expanded) {
+      push(t('sMove'), texNice(expanded) + ' = 0');
+      push(t('sCheck'), rootsTex(), 'last');
+    }
+
+    /* a substitution check, root by root, on the equation as it was typed */
+    if (kept.length && f && !isIdentity) {
+      var parts = kept.map(function (r) {
+        var v = num(r), ok = isFinite(v) ? Math.abs(f(v)) < 1e-7 : false;
+        return 'x = ' + texOf(r) + (ok ? '\\;\\checkmark' : '');
+      });
+      if (parts.length) push(t('sVerify'), parts.join(',\\; '));
+    }
+    if (dropped.length) {
+      push(t('sDropped'), dropped.map(function (r) { return 'x = ' + texOf(r); }).join(',\\; '), 'bad');
+    }
+
+    for (var q = 0; q < steps_list.length; q++) {
+      steps.appendChild(stepEl(q + 1, steps_list[q].label, steps_list[q].tex, steps_list[q].cls));
+    }
+    if (!steps_list.length) {
+      steps.appendChild(stepEl(1, t('sGeneric'), lhsT + ' = ' + rhsT));
+    }
+
+    if (approx) { rich(more, t('sApprox')); more.hidden = false; }
+    else if (hasFn) { rich(more, t('sOutScope')); more.hidden = false; }
+    else if (!symbolicOk) { rich(more, t('sApprox')); more.hidden = false; }
+  }
+  function afterEdit(F) {
+    if (F === FS) solveRun(); else run();
+  }
+  function wireField(F, onChange) {
+    F.el.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); onChange(); return; }
+      if (e.key === 'Backspace') { e.preventDefault(); F.pending = false; F.backspace(); onChange(); return; }
+      if (e.key === 'Escape') { F.pending = false; }
+    });
+    F.el.addEventListener('beforeinput', function (e) {
+      if (e.isComposing) return;
+      var d = e.data;
+      if (d === '^') { e.preventDefault(); F.pending = true; return; }
+      if (!d) return;
+      e.preventDefault();
+      if (F.pending) {
+        F.insertSup(d.charAt(0));
+        F.pending = false;
+        if (d.length > 1) F.insertText(d.slice(1));
+      } else if (d.length > 1 && d.indexOf('^') >= 0) {
+        var parts = d.split('^');
+        F.insertText(parts[0]);
+        for (var i = 1; i < parts.length; i++) {
+          var m = /^(-?\d+(?:\.\d+)?|[A-Za-z])/.exec(parts[i]);
+          if (m) { F.insertSup(m[1]); F.insertText(parts[i].slice(m[1].length)); }
+          else F.insertText(parts[i]);
+        }
+      } else {
+        F.insertText(d);
+      }
+      scheduleFor(F);
+    });
+  }
+  var timers = {};
+  function scheduleFor(F) {
+    var k = F === FS ? 'sx' : 'fx';
+    clearTimeout(timers[k]);
+    timers[k] = setTimeout(function () { if (F === FS) solveRun(); else run(); }, 120);
+  }
+
   /* ---------------------------------------------------------------------- boot */
   var lastFn = null;
+  /* Each tool has its own page now, so boot wires up whichever tool this page carries
+     and nothing else. The analyzer's page has #fx; the solver's page has #sx. */
   function boot() {
-    fx = $('fx');
-    inp = fx;
     kpal = $('kpal');
-    kbtn = $('kbtn');
-    fxprev = $('fxprev');
     kbd = kpal;
-    canvas = $('cv');
-    fxtex = $('fxtex');
-    errEl = $('err');
-    derivsEl = $('derivs');
-    moreEl = $('more');
-    if (!inp || !kbd || !canvas || !fxtex || !derivsEl) return;
-    ctx = canvas.getContext('2d');
 
-    buildKeyboard();
-    kbtn.addEventListener('click', function () {
-      if (kpal.hidden) openPal(); else closePal(true);
-    });
+    fx = $('fx');
+    if (fx) {
+      inp = fx;
+      kbtn = $('kbtn');
+      fxprev = $('fxprev');
+      canvas = $('cv');
+      fxtex = $('fxtex');
+      errEl = $('err');
+      derivsEl = $('derivs');
+      moreEl = $('more');
+      if (canvas) ctx = canvas.getContext('2d');
+      FA = Field(fx);
+      wireField(FA, run);
+      if (kbtn) kbtn.addEventListener('click', function () {
+        if (kpal && !kpal.hidden && activeF === FA) { closePal(true); return; }
+        openPalFor(kbtn, FA, ROWS);
+      });
+    }
+
+    if ($('sx')) {
+      FS = Field($('sx'));
+      SX.prev = $('sxprev'); SX.out = $('solset'); SX.err = $('sxerr'); SX.more = $('smore'); SX.btn = $('skbtn');
+      wireField(FS, solveRun);
+      if (SX.btn) SX.btn.addEventListener('click', function () {
+        if (kpal && !kpal.hidden && activeF === FS) { closePal(true); return; }
+        openPalFor(SX.btn, FS, ROWS_S);
+      });
+    }
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && kpal && !kpal.hidden) closePal(true);
     });
-    fx.addEventListener('input', function (e) {
-      if (e.inputType === 'insertText' || e.inputType === 'insertCompositionText') { /* handled in beforeinput */ }
-      schedule();
-    });
-    fx.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); run(); return; }
-      if (e.key === 'Backspace') { e.preventDefault(); pendingSup = false; backspace(); return; }
-      if (e.key === 'Escape') { pendingSup = false; return; }
-    });
-    /* a caret typed on the keyboard never lands in the field: it arms the next
-       character as a superscript, and every character is written here so the browser
-       never gets to put one back inside a power */
-    fx.addEventListener('beforeinput', function (e) {
-      if (e.isComposing) return;
-      var d = e.data;
-      if (d === '^') { e.preventDefault(); pendingSup = true; return; }
-      if (!d) return;
-      e.preventDefault();
-      if (pendingSup) {
-        insertSup(d.charAt(0));
-        pendingSup = false;
-        if (d.length > 1) insertText(d.slice(1));
-      } else if (d.length > 1 && d.indexOf('^') >= 0) {
-        var parts = d.split('^');
-        insertText(parts[0]);
-        for (var i = 1; i < parts.length; i++) {
-          var m = /^(-?\d+(?:\.\d+)?|[A-Za-z])/.exec(parts[i]);
-          if (m) { insertSup(m[1]); insertText(parts[i].slice(m[1].length)); }
-          else insertText(parts[i]);
-        }
-      } else {
-        insertText(d);
-      }
-      schedule();
-    });
     /* a function can be handed over in the address, so a link can open on the one
-       the class is working on: tools.html?f=x^3-3x */
-    var fromUrl = '';
+       the class is working on: tool-functions.html?f=x^3-3x */
+    var fromUrl = '', fromUrlS = '';
     try {
       var m = /(?:^|[?&#])f=([^&]*)/.exec(location.search + location.hash);
       if (m) fromUrl = decodeURIComponent(m[1].replace(/\+/g, ' '));
+      var m2 = /(?:^|[?&#])s=([^&]*)/.exec(location.search + location.hash);
+      if (m2) fromUrlS = decodeURIComponent(m2[1].replace(/\+/g, ' '));
     } catch (e) {}
-    setExpr(fromUrl || 'x^3 - 3x');
+    if (FA) setExpr(fromUrl || 'x^3 - 3x');
+    if (FS) { FS.set(fromUrlS || 'x^2 - 5x + 6 = 0'); solveRun(); }
 
     paint();
 
@@ -855,7 +1242,7 @@
     if (window.MutationObserver) {
       new MutationObserver(function () { if (lastFn) draw(lastFn); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     }
-    if (window.ResizeObserver) {
+    if (canvas && window.ResizeObserver) {
       new ResizeObserver(function () { if (lastFn) draw(lastFn); }).observe(canvas);
     }
     window.addEventListener('resize', function () { if (lastFn) draw(lastFn); });
