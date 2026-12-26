@@ -1,0 +1,336 @@
+/* Eto.Edu · Mathematics — Phase 1 visual system.
+   One accent, three levels, one measure, a little depth.
+   Loaded last on every page so it can retune the tokens each page declares inline
+   without touching exam-paper.css (the A4 sheet keeps its own print rules). */
+
+:root{
+  /* surfaces: paper sits one shade under the card */
+  --paper:#EFEAE0;
+  --card:#FFFDF8;
+  --key:#FBF8F1;
+  --ink:#171B22;
+  --mute:#6C6455;
+  --line:#E3DCCD;
+  --keyline:#E6DFD0;
+  --axis:#C9BFAB;
+  --grid:#EDE6D8;
+
+  /* the single accent: brick. Shows up only in the current step, the result, the button. */
+  --accent:#9C3A1C;
+  --accent-soft:rgba(156,58,28,.055);
+  --accent-line:rgba(156,58,28,.28);
+  --hi:var(--accent);
+
+  --head:'Noto Kufi Arabic',Cairo,system-ui,sans-serif;
+  --text:Cairo,system-ui,sans-serif;
+
+  --sh1:0 1px 2px rgba(30,24,14,.045),0 6px 18px rgba(30,24,14,.05);
+  --sh2:0 2px 6px rgba(30,24,14,.06),0 18px 38px rgba(30,24,14,.09);
+}
+
+html[data-theme="dark"]{
+  --paper:#0B0E13;
+  --card:#151A21;
+  --key:#1B212A;
+  --ink:#ECE8DF;
+  --mute:#9A9384;
+  --line:#2A303A;
+  --keyline:#2F3641;
+  --axis:#3A414D;
+  --grid:#20262F;
+
+  --accent:#E08A63;
+  --accent-soft:rgba(224,138,99,.10);
+  --accent-line:rgba(224,138,99,.34);
+  --hi:var(--accent);
+
+  --sh1:0 1px 2px rgba(0,0,0,.40),0 6px 18px rgba(0,0,0,.32);
+  --sh2:0 2px 8px rgba(0,0,0,.45),0 18px 40px rgba(0,0,0,.50);
+}
+
+/* ---------- type: two families, three levels ---------- */
+
+body{
+  font-family:var(--text);
+  font-variant-numeric:tabular-nums;
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+
+h1,h2,h3,h4,h5,h6,
+.kicker,.tname,.big h3,.mark,.stat b{
+  font-family:var(--head);
+}
+
+/* level 1 — the page or the section */
+h1,.hero h1,.head h1{
+  font-family:var(--head);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.22;
+}
+h1 em{
+  font-family:Fraunces,Georgia,serif;
+  font-weight:600;
+  letter-spacing:-.01em;
+}
+h2.sec{
+  font:800 clamp(22px,3.1vw,32px)/1.3 var(--head);
+  letter-spacing:-.015em;
+  margin:var(--s8) 0 var(--s4);
+  padding:0;
+  border:0;
+}
+h2.sec em{
+  font:600 12.5px/1.3 Fraunces,Georgia,serif;
+  color:var(--mute);
+}
+
+/* level 2 — card titles */
+.big h2,.big h3,.cc h2,.cc h3,.tname,.card b,.ni b,.dcard h3{
+  font-family:var(--head);
+  font-weight:700;
+  font-size:clamp(18px,2.1vw,21px);
+  line-height:1.45;
+  letter-spacing:-.005em;
+}
+.feat b{
+  font-family:var(--head);
+  font-weight:700;
+  font-size:15px;
+  line-height:1.5;
+}
+.feat span{
+  font-size:13px;
+  line-height:1.7;
+  color:var(--mute);
+}
+
+/* level 3 — details, smaller and grey */
+.tdesc,.card p,.ni p,.stat span,.big p,.lcard p,.dcard p{
+  font-size:13px;
+  line-height:1.75;
+  color:var(--mute);
+}
+
+/* ---------- reading measure ---------- */
+
+.lede,p,.step,.sol,.tdesc,.lcard p,.dcard p{
+  max-width:62ch;
+}
+p,.lede,.li,.step p{
+  line-height:1.9;
+}
+.lede{
+  font-size:clamp(15px,1.5vw,16.5px);
+  line-height:1.9;
+  color:var(--mute);
+}
+
+/* numbers line up in columns */
+.stats b,.stat b,.lval,.num,.kbd,.tnum{
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+}
+
+/* maths sits level with the Arabic, not under it */
+.katex{font-size:1.07em}
+.lval .katex{font-size:1.02em}
+.step .katex{font-size:1.06em}
+
+/* ---------- depth ---------- */
+
+.big,.card,.tcard,.step,.dcard,.lcard,.cc,.ni,.panel,.box{
+  box-shadow:var(--sh1);
+  transition:box-shadow .18s ease,transform .18s ease,border-color .18s ease;
+}
+.big:hover,.card:hover,.tcard:hover,.dcard:hover{
+  box-shadow:var(--sh2);
+  transform:translateY(-2px);
+}
+@media (prefers-reduced-motion:reduce){
+  .big,.card,.tcard,.step,.dcard,.lcard,.cc,.ni,.panel,.box{transition:none}
+  .big:hover,.card:hover,.tcard:hover,.dcard:hover{transform:none}
+}
+
+/* ---------- arrival head ---------- */
+
+.kicker{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  letter-spacing:.14em;
+}
+.kicker::before{
+  content:"";
+  flex:none;
+  width:22px;
+  height:11px;
+  background-repeat:no-repeat;
+  background-position:center;
+  background-size:22px 11px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M1.5 9.5A9.5 9.5 0 0 1 20.5 9.5' fill='none' stroke='%23171B22' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+html[data-theme="dark"] .kicker::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='11'%3E%3Cpath d='M1.5 9.5A9.5 9.5 0 0 1 20.5 9.5' fill='none' stroke='%23ECE8DF' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- space instead of rules ---------- */
+
+.stats,.strip,.head,section,footer,.fsite,.cc .stats,.big .meta{
+  border-top:0;
+  border-bottom:0;
+}
+.stats{
+  padding-top:0;
+  padding-bottom:0;
+}
+.big .meta,.cc .stats{
+  padding-top:0;
+  margin-top:var(--s4);
+}
+hr{
+  border:0;
+  height:0;
+  margin:var(--s6) 0;
+}
+
+/* ---------- the accent, in exactly three places ---------- */
+
+/* 1 · the current step */
+.step.ok,.step.last{
+  border-color:var(--accent-line);
+  background:var(--accent-soft);
+}
+.step.ok .snum,.step.last .snum,.snum{
+  color:var(--accent);
+}
+html[data-theme="dark"] .step.ok,
+html[data-theme="dark"] .step.last{
+  border-color:var(--accent-line);
+  background:var(--accent-soft);
+}
+
+/* 2 · the result */
+.lval{
+  color:var(--accent);
+  font-variant-numeric:tabular-nums;
+}
+.lval.no{
+  color:var(--mute);
+}
+
+/* 3 · the button */
+.cc.live .go,
+.close .cta a.p,
+a.p,
+.btn,
+button.btn{
+  background:var(--accent);
+  color:#FFFDF8;
+  border-color:var(--accent);
+}
+.cc.live:hover .go,
+.close .cta a.p:hover,
+a.p:hover,
+.btn:hover{
+  background:#862F14;
+  border-color:#862F14;
+}
+html[data-theme="dark"] .cc.live .go,
+html[data-theme="dark"] .close .cta a.p,
+html[data-theme="dark"] a.p,
+html[data-theme="dark"] .btn{
+  background:var(--accent);
+  color:#12151A;
+}
+.cc.locked .go{
+  background:none;
+  color:var(--mute);
+  border:1px dashed var(--line);
+}
+
+/* everything else that used to reach for the accent is neutral */
+.rnav a.on{
+  background:rgba(23,27,34,.06);
+  color:var(--ink);
+}
+html[data-theme="dark"] .rnav a.on{
+  background:rgba(236,232,223,.09);
+  color:var(--ink);
+}
+.card .r b,.cc .tag,.dtag{
+  color:var(--mute);
+}
+.tgo,.big .go{
+  color:var(--accent);
+}
+.pdot{
+  background:var(--accent);
+}
+
+/* page titles on content pages sit one step above the section titles */
+.hcopy h1{font-size:clamp(28px,3.4vw,40px)}
+
+/* the answer in a tool page is the result: it carries the accent */
+.dexpr{color:var(--accent)}
+.dcard.zero,
+html[data-theme="dark"] .dcard.zero{
+  background:var(--accent-soft);
+  border-color:var(--accent-line);
+}
+
+/* section labels: no rule, just space above */
+.klab::after{display:none}
+.klab{margin:var(--s5) 0 var(--s3)}
+
+/* a wide formula scrolls inside its own row instead of widening the column */
+.fmini{grid-template-columns:minmax(0,1fr)}
+.fmini .fr{min-width:0;max-width:100%}
+
+/* a long formula wraps inside its row instead of being cut mid-word */
+.fmini .fr{white-space:normal}
+.fmini .fr .katex{white-space:normal}
+
+/* review: the formula sits in the middle of its row, and the comma the source
+   list carries at the end of each one is dropped */
+.fmini .fr{text-align:center}
+.fmini .fr .katex-html .base > .mpunct:last-child,
+.f .katex-html .base > .mpunct:last-child,
+.exm .katex-html .base > .mpunct:last-child{display:none}
+
+/* scene rows get the far-end anchor the problem rows already have */
+.rrow:not(:has(em))::after{
+  content:"";flex:none;margin-inline-start:auto;width:7px;height:7px;
+  border-top:1.7px solid var(--mute);border-left:1.7px solid var(--mute);
+  transform:rotate(-45deg);
+}
+html[dir="ltr"] .rrow:not(:has(em))::after{
+  border-left:0;border-right:1.7px solid var(--mute);transform:rotate(45deg)}
+
+/* chips and card copy were too small to read comfortably */
+.chs span{font-size:11.5px;line-height:1.65}
+.cc p{font-size:13.5px;line-height:1.8}
+
+/* tool pages: the graph keeps the second column, the derivatives take the full
+   width underneath instead of leaving the first column empty */
+@media (min-width:1000px){
+  html[dir] .toolgrid,
+  .toolgrid{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:none;
+  }
+  .out{display:contents}
+  .pad{grid-column:1;grid-row:1}
+  .out > .gcard{grid-column:2;grid-row:1}
+  .out > .klab{grid-column:1/-1;grid-row:2;margin:var(--s5) 0 var(--s2)}
+  .out > .derivs{
+    grid-column:1/-1;grid-row:3;
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s3);
+  }
+  .out > .dmore{grid-column:1/-1;grid-row:4}
+}
+
+/* a derivative card reads like a row: the name at the start, the formula at the end */
+.out > .derivs .dcard{display:flex;align-items:center;gap:var(--s4);justify-content:space-between;flex-wrap:wrap}
+.out > .derivs .dnote{flex-basis:100%;margin:var(--s2) 0 0}
