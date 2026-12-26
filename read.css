@@ -1,0 +1,51 @@
+/* Eto.Edu · Mathematics — the reading line and the card that opens into its page.
+   Static so it is in place at first paint: the destination page has to carry the
+   shared view-transition name before the browser takes its first snapshot. */
+
+/* ------------------------------------------------------------ the reading line
+   two pixels at the top edge, filling from the start edge of the page. No track
+   line, so it reads as a hairline being drawn rather than a loading bar. */
+#m101pb{
+  position:fixed;
+  top:0;
+  inset-inline:0;
+  height:2px;
+  z-index:430;
+  pointer-events:none;
+  background:color-mix(in srgb,var(--ink,#1C2430) 7%,transparent);
+}
+#m101pb i{
+  display:block;
+  height:100%;
+  width:100%;
+  background:var(--hi,#2446D6);
+  transform:scaleX(0);
+  transform-origin:left center;
+  will-change:transform;
+}
+html[dir="rtl"] #m101pb i{transform-origin:right center}
+
+/* ------------------------------------------------------- card into its page
+   The hub names the figure of the card that was clicked; the page it opens names its
+   own figure. The browser carries one into the other. Nothing waits for it: the
+   navigation starts at once and the animation rides along with it. */
+[data-vt-dst]{view-transition-name:m101card}
+
+::view-transition-group(m101card){
+  animation-duration:.32s;
+  animation-timing-function:cubic-bezier(.32,.72,0,1);
+}
+/* when a card is the thing that travels, the page-wide fade gets out of its way:
+   the card is what the eye should follow */
+html.m101cardvt::view-transition-old(root),
+html.m101cardvt::view-transition-new(root){animation-duration:.16s}
+
+@media (prefers-reduced-motion:reduce){
+  #m101pb i{transition:none}
+  ::view-transition-group(m101card){animation-duration:.01s}
+  /* no cross-document transition at all when motion is unwanted: the link is a link */
+  @view-transition{navigation:none}
+}
+@media print{
+  #m101pb{display:none}
+}

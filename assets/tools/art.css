@@ -1,0 +1,211 @@
+/* Eto.Edu · Mathematics — the tool art, in motion.
+   Each figure on a tool card moves the way its own idea moves: a secant closing onto
+   a tangent, a jump opening and closing, area filling up under a curve. One entrance
+   when the figure arrives, then a slow ambient motion, so a card reads as alive
+   without asking to be watched. Nothing here runs under prefers-reduced-motion or in
+   print, and a figure outside the viewport is paused.
+
+   The figures are inlined SVG (assets/tools/art-*.svg, tagged with .cv .gh .tg .gd .mk
+   .ah .rt .rl .bar), so these rules reach inside them. */
+
+/* ---------------------------------------------------------------- primitives */
+
+@keyframes artDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes artIn{from{opacity:0}to{opacity:1}}
+@keyframes artPop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes artBreathe{0%,100%{opacity:1}50%{opacity:.5}}
+@keyframes artRing{0%,100%{transform:scale(1)}50%{transform:scale(1.13)}}
+@keyframes artLift{0%,100%{transform:translateY(0)}45%{transform:translateY(-3px)}}
+@keyframes artGrow{0%,100%{transform:scale(.94)}50%{transform:scale(1.03)}}
+@keyframes artSway{0%,100%{transform:rotate(-1.1deg)}50%{transform:rotate(1.1deg)}}
+@keyframes artSettle{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes artDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+
+/* every drawn line arrives by being drawn, unless a figure says otherwise */
+[data-art] .cv,[data-art] .gh{stroke-dasharray:1;stroke-dashoffset:0}
+[data-art] .mk,[data-art] .rt{transform-box:fill-box;transform-origin:center}
+[data-art] .c1,[data-art] .c2{transform-box:fill-box;transform-origin:center}
+/* a figure scrolled out of view is paused rather than left running (art.js sets .away) */
+[data-art].away *{animation-play-state:paused!important}
+
+/* --------------------------------------------------------------- asymptotes
+   the branch runs down beside the vertical line and levels off; the two lines it
+   is heading for breathe, so the approach is what moves */
+[data-art="asymptotes"] .gd1{animation:artIn 2s .1s ease both,artBreathe 13s 3s ease-in-out infinite}
+[data-art="asymptotes"] .gd2{animation:artIn 2s .35s ease both,artBreathe 13s 3.6s ease-in-out infinite}
+[data-art="asymptotes"] .cv1{animation:artDraw 4.2s .3s cubic-bezier(.42,0,.24,1) both}
+[data-art="asymptotes"] .cv2{animation:artDraw 4.2s .7s cubic-bezier(.42,0,.24,1) both,artSettle 15s 5s ease-in-out infinite}
+
+/* --------------------------------------------------------------- continuity
+   the two pieces sit a gap apart: the upper one lifts and settles, the open circle
+   at the end of the lower one pulses */
+[data-art="continuity"] .cv1{animation:artDraw 3s .1s ease both}
+[data-art="continuity"] .cv2{animation:artDraw 3s .4s ease both,artLift 11s 3.4s ease-in-out infinite}
+[data-art="continuity"] .mk2{animation:artPop .5s 3.2s ease both,artLift 11s 3.4s ease-in-out infinite}
+[data-art="continuity"] .mk1{animation:artRing 9s 3s ease-in-out infinite}
+[data-art="continuity"] .gd{animation:artIn 2.2s 1.4s ease both}
+
+/* -------------------------------------------------------------------- curve
+   the cubic draws itself, then its axis of symmetry and the point where the bend
+   changes fade in */
+[data-art="curve"] .cv{animation:artDraw 3.6s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="curve"] .gd1{animation:artIn 2s 2.6s ease both}
+[data-art="curve"] .gd2{animation:artIn 2s 2.9s ease both,artBreathe 12s 5s ease-in-out infinite}
+[data-art="curve"] .mk{animation:artPop .5s 3.1s ease both}
+
+/* --------------------------------------------------------------- derivative
+   the dashed secant pulls in to the tangent it becomes: the two trade places on a
+   long cycle, and the point they meet at keeps a slow ring */
+[data-art="derivative"] .cv{animation:artDraw 3.4s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="derivative"] .gd{animation:artSecant 14s 1.2s ease-in-out infinite}
+[data-art="derivative"] .tg{animation:artTangent 14s 1.2s ease-in-out infinite}
+[data-art="derivative"] .mk{animation:artPop .5s 1s ease both,artRing 14s 2s ease-in-out infinite}
+@keyframes artSecant{0%,38%{opacity:1}52%,88%{opacity:0}100%{opacity:1}}
+@keyframes artTangent{0%,38%{opacity:0}52%,88%{opacity:1}100%{opacity:0}}
+
+/* ------------------------------------------------------------------- domain
+   the square-root curve grows out of the one point it starts at; the point holds */
+[data-art="domain"] .cv{animation:artDraw 3.8s .2s cubic-bezier(.42,0,.24,1) both}
+[data-art="domain"] .gd{animation:artIn 1.8s 2.4s ease both}
+[data-art="domain"] .mk{animation:artPop .5s 2.8s ease both,artRing 10s 3.6s ease-in-out infinite}
+
+/* ---------------------------------------------------------------- equations
+   the roots come out of the equation and land on the number line, one after the
+   other, with their labels */
+[data-art="equations"] .gd1{animation:artIn 1.4s .3s ease both}
+[data-art="equations"] .gd2{animation:artIn 1.4s 1.1s ease both}
+[data-art="equations"] .rt1{animation:artPop .55s .9s ease both}
+[data-art="equations"] .rt2{animation:artPop .55s 1.7s ease both}
+[data-art="equations"] .rl1{animation:artIn 1.2s 1.3s ease both}
+[data-art="equations"] .rl2{animation:artIn 1.2s 2.1s ease both}
+[data-art="equations"] .eq{animation:artIn 1.4s ease both}
+
+/* ------------------------------------------------------------------ expolog
+   the exponential rises and flattens onto its line */
+[data-art="expolog"] .gd1{animation:artIn 1.8s .2s ease both}
+[data-art="expolog"] .gd2{animation:artIn 1.8s .5s ease both,artBreathe 12s 3s ease-in-out infinite}
+[data-art="expolog"] .cv{animation:artDraw 4.4s .2s cubic-bezier(.3,0,.2,1) both}
+[data-art="expolog"] .mk{animation:artPop .5s 3.4s ease both}
+
+/* ------------------------------------------------------------------ extrema
+   the curve arrives, then the highest and the lowest point are marked in turn */
+[data-art="extrema"] .cv{animation:artDraw 3.6s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="extrema"] .gd{animation:artIn 1.6s 2.4s ease both}
+[data-art="extrema"] .mk{animation:artPop .5s ease both;animation-delay:calc(var(--d,0ms) + 2600ms)}
+[data-art="extrema"] .mk1{animation:artPop .5s 2.6s ease both,artRing 11s 4s ease-in-out infinite}
+
+/* ----------------------------------------------------------------- functions
+   type a function and it is drawn, then the tangent at a point and the point itself */
+[data-art="functions"] .cv{animation:artDraw 3.6s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="functions"] .tg{animation:artIn 1.6s 2.8s ease both}
+[data-art="functions"] .mk{animation:artPop .5s 3.4s ease both,artRing 10s 4.4s ease-in-out infinite}
+
+/* ------------------------------------------------------------------ implicit
+   the circle is traced from the one point it starts at, both ways at once, then the
+   tangent through that point arrives */
+[data-art="implicit"] .cv1{animation:artDraw 3.4s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="implicit"] .cv2{animation:artDraw 3.4s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="implicit"] .tg{animation:artIn 1.6s 2.9s ease both}
+[data-art="implicit"] .mk{animation:artPop .5s 3.3s ease both,artRing 10s 4.2s ease-in-out infinite}
+
+/* ------------------------------------------------------------------ integral
+   the thin strokes fill the area from the left edge to the right, one after the
+   other, and the curve settles over them */
+[data-art="integral"] .bar{animation:artIn .9s ease both;animation-delay:calc(var(--d,0ms) + 400ms)}
+[data-art="integral"] .cv{animation:artDraw 3.2s .2s ease both}
+
+/* ------------------------------------------------------------------- inverse
+   f draws, then its mirror across y = x, then the two points trade the emphasis */
+[data-art="inverse"] .gd{animation:artIn 1.6s .2s ease both}
+[data-art="inverse"] .cv1{animation:artDraw 3s .3s ease both}
+[data-art="inverse"] .cv2{animation:artDraw 3s 1.4s ease both}
+[data-art="inverse"] .mk1{animation:artPop .5s 2.6s ease both,artBreathe 9s 4s ease-in-out infinite}
+[data-art="inverse"] .mk2{animation:artPop .5s 3.2s ease both,artBreathe 9s 4.5s ease-in-out infinite}
+
+/* ------------------------------------------------------------------ lhopital
+   the curve rises to the level it never quite reaches, and the open circle where it
+   would land keeps a slow pulse */
+[data-art="lhopital"] .gd{animation:artIn 1.6s .2s ease both,artBreathe 12s 3s ease-in-out infinite}
+[data-art="lhopital"] .cv1{animation:artDraw 3.4s .2s ease both}
+[data-art="lhopital"] .cv2{animation:artDraw 3.4s .6s ease both}
+[data-art="lhopital"] .mk{animation:artPop .5s 2.8s ease both,artRing 10s 3.6s ease-in-out infinite}
+
+/* -------------------------------------------------------------------- limits
+   both arms come in towards the missing point, and the two arrowheads keep
+   pointing at it, out of step */
+[data-art="limits"] .gd{animation:artIn 1.6s .2s ease both}
+[data-art="limits"] .cv1{animation:artDraw 3s .3s ease both}
+[data-art="limits"] .cv2{animation:artDraw 3s .5s ease both}
+[data-art="limits"] .ah1{animation:artIn 1s 2.6s ease both,artBreathe 6.5s 3.4s ease-in-out infinite}
+[data-art="limits"] .ah2{animation:artIn 1s 2.9s ease both,artBreathe 6.5s 5.1s ease-in-out infinite}
+[data-art="limits"] .mk{animation:artPop .5s 2.4s ease both,artRing 9s 3.2s ease-in-out infinite}
+
+/* --------------------------------------------------------------------- rates
+   two shapes of different size: each breathes on its own beat, so the size is what
+   changes */
+[data-art="rates"] .c1{animation:artGrow 9s 1s ease-in-out infinite}
+[data-art="rates"] .c2{animation:artGrow 9s 4.5s ease-in-out infinite}
+[data-art="rates"] .tg{animation:artIn 1.4s .8s ease both}
+[data-art="rates"] .mk{animation:artPop .5s 1.4s ease both}
+
+/* -------------------------------------------------------------------- sketch
+   the curve is drawn, then its landmarks are found one at a time */
+[data-art="sketch"] .cv{animation:artDraw 3.8s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="sketch"] .gd1{animation:artIn 1.6s 2.6s ease both}
+[data-art="sketch"] .gd2{animation:artIn 1.6s 3.2s ease both}
+[data-art="sketch"] .mk1{animation:artPop .5s 2.9s ease both}
+[data-art="sketch"] .mk2{animation:artPop .5s 3.5s ease both}
+[data-art="sketch"] .mk3{animation:artPop .5s 4.1s ease both,artRing 11s 5s ease-in-out infinite}
+
+/* ------------------------------------------------------------------ symmetry
+   the same height on both sides of the axis: the two points answer each other */
+[data-art="symmetry"] .gd1{animation:artIn 1.6s .2s ease both}
+[data-art="symmetry"] .gd2{animation:artIn 1.4s 1.4s ease both}
+[data-art="symmetry"] .cv{animation:artDraw 3.4s .3s ease both}
+[data-art="symmetry"] .mk1{animation:artPop .5s 2.6s ease both,artBreathe 8s 3.4s ease-in-out infinite}
+[data-art="symmetry"] .mk2{animation:artPop .5s 3.2s ease both,artBreathe 8s 3.9s ease-in-out infinite}
+
+/* ------------------------------------------------------------------- tangent
+   the line stays touching the curve at the marked point and rocks by a degree, which
+   is what a tangent does as the point moves */
+[data-art="tangent"] .cv{animation:artDraw 3.4s .1s cubic-bezier(.42,0,.24,1) both}
+[data-art="tangent"] .tg{animation:artIn 1.6s 2.4s ease both,artSway 13s 3.4s ease-in-out infinite;
+  transform-box:view-box;transform-origin:313.3px 168.2px}
+[data-art="tangent"] .mk{animation:artPop .5s 2.2s ease both,artRing 12s 3.2s ease-in-out infinite}
+
+/* -------------------------------------------------------------------- taylor
+   the polynomial spreads out of the point the series is taken at, over the curve it
+   is hugging */
+[data-art="taylor"] .gh{animation:artDraw 3.2s .1s ease both}
+[data-art="taylor"] .cv{animation:artSpread 4.6s 1.2s cubic-bezier(.34,0,.24,1) both;
+  transform-box:view-box;transform-origin:160px 185.3px}
+[data-art="taylor"] .mk{animation:artPop .5s 1.1s ease both}
+@keyframes artSpread{from{opacity:0;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
+
+/* ---------------------------------------------------------------------- trig
+   the wave crosses its line four times, and the crossings light up in order, left to
+   right: the wave travelling */
+[data-art="trig"] .gd{animation:artIn 1.6s .2s ease both}
+[data-art="trig"] .cv{animation:artDraw 3.6s .3s ease both}
+[data-art="trig"] .mk{animation:artPop .5s ease both;animation-delay:calc(var(--d,0ms) + 2600ms)}
+
+/* --------------------------------------------------------------------- stop */
+
+@media (prefers-reduced-motion:reduce){
+  [data-art],[data-art] *{animation:none!important;transition:none!important}
+  [data-art] .cv,[data-art] .gh{stroke-dashoffset:0}
+  [data-art] .gd,[data-art] .tg,[data-art] .mk,[data-art] .ah,
+  [data-art] .rt,[data-art] .rl,[data-art] .bar,[data-art] .eq{opacity:1!important;transform:none!important}
+}
+@media print{
+  [data-art],[data-art] *{animation:none!important;transition:none!important}
+  [data-art] .cv,[data-art] .gh{stroke-dashoffset:0}
+  [data-art] .gd,[data-art] .tg,[data-art] .mk,[data-art] .ah,
+  [data-art] .rt,[data-art] .rl,[data-art] .bar,[data-art] .eq{opacity:1!important;transform:none!important}
+}
+
+/* --------------------------------------------------------------- the frame
+   the figure keeps the same box the <img> had: the card's 3:2 panel, inset by a
+   margin of paper so the drawing never touches the edge */
+.tart > svg.art{display:block;width:100%;height:100%;padding:5%;box-sizing:border-box}
+.hart > svg.art{display:block;width:100%;height:100%;padding:4%;box-sizing:border-box}

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-read>
 <head>
 <script src="ui.js"></script>
 <script src="cursor.js" defer></script>
@@ -147,7 +147,17 @@ html[data-theme="dark"] .hl{background:rgba(242,194,48,.32);color:#141920}
   #scene{padding:1.1em .8em .8em}
   .eq.sm{font-size:1.55em}
 }
+/* the turn-your-phone hint sits over the board, never over the controls */
+@media (max-width:560px){
+  #rot{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;font-size:13px;
+    padding:.45em .95em;max-width:calc(100% - 20px)}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #rot{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important;font-size:12px}
+}
 </style>
+<link rel="stylesheet" href="read.css">
+<script src="read.js" defer></script>
 </head>
 <body>
 <script>

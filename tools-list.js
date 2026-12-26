@@ -163,8 +163,9 @@ window.M101_TOOLS = [
     var L = lang(), list = window.M101_TOOLS || [], html = '';
     for (var i = 0; i < list.length; i++) {
       var t = list[i], w = t[L] || t.ar;
-      html += '<a class="tcard" href="' + esc(t.href) + '" data-slug="' + esc(t.slug) + '">' +
-        '<span class="tart"><img src="' + esc(t.art) + '" alt="" width="480" height="320" decoding="async"></span>' +
+      html += '<a class="tcard" data-vt href="' + esc(t.href) + '" data-slug="' + esc(t.slug) + '">' +
+        '<span class="tart" data-vt-src>' + (window.M101_ART_MARKUP && window.M101_ART_MARKUP[t.slug] ||
+          '<img src="' + esc(t.art) + '" alt="" width="480" height="320" decoding="async">') + '</span>' +
         '<span class="tbody"><span class="tname">' + esc(w.name) + '</span>' +
         '<span class="tdesc">' + esc(w.desc) + '</span>' +
         '<span class="tgo">' + esc(w.cta) +

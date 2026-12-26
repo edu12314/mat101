@@ -582,6 +582,15 @@ body>header{display:none!important}
 #chip,#ttl,.cap,#head,.head,.card .e,.card .d,.card .t,.label,.d,.e,.t{unicode-bidi:plaintext}
 #chip{text-align:start}
 bdi, .ltr-run{unicode-bidi:isolate;direction:ltr;display:inline-block}
+
+/* the turn-your-phone hint sits over the board, never over the controls */
+@media (max-width:560px){
+  #rot{bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;font-size:13px;
+    padding:.45em .95em;max-width:calc(100% - 20px)}
+}
+@media (orientation:landscape) and (max-height:480px){
+  #rot{bottom:calc(58px + env(safe-area-inset-bottom,0px))!important;font-size:12px}
+}
 </style>
 <script>
 (function(){
