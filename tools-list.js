@@ -17,6 +17,13 @@ window.M101_TOOLS = [
     art: 'assets/tools/art-equations.svg',
     ar: { name: 'حل المعادلات', desc: 'اكتب المعادلة وخد مجموعة الحل، وتحتها خطوات الحل واحدة ورا التانية، وكل جذر متأكد منه بالتعويض.', cta: 'افتح الأداة' },
     en: { name: 'Equation solver', desc: 'Type an equation, get the solution set, and the worked steps underneath with every root checked by substitution.', cta: 'Open the tool' }
+  },
+  {
+    slug: 'limits',
+    href: 'tool-limits.html',
+    art: 'assets/tools/art-limits.svg',
+    ar: { name: 'حساب النهايات', desc: 'اكتب الدالة والنقطة اللي x بتقرّب منها، وخد الحد وسلوك الدالة من الشمال ومن اليمين، ولما الحد مش موجود بيقولك ليه.', cta: 'افتح الأداة' },
+    en: { name: 'Limits', desc: 'Type a function and the point x approaches: get the limit, what the function does from both sides, and why there is no limit when there is none.', cta: 'Open the tool' }
   }
 ];
 
