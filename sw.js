@@ -3,10 +3,10 @@
    network-first too (an online visitor must never get yesterday's track.js next to
    today's page), images and icons stay cache-first, audio is runtime-cached only after
    it has actually been fetched. Bump V when the shell changes. */
-var V = 'eto-mat101-v31';
+var V = 'eto-mat101-v32';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
-var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './ui.js', './chrome.css', './search-index.js', './exam-paper.js', './exam-paper.css', './assets/katex/katex.min.js', './assets/katex/auto-render.min.js', './tools.html', './tools-list.js', './tool-functions.html', './tool-equations.html', './tool-limits.html',
+var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './ui.js', './chrome.css', './theme.css', './eqbuild.js', './search-index.js', './exam-paper.js', './exam-paper.css', './assets/katex/katex.min.js', './assets/katex/auto-render.min.js', './tools.html', './tools-list.js', './tool-functions.html', './tool-equations.html', './tool-limits.html',
   './tools.js', './tools.css', './assets/tools/art-functions.svg', './assets/tools/art-equations.svg',
   './assets/tools/share-functions.png', './assets/tools/share-equations.png',
   './assets/tools/art-limits.svg', './assets/tools/share-limits.png', './assets/tools/math.min.js', './assets/tools/nerdamer.core.min.js', './assets/tools/nerdamer-calculus.min.js',
