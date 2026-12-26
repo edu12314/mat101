@@ -1,0 +1,154 @@
+/* Eto.Edu · Mathematics — the Tools page. One column of tool cards under the site rail.
+   Everything here is built out of the site's own tokens so the light and dark themes and
+   the RTL/LTR tracks come along for free. */
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --paper:#F6F3EC;--card:#FFFDF8;--ink:#12151A;--mute:#6B6558;--line:#E3DCCD;--hi:#2446D6;
+  --key:#FBF8F1;--keyline:#E6DFD0;--axis:#C9BFAB;--grid:#EDE6D8;
+}
+html[data-theme="dark"]{
+  --paper:#0E1116;--card:#171B22;--ink:#ECE8DF;--mute:#9A9384;--line:#2B313B;--hi:#8AA6FF;
+  --key:#1D232C;--keyline:#2F3641;--axis:#3A414D;--grid:#20262F;
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink)}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 15px/1.6 Cairo,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:var(--s5) var(--s4) var(--s8);min-width:0}
+.head{margin:0 0 var(--s5)}
+.kicker{font:700 11px/1 Cairo;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.kicker b{color:var(--ink)}
+h1{font:600 34px/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:var(--s2) 0 var(--s1)}
+h1 em{display:block;font:600 14px/1.4 Cairo,sans-serif;font-style:normal;color:var(--mute);margin-top:6px;letter-spacing:0}
+.lede{margin:var(--s3) 0 0;max-width:62ch;color:var(--mute);font-size:14.5px}
+
+/* ---- the two columns: input on the left in both tracks, output on the right ---- */
+.toolgrid{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr);grid-template-areas:"pad" "out";min-width:0}
+@media (min-width:900px){
+  .toolgrid{grid-template-columns:minmax(0,0.86fr) minmax(0,1.14fr);align-items:start;gap:var(--s5)}
+  /* the field stays in view while the derivatives are read: the column is taller
+     than the card, so the card can ride along inside it */
+  .pad{position:sticky;top:var(--s5)}
+  html[dir="rtl"] .toolgrid{grid-template-areas:"out pad"}
+  html[dir="ltr"] .toolgrid{grid-template-areas:"pad out"}
+}
+.pad{grid-area:pad;min-width:0}
+.out{grid-area:out;min-width:0;display:grid;gap:var(--s4)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:var(--s5);margin:0;min-width:0}
+
+/* ---- the function row: F(x) = then the expression ---- */
+.fx{display:flex;align-items:center;gap:10px;min-width:0;border:1px solid var(--line);border-radius:14px;
+  background:var(--paper);padding:12px 14px;direction:ltr}
+html[data-theme="dark"] .fx{background:#12161C}
+.fx .fl{font:600 17px/1 "Cambria Math",Cambria,Georgia,serif;color:var(--ink);flex:none;white-space:nowrap}
+.fx input{flex:1 1 auto;min-width:0;width:100%;border:0;background:none;outline:none;color:inherit;
+  font:400 17px/1.4 "Cambria Math",Cambria,Georgia,serif;padding:2px 0;letter-spacing:.01em}
+.fx input::placeholder{color:var(--mute);font:400 14px/1.4 Cairo,sans-serif;letter-spacing:0}
+.fx:focus-within{border-color:var(--hi);box-shadow:0 0 0 3px rgba(36,70,214,.10)}
+html[data-theme="dark"] .fx:focus-within{box-shadow:0 0 0 3px rgba(138,166,255,.16)}
+
+/* ---- the keypad button, beside the field ---- */
+.kbtn{flex:none;width:38px;height:38px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:11px;background:var(--key);color:var(--mute);cursor:pointer;
+  transition:color .12s ease,border-color .12s ease,background .12s ease}
+.kbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.kbtn:hover{color:var(--ink);border-color:var(--axis)}
+.kbtn:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.kbtn[aria-expanded="true"]{color:var(--hi);border-color:var(--hi);background:rgba(36,70,214,.07)}
+html[data-theme="dark"] .kbtn[aria-expanded="true"]{background:rgba(138,166,255,.12)}
+
+/* ---- what he has typed, written as maths ---- */
+.fxprev{margin-top:10px;min-height:52px;display:flex;align-items:center;padding:6px 12px;border-radius:12px;
+  background:rgba(0,0,0,.018);direction:ltr;text-align:left;overflow:hidden;font-size:22px;
+  transition:opacity .15s ease}
+html[data-theme="dark"] .fxprev{background:rgba(255,255,255,.035)}
+.fxprev.off{opacity:0}
+.fxprev .katex{font-size:1.06em}
+
+/* ---- the palette: fixed, out of the flow, so opening it moves nothing ---- */
+.kpal{position:fixed;z-index:900;width:min(358px,calc(100vw - 20px));padding:12px;overflow:auto;
+  overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:0 24px 60px -28px rgba(20,26,34,.55),0 2px 8px -4px rgba(20,26,34,.18);
+  -webkit-overflow-scrolling:touch}
+html[data-theme="dark"] .kpal{box-shadow:0 28px 70px -30px rgba(0,0,0,.85),0 2px 8px -4px rgba(0,0,0,.5)}
+.kpal[hidden]{display:none!important}
+.kpal .klab{margin:10px 0 6px}
+.kpal .klab:first-child{margin-top:0}
+.kpal .k{min-height:36px;font-size:13.5px;border-radius:9px;padding:0 8px;min-width:0}
+.kpal .k.fn{font-size:12.5px}
+.kpal .k svg{width:16px;height:16px}
+.kbd{margin-top:var(--s4)}
+.krow{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:6px;margin:0 0 6px;min-width:0}
+.krow.num{direction:ltr}
+.klab{font:700 10.5px/1 Cairo;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);
+  margin:var(--s4) 0 7px;display:flex;align-items:center;gap:8px}
+.klab::after{content:"";flex:1;height:1px;background:var(--line)}
+.klab:first-child{margin-top:0}
+.k{appearance:none;-webkit-appearance:none;direction:ltr;unicode-bidi:isolate;
+  font:700 15px/1 "Cambria Math",Cambria,Georgia,serif;color:var(--ink);
+  background:var(--key);border:1px solid var(--keyline);border-radius:11px;min-height:42px;padding:0 11px;
+  cursor:pointer;flex:0 0 auto;min-width:44px;display:inline-flex;align-items:center;justify-content:center;
+  transition:background .12s ease,border-color .12s ease,transform .06s ease}
+.k:hover{background:var(--paper);border-color:var(--axis)}
+html[data-theme="dark"] .k:hover{background:#232A34;border-color:#3A414D}
+.k:active{transform:translateY(1px)}
+.k:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.k.fn{font:700 13.5px/1 Cairo,sans-serif}
+.k sup{font-size:.62em;vertical-align:super;margin-inline-start:1px}
+.k sub{font-size:.62em;vertical-align:sub}
+.k svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.k.wide{min-width:60px}
+.k.warn{color:#B4442B;border-color:#E7C6BC;background:#FDF4F1}
+html[data-theme="dark"] .k.warn{color:#F3A9A2;border-color:#5A322D;background:#221716}
+.k.clr{font:700 12.5px/1 Cairo,sans-serif;letter-spacing:.02em}
+.ktip{font:600 12px/1.55 Cairo;color:var(--mute);margin:var(--s3) 0 0}
+
+/* ---- the graph card ---- */
+.gcard{padding:var(--s4) var(--s4) var(--s3)}
+.ghead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:var(--s3);min-width:0}
+.ghead h2{font:700 12px/1 Cairo;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:0}
+.fxtex{font-size:17px;min-width:0;overflow:hidden;direction:ltr;unicode-bidi:isolate}
+.fxtex .katex{font-size:1.06em}
+.stage{position:relative;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+html[data-theme="dark"] .stage{background:#12161C}
+.stage canvas{display:block;width:100%;height:clamp(230px,34vw,320px)}
+.gfoot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:10px}
+.gnote{font:600 11.5px/1.5 Cairo;color:var(--mute);margin:0}
+.err{font:700 12px/1.5 Cairo;color:#B4442B;margin:0;min-height:0}
+html[data-theme="dark"] .err{color:#F3A9A2}
+.err:empty{display:none}
+
+/* ---- the derivative cards ---- */
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px var(--s4);min-width:0;margin:0}
+.dcard.zero{border-color:var(--hi);background:rgba(36,70,214,.045)}
+html[data-theme="dark"] .dcard.zero{background:rgba(138,166,255,.07)}
+.dtop{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:6px;min-width:0}
+.dtag{font:800 11px/1 Cairo;letter-spacing:.1em;text-transform:uppercase;color:var(--hi);flex:none}
+.dname{font:600 13px/1.3 Cairo;color:var(--mute);flex:none;direction:ltr;unicode-bidi:isolate}
+.dexpr{min-width:0;overflow:hidden;white-space:nowrap;font-size:18px;line-height:1.5;padding:2px 0;
+  direction:ltr;unicode-bidi:isolate;text-align:left}
+/* the last resort for an expression too long to shrink: it scrolls inside its own box */
+.dexpr.scrollx{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.dexpr.scrollx::-webkit-scrollbar{height:5px}
+.dexpr.scrollx::-webkit-scrollbar-thumb{background:var(--axis);border-radius:99px}
+/* the expression sits on the same side as its label: right in Arabic, left in English */
+html[dir="rtl"] .dexpr{text-align:right}
+.dexpr .katex{font-size:1.05em}
+.dnote{font:600 11.5px/1.5 Cairo;color:var(--mute);margin:8px 0 0}
+.dmore{font:600 12.5px/1.6 Cairo;color:var(--mute);margin:0;padding:0 var(--s2)}
+.derivs{display:grid;gap:10px;min-width:0}
+
+@media (max-width:640px){
+  .krow{grid-template-columns:repeat(var(--colsm,4),minmax(0,1fr))}
+  .wrap{padding:var(--s4) var(--s3) var(--s7)}
+  h1{font-size:26px}
+  .card{padding:var(--s4)}
+  .gcard{padding:var(--s3)}
+  .kpal{padding:10px}
+  .kpal .k{min-height:34px;font-size:13px;padding:0 6px}
+  .kpal .k.fn{font-size:12px}
+  .fxprev{font-size:19px;min-height:46px}
+  .dexpr{font-size:16px}
+  .fx input,.fx .fl{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){.k{transition:none}}
+@media print{.rail,.rscrim,.menu,.topbar,.kbd,.ktip{display:none!important}.shell{display:block}.card{break-inside:avoid}}
