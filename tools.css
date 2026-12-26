@@ -257,3 +257,15 @@ html[data-theme="dark"] .step.ok{background:rgba(138,166,255,.07)}
 .lsub,.lnone{unicode-bidi:plaintext}
 html[dir="rtl"] .lsub,html[dir="rtl"] .lnone{direction:rtl}
 html[dir="ltr"] .lsub,html[dir="ltr"] .lnone{direction:ltr}
+/* ===== the workshop: one result card, a stack of lines, and worked steps ===== */
+.solset.wstack{display:block;text-align:start}
+.wrow{display:flex;gap:10px;align-items:baseline;justify-content:space-between;
+  padding:6px 0;border-bottom:1px solid var(--line);min-width:0}
+.wrow:last-child{border-bottom:0}
+.wlab{font:600 13px/1.5 Cairo,sans-serif;color:var(--mute);flex:0 0 auto;unicode-bidi:plaintext}
+.wval{min-width:0;overflow:hidden;text-align:end;font-size:19px}
+html[dir="rtl"] .wlab{direction:rtl}
+/* a field block or a preview that a tool does not use takes no room at all */
+.fx[hidden],.fxprev[hidden]{display:none}
+/* the small plot a landmark tool draws inside its result card */
+.wplot{display:block;width:100%;max-width:360px;margin:0 auto 8px}
