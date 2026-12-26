@@ -3,7 +3,7 @@
    network-first too (an online visitor must never get yesterday's track.js next to
    today's page), images and icons stay cache-first, audio is runtime-cached only after
    it has actually been fetched. Bump V when the shell changes. */
-var V = 'eto-mat101-v21';
+var V = 'eto-mat101-v22';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
 var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './ui.js', './chrome.css', './search-index.js', './exam-paper.js', './exam-paper.css', './assets/katex/katex.min.js', './assets/katex/auto-render.min.js', './tools.html', './tools.js', './tools.css', './assets/tools/math.min.js', './assets/tools/nerdamer.core.min.js', './assets/tools/nerdamer-calculus.min.js',
