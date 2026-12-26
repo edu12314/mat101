@@ -337,6 +337,8 @@
        character back inside the <sup> that precedes the caret, so the caret is ours to
        place and the characters are ours to write. */
     function insertText(str, back) {
+      /* a minus reads as a minus on a maths page, never as a hyphen */
+      str = str.replace(/-/g, '\u2212');
       var r = caretIn();
       if (!r) {
         var t0 = document.createTextNode(str);
@@ -358,7 +360,7 @@
     function insertSup(v) {
       var r = caretIn();
       var sup = document.createElement('sup');
-      sup.textContent = v;
+      sup.textContent = v.replace(/-/g, '\u2212');
       if (!r) {
         el.appendChild(sup);
       } else {
@@ -384,14 +386,14 @@
       str = str.replace(/\*/g, '\u00b7').replace(/(^|[^A-Za-z])pi(?![A-Za-z])/g, '$1\u03c0');
       var re = /\^(-?\d+(?:\.\d+)?|[A-Za-z]|\{[^}]*\}|\([^)]*\))/g, last = 0, m;
       while ((m = re.exec(str))) {
-        if (m.index > last) el.appendChild(document.createTextNode(str.slice(last, m.index)));
+        if (m.index > last) el.appendChild(document.createTextNode(str.slice(last, m.index).replace(/-/g, '\u2212')));
         var v = m[1].replace(/^[{(]|[})]$/g, '');
         var sup = document.createElement('sup');
-        sup.textContent = v;
+        sup.textContent = v.replace(/-/g, '\u2212');
         el.appendChild(sup);
         last = re.lastIndex;
       }
-      if (last < str.length) el.appendChild(document.createTextNode(str.slice(last)));
+      if (last < str.length) el.appendChild(document.createTextNode(str.slice(last).replace(/-/g, '\u2212')));
     }
     function backspace() {
       var r = caretIn();
@@ -427,16 +429,17 @@
   /* one plain string in, nodes out: used for the default function and for ?f= */
   function setExpr(str) {
     fx.innerHTML = '';
+    str = str.replace(/\*/g, '\u00b7').replace(/(^|[^A-Za-z])pi(?![A-Za-z])/g, '$1\u03c0');
     var re = /\^(-?\d+(?:\.\d+)?|[A-Za-z]|\{[^}]*\}|\([^)]*\))/g, last = 0, m;
     while ((m = re.exec(str))) {
-      if (m.index > last) fx.appendChild(document.createTextNode(str.slice(last, m.index)));
+      if (m.index > last) fx.appendChild(document.createTextNode(str.slice(last, m.index).replace(/-/g, '\u2212')));
       var v = m[1].replace(/^[{(]|[})]$/g, '');
       var sup = document.createElement('sup');
-      sup.textContent = v;
+      sup.textContent = v.replace(/-/g, '\u2212');
       fx.appendChild(sup);
       last = re.lastIndex;
     }
-    if (last < str.length) fx.appendChild(document.createTextNode(str.slice(last)));
+    if (last < str.length) fx.appendChild(document.createTextNode(str.slice(last).replace(/-/g, '\u2212')));
   }
   /* The keypad floats. It is position:fixed and out of the flow, so opening it moves
      nothing on the page: no card grows, no text reflows. It is placed from the button's
