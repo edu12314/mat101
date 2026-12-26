@@ -21,6 +21,19 @@ h1{font:600 34px/1.15 Fraunces,Georgia,serif;letter-spacing:-.01em;margin:var(--
 h1 em{display:block;font:600 14px/1.4 Cairo,sans-serif;font-style:normal;color:var(--mute);margin-top:6px;letter-spacing:0}
 .lede{margin:var(--s3) 0 0;max-width:62ch;color:var(--mute);font-size:14.5px}
 
+/* ---- the tool strip: one page, one tool open ---- */
+.toolsbar{margin:0 0 var(--s5);overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.toolsbar::-webkit-scrollbar{display:none}
+.ttabs{display:flex;gap:8px;min-width:0}
+.ttab{appearance:none;font:700 13px/1 Cairo,sans-serif;color:var(--mute);background:var(--card);
+  border:1px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+  transition:color .12s ease,border-color .12s ease,background .12s ease}
+.ttab:hover{color:var(--ink);border-color:var(--axis)}
+.ttab:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.ttab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+html[data-theme="dark"] .ttab[aria-selected="true"]{background:#ECE8DF;border-color:#ECE8DF;color:#12151A}
+.tool[hidden]{display:none!important}
+
 /* ---- the two columns: input on the left in both tracks, output on the right ---- */
 .toolgrid{display:grid;gap:var(--s4);grid-template-columns:minmax(0,1fr);grid-template-areas:"pad" "out";min-width:0}
 @media (min-width:900px){
@@ -40,9 +53,12 @@ h1 em{display:block;font:600 14px/1.4 Cairo,sans-serif;font-style:normal;color:v
   background:var(--paper);padding:12px 14px;direction:ltr}
 html[data-theme="dark"] .fx{background:#12161C}
 .fx .fl{font:600 17px/1 "Cambria Math",Cambria,Georgia,serif;color:var(--ink);flex:none;white-space:nowrap}
-.fx input{flex:1 1 auto;min-width:0;width:100%;border:0;background:none;outline:none;color:inherit;
-  font:400 17px/1.4 "Cambria Math",Cambria,Georgia,serif;padding:2px 0;letter-spacing:.01em}
-.fx input::placeholder{color:var(--mute);font:400 14px/1.4 Cairo,sans-serif;letter-spacing:0}
+.fx .field{flex:1 1 auto;min-width:0;width:100%;border:0;background:none;outline:none;color:inherit;
+  font:400 17px/1.4 "Cambria Math",Cambria,Georgia,serif;padding:2px 0;letter-spacing:.01em;
+  white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
+.fx .field sup{font-size:.68em;vertical-align:super;line-height:0;letter-spacing:0}
+.fx .field:empty::before{content:attr(data-ph);color:var(--mute);font:400 14px/1.4 Cairo,sans-serif;
+  letter-spacing:0;pointer-events:none}
 .fx:focus-within{border-color:var(--hi);box-shadow:0 0 0 3px rgba(36,70,214,.10)}
 html[data-theme="dark"] .fx:focus-within{box-shadow:0 0 0 3px rgba(138,166,255,.16)}
 
@@ -148,7 +164,7 @@ html[dir="rtl"] .dexpr{text-align:right}
   .kpal .k.fn{font-size:12px}
   .fxprev{font-size:19px;min-height:46px}
   .dexpr{font-size:16px}
-  .fx input,.fx .fl{font-size:16px}
+  .fx .field,.fx .fl{font-size:16px}
 }
 @media (prefers-reduced-motion:reduce){.k{transition:none}}
 @media print{.rail,.rscrim,.menu,.topbar,.kbd,.ktip{display:none!important}.shell{display:block}.card{break-inside:avoid}}
