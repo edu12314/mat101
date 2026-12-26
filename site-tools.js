@@ -210,6 +210,42 @@
     }, true);
   }
 
+  /* ------------------------------------------------------------- the tools page */
+  /* Every page carries the same rail as static markup, so the Tools link is added here
+     once, from this file, instead of in two dozen pages. It sits in the nav straight
+     under the graph link, which puts it beside the courses block, and it marks itself
+     as the current page on tools.html. The label is painted here rather than through
+     data-i18n because the dictionary in i18n.js has no key for it yet; the m101:lang
+     event repaints it when the track changes. */
+  function toolsLabel(a) {
+    var s = a.querySelector('span');
+    if (s) s.textContent = isEn() ? 'Tools' : 'أدوات';
+    a.title = isEn() ? 'Tools' : 'أدوات';
+  }
+  function railTools() {
+    var nav = document.querySelector('.rail .rnav');
+    if (!nav) return;
+    var a = document.getElementById('m101tools');
+    if (!a) {
+      a = document.createElement('a');
+      a.id = 'm101tools';
+      a.href = 'tools.html';
+      a.innerHTML = '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true">' +
+        '<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>' +
+        '</svg><span></span>';
+      var graph = nav.querySelector('a[href="graph.html"]');
+      var search = nav.querySelector('#rsearchbtn');
+      if (graph && graph.nextSibling) nav.insertBefore(a, graph.nextSibling);
+      else if (search) nav.insertBefore(a, search);
+      else nav.appendChild(a);
+    }
+    toolsLabel(a);
+    if (/(^|\/)tools\.html$/.test(location.pathname)) {
+      a.className = 'on';
+      a.setAttribute('aria-current', 'page');
+    }
+  }
+
   /* the rail's track chips carry a pressed state that has to match the stored track,
      and every page needs that, not just the one that used to do it inline */
   function syncTrack() {
@@ -230,7 +266,7 @@
   }
 
   function boot() {
-    css(); btn(); railDrawer(); railMini(); wire();
+    css(); btn(); railDrawer(); railMini(); wire(); railTools();
     /* nothing here may depend on who ran first: the dictionary is loaded by the time
        DOMContentLoaded fires, so paint the current state again from scratch */
     apply(current());
@@ -241,7 +277,7 @@
     if (!(window.M101I18N && window.M101I18N.t)) document.documentElement.setAttribute('data-no-i18n', '');
     /* the pill is painted the moment this file runs, which is before the dictionary has
        decided anything: repaint it when the language lands so it never keeps a stale label */
-    document.addEventListener('m101:lang', function () { apply(current()); syncTrack(); });
+    document.addEventListener('m101:lang', function () { apply(current()); syncTrack(); railTools(); });
     window.addEventListener('load', function () { apply(current()); syncTrack(); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
