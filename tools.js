@@ -20,7 +20,7 @@
       'h1em': 'Type it, see it, differentiate it',
       'lede': 'اكتب الدالة على الشمال بالكيبورد اللي تحت، وشوفها بتترسم على اليمين وانت بتكتب. وتحت الرسم طالعة المشتقة الأولى والتانية والتالتة ورا بعض، لحد ما المشتقة تبقى صفر.',
       'fxAria': 'اكتب الدالة هنا',
-      'ph': 'مثال: x^3 - 3x',
+      'ph': 'مثال: x³ − 3x',
       'kbtn': 'افتح الكيبورد',
       'kNum': 'أرقام', 'kOp': 'عمليات', 'kPow': 'أسس وجذور', 'kFn': 'دوال',
       'kTrig': 'مثلثية', 'kInv': 'مثلثية عكسية', 'kEdit': 'مسح',
@@ -49,7 +49,7 @@
       'h1em': 'Type it, see it, differentiate it',
       'lede': 'Write the function on the left with the keyboard under it, and watch it drawn on the right as you type. Below the graph come the first derivative, the second, the third and on, until a derivative comes out zero.',
       'fxAria': 'Type the function here',
-      'ph': 'e.g. x^3 - 3x',
+      'ph': 'e.g. x³ − 3x',
       'kbtn': 'Open the keypad',
       'kNum': 'Numbers', 'kOp': 'Operations', 'kPow': 'Powers and roots', 'kFn': 'Functions',
       'kTrig': 'Trig', 'kInv': 'Inverse trig', 'kEdit': 'Clear',
@@ -110,14 +110,17 @@
       { t: '0', ins: '0' }, { t: '.', ins: '.' }, { t: 'x', ins: 'x', cls: 'fn' }, { t: '+', ins: '+' }
     ] },
     { lab: 'kPow', cols: 5, colsm: 5, keys: [
-      { t: 'x<sup>2</sup>', ins: '^2' }, { t: 'x<sup>3</sup>', ins: '^3' }, { t: 'x<sup>n</sup>', ins: '^', cls: 'fn' },
+      { t: 'x<sup>2</sup>', ins: '^2', sup: '2' }, { t: 'x<sup>3</sup>', ins: '^3', sup: '3' },
+      { t: 'x<sup>n</sup>', ins: '^', cls: 'fn', pending: true },
       { t: '\u221a', ins: 'sqrt()', back: 1, cls: 'fn' }, { t: '\u221b', ins: 'cbrt()', back: 1, cls: 'fn' },
       { t: '( )', ins: '()', back: 1, cls: 'fn' }, { t: '|x|', ins: 'abs()', back: 1, cls: 'fn' },
-      { t: '\u03c0', ins: 'pi', cls: 'fn' }, { t: 'e', ins: 'e', cls: 'fn' }, { t: 'e<sup>x</sup>', ins: 'e^', cls: 'fn' }
+      { t: '\u03c0', ins: 'pi', cls: 'fn' }, { t: 'e', ins: 'e', cls: 'fn' },
+      { t: 'e<sup>x</sup>', ins: 'e^', cls: 'fn', pre: 'e', pending: true }
     ] },
     { lab: 'kFn', cols: 5, colsm: 5, keys: [
       { t: 'ln', ins: 'ln()', back: 1, cls: 'fn' }, { t: 'log', ins: 'log()', back: 1, cls: 'fn' },
-      { t: 'log<sub>b</sub>', ins: 'log(,)', back: 2, cls: 'fn' }, { t: 'x<sup>\u22121</sup>', ins: '^(-1)', cls: 'fn' },
+      { t: 'log<sub>b</sub>', ins: 'log(,)', back: 2, cls: 'fn' },
+      { t: 'x<sup>\u22121</sup>', ins: '^(-1)', sup: '-1', cls: 'fn' },
       { t: ',', ins: ',', cls: 'fn' }
     ] },
     { lab: 'kTrig', cols: 6, colsm: 3, keys: [
@@ -137,30 +140,166 @@
   ];
 
   var $ = function (id) { return document.getElementById(id); };
-  var inp, kbd, canvas, ctx, fxtex, errEl, derivsEl, moreEl, kpal, kbtn, fxprev;
+  var fx, inp, kbd, canvas, ctx, fxtex, errEl, derivsEl, moreEl, kpal, kbtn, fxprev;
 
-  function insert(text, back) {
-    var a = inp.selectionStart, b = inp.selectionEnd;
-    if (a == null) { a = b = inp.value.length; }
-    inp.value = inp.value.slice(0, a) + text + inp.value.slice(b);
-    var at = a + text.length - (back || 0);
-    inp.setSelectionRange(at, at);
-    inp.focus();
+  /* ----------------------------------------------------------------- the shell */
+  /* One page, one tool open at a time. A new tool is one entry in this list plus its
+     panel markup in tools.html; nothing else changes, and nothing links to a second page. */
+  var TOOLS = [
+    { id: 'analyzer', ar: 'محلل الدوال', en: 'Function analyzer', on: true }
+  ];
+  function buildTabs() {
+    var bar = $('ttabs');
+    if (!bar) return;
+    bar.innerHTML = '';
+    for (var i = 0; i < TOOLS.length; i++) {
+      var t = TOOLS[i];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ttab';
+      b.id = 'tab-' + t.id;
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', 'tool-' + t.id);
+      b.setAttribute('aria-selected', t.on ? 'true' : 'false');
+      b.setAttribute('data-tool', t.id);
+      b.setAttribute('data-tab', t.id);
+      b.textContent = lang() === 'en' ? t.en : t.ar;
+      b.addEventListener('click', function () { pickTool(this.getAttribute('data-tool')); });
+      bar.appendChild(b);
+    }
+  }
+  function pickTool(id) {
+    var tabs = document.querySelectorAll('.ttab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tool') === id;
+      tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    var panels = document.querySelectorAll('.tool');
+    for (var j = 0; j < panels.length; j++) {
+      var mine = panels[j].id === 'tool-' + id;
+      panels[j].hidden = !mine;
+    }
+  }
+
+  /* ------------------------------------------------------- the field itself */
+  /* The field is a contenteditable surface, not an input: a power is a real <sup>, so
+     x^3 reads x³ on screen. The maths still needs x^3, and that is read back out of the
+     DOM by walking the nodes, turning every <sup> into a caret and its contents. */
+  function readExpr() {
+    var out = '';
+    (function walk(n) {
+      for (var c = n.firstChild; c; c = c.nextSibling) {
+        if (c.nodeType === 3) out += c.nodeValue;
+        else if (c.nodeName === 'SUP') {
+          var v = (c.textContent || '').trim();
+          if (!v) continue;
+          out += '^' + (/^[0-9A-Za-z.\-]+$/.test(v) ? v : '(' + v + ')');
+        } else if (c.nodeName === 'BR') out += ' ';
+        else walk(c);
+      }
+    })(fx);
+    return out.replace(/\u00a0/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function caretIn() {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return null;
+    var r = sel.getRangeAt(0);
+    if (!fx.contains(r.startContainer)) return null;
+    return r;
+  }
+  function putCaretIn(node, off) {
+    var r = document.createRange();
+    r.setStart(node, Math.max(0, Math.min(off, node.length)));
+    r.collapse(true);
+    var sel = window.getSelection();
+    sel.removeAllRanges(); sel.addRange(r);
+  }
+  /* every insertion is done here rather than left to the browser: Chrome puts a typed
+     character back inside the <sup> that precedes the caret, so the caret is ours to
+     place and the characters are ours to write. */
+  function insertText(str, back) {
+    var r = caretIn();
+    if (!r) {
+      var t0 = document.createTextNode(str);
+      fx.appendChild(t0);
+      putCaretIn(t0, str.length - (back || 0));
+      return;
+    }
+    if (!r.collapsed) r.deleteContents();
+    var c = r.startContainer, off = r.startOffset;
+    if (c.nodeType === 3) {
+      c.insertData(off, str);
+      putCaretIn(c, off + str.length - (back || 0));
+    } else {
+      var t = document.createTextNode(str);
+      c.insertBefore(t, c.childNodes[off] || null);
+      putCaretIn(t, str.length - (back || 0));
+    }
+  }
+  function insertSup(v) {
+    var r = caretIn();
+    var sup = document.createElement('sup');
+    sup.textContent = v;
+    if (!r) {
+      fx.appendChild(sup);
+    } else {
+      if (!r.collapsed) r.deleteContents();
+      var c = r.startContainer, off = r.startOffset;
+      if (c.nodeType === 3) {
+        var tail = c.splitText(off);
+        c.parentNode.insertBefore(sup, tail);
+      } else {
+        c.insertBefore(sup, c.childNodes[off] || null);
+      }
+    }
+    /* the caret goes after the power, in a text node that is already there or a fresh
+       empty one, so the next character lands beside it and not inside it */
+    var nx = sup.nextSibling;
+    if (!nx || nx.nodeType !== 3) {
+      nx = document.createTextNode('');
+      sup.parentNode.insertBefore(nx, sup.nextSibling);
+    }
+    putCaretIn(nx, 0);
+  }
+  /* one plain string in, nodes out: used for the default function and for ?f= */
+  function setExpr(str) {
+    fx.innerHTML = '';
+    var re = /\^(-?\d+(?:\.\d+)?|[A-Za-z]|\{[^}]*\}|\([^)]*\))/g, last = 0, m;
+    while ((m = re.exec(str))) {
+      if (m.index > last) fx.appendChild(document.createTextNode(str.slice(last, m.index)));
+      var v = m[1].replace(/^[{(]|[})]$/g, '');
+      var sup = document.createElement('sup');
+      sup.textContent = v;
+      fx.appendChild(sup);
+      last = re.lastIndex;
+    }
+    if (last < str.length) fx.appendChild(document.createTextNode(str.slice(last)));
+  }
+  function clearField() {
+    fx.innerHTML = '';
+    fx.focus();
     run();
   }
+  /* a caret typed on a keyboard starts a power: the next character becomes the
+     superscript. Pasted text with carets in it is converted the same way. */
+  var pendingSup = false;
   function backspace() {
-    var a = inp.selectionStart, b = inp.selectionEnd;
-    if (a == null) { a = b = inp.value.length; }
-    if (a === b) {
-      if (a === 0) return;
-      inp.value = inp.value.slice(0, a - 1) + inp.value.slice(b);
-      a = b = a - 1;
-    } else {
-      inp.value = inp.value.slice(0, a) + inp.value.slice(b);
+    var r = caretIn();
+    if (!r) return;
+    if (!r.collapsed) { r.deleteContents(); run(); return; }
+    var n = r.startContainer, off = r.startOffset;
+    /* just after a superscript: the whole power goes */
+    if (n.nodeType === 3 && off === 0 && n.previousSibling && n.previousSibling.nodeName === 'SUP') {
+      n.previousSibling.remove(); run(); return;
     }
-    inp.setSelectionRange(a, b === a ? a : a);
-    inp.focus();
-    run();
+    /* inside a superscript: its last character goes, and the power with it */
+    var host = n.nodeType === 3 ? n.parentNode : n;
+    if (host && host.nodeName === 'SUP' && n.nodeType === 3 && off === n.length) {
+      if (n.length <= 1) host.remove(); else n.deleteData(off - 1, 1);
+      run(); return;
+    }
+    if (n.nodeType === 3 && off > 0) { n.deleteData(off - 1, 1); run(); return; }
+    if (n === fx && off > 0 && fx.childNodes[off - 1]) { fx.childNodes[off - 1].remove(); run(); }
   }
 
   /* The keypad floats. It is position:fixed and out of the flow, so opening it moves
@@ -234,8 +373,15 @@
         b.setAttribute('aria-label', name || (k.act === 'back' ? t('clear') : ''));
         b.addEventListener('click', function () {
           if (k.act === 'back') backspace();
-          else if (k.act === 'clear') { inp.value = ''; inp.focus(); run(); }
-          else insert(k.ins, k.back);
+          else if (k.act === 'clear') clearField();
+          else {
+            fx.focus();
+            if (k.pre) insertText(k.pre);
+            if (k.sup) insertSup(k.sup);
+            if (k.pending) pendingSup = true;
+            if (!k.pre && !k.sup && !k.pending) insertText(k.ins, k.back);
+            run();
+          }
           closePal(false);
         });
         line.appendChild(b);
@@ -530,7 +676,7 @@
     tex(fxprev, 'f(x) = ' + t, 22);
   }
   function run() {
-    var raw = inp.value.trim();
+    var raw = readExpr();
     if (!raw) {
       preview(null);
       if (fxtex) fxtex.innerHTML = '';
@@ -619,8 +765,9 @@
     for (var i = 0; i < nodes.length; i++) nodes[i].textContent = t(nodes[i].getAttribute('data-m101tx'));
     if (inp) {
       inp.setAttribute('aria-label', t('fxAria'));
-      inp.setAttribute('placeholder', t('ph'));
+      inp.setAttribute('data-ph', t('ph'));
     }
+    buildTabs();
     if (kbtn) {
       kbtn.setAttribute('aria-label', t('kbtn'));
       kbtn.title = t('kbtn');
@@ -637,7 +784,8 @@
   /* ---------------------------------------------------------------------- boot */
   var lastFn = null;
   function boot() {
-    inp = $('fx');
+    fx = $('fx');
+    inp = fx;
     kpal = $('kpal');
     kbtn = $('kbtn');
     fxprev = $('fxprev');
@@ -657,9 +805,41 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && kpal && !kpal.hidden) closePal(true);
     });
-    inp.addEventListener('input', schedule);
-    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); run(); } });
-
+    fx.addEventListener('input', function (e) {
+      if (e.inputType === 'insertText' || e.inputType === 'insertCompositionText') { /* handled in beforeinput */ }
+      schedule();
+    });
+    fx.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); run(); return; }
+      if (e.key === 'Backspace') { e.preventDefault(); pendingSup = false; backspace(); return; }
+      if (e.key === 'Escape') { pendingSup = false; return; }
+    });
+    /* a caret typed on the keyboard never lands in the field: it arms the next
+       character as a superscript, and every character is written here so the browser
+       never gets to put one back inside a power */
+    fx.addEventListener('beforeinput', function (e) {
+      if (e.isComposing) return;
+      var d = e.data;
+      if (d === '^') { e.preventDefault(); pendingSup = true; return; }
+      if (!d) return;
+      e.preventDefault();
+      if (pendingSup) {
+        insertSup(d.charAt(0));
+        pendingSup = false;
+        if (d.length > 1) insertText(d.slice(1));
+      } else if (d.length > 1 && d.indexOf('^') >= 0) {
+        var parts = d.split('^');
+        insertText(parts[0]);
+        for (var i = 1; i < parts.length; i++) {
+          var m = /^(-?\d+(?:\.\d+)?|[A-Za-z])/.exec(parts[i]);
+          if (m) { insertSup(m[1]); insertText(parts[i].slice(m[1].length)); }
+          else insertText(parts[i]);
+        }
+      } else {
+        insertText(d);
+      }
+      schedule();
+    });
     /* a function can be handed over in the address, so a link can open on the one
        the class is working on: tools.html?f=x^3-3x */
     var fromUrl = '';
@@ -667,7 +847,7 @@
       var m = /(?:^|[?&#])f=([^&]*)/.exec(location.search + location.hash);
       if (m) fromUrl = decodeURIComponent(m[1].replace(/\+/g, ' '));
     } catch (e) {}
-    inp.value = fromUrl || 'x^3 - 3x';
+    setExpr(fromUrl || 'x^3 - 3x');
 
     paint();
 
