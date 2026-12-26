@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" width="480" height="320" role="img" aria-labelledby="t2 d2">
+<title id="t2">An equation resolving to its two roots</title>
+<desc id="d2">The equation x squared minus five x plus six equals zero above a number line, with the two roots, two and three, marked on it.</desc>
+<g font-family="Georgia,'Times New Roman',serif" font-size="42" fill="#20252D">
+  <text x="240" y="118" text-anchor="middle">x² − 5x + 6 = 0</text>
+</g>
+<g stroke="#C2571E" stroke-width="1.6" stroke-dasharray="4 6" opacity=".8">
+  <line x1="212" y1="140" x2="212" y2="188"/><line x1="270" y1="140" x2="270" y2="188"/>
+</g>
+<line x1="82" y1="202" x2="410" y2="202" stroke="#20252D" stroke-width="1.8" stroke-linecap="round"/>
+<path d="M404 197.4 412 202 404 206.6" fill="none" stroke="#20252D" stroke-width="1.8" stroke-linecap="round"/>
+<g stroke="#20252D" stroke-width="1.8" stroke-linecap="round"><line x1="96" y1="196" x2="96" y2="208"/><line x1="154" y1="196" x2="154" y2="208"/><line x1="212" y1="196" x2="212" y2="208"/><line x1="270" y1="196" x2="270" y2="208"/><line x1="328" y1="196" x2="328" y2="208"/><line x1="386" y1="196" x2="386" y2="208"/></g>
+<g font-family="Georgia,'Times New Roman',serif" font-size="16" fill="#8A93A3"><text x="96" y="232" text-anchor="middle">0</text><text x="154" y="232" text-anchor="middle">1</text><text x="212" y="232" text-anchor="middle">2</text><text x="270" y="232" text-anchor="middle">3</text><text x="328" y="232" text-anchor="middle">4</text><text x="386" y="232" text-anchor="middle">5</text></g>
+<circle cx="212" cy="202" r="8" fill="#2446D6"/>
+<circle cx="270" cy="202" r="8" fill="#2446D6"/>
+<g font-family="Georgia,'Times New Roman',serif" font-size="21" fill="#2446D6" font-weight="bold">
+  <text x="194" y="278" text-anchor="middle">x = 2</text>
+  <text x="288" y="278" text-anchor="middle">x = 3</text>
+</g>
+</svg>
