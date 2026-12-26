@@ -3,7 +3,7 @@
    network-first too (an online visitor must never get yesterday's track.js next to
    today's page), images and icons stay cache-first, audio is runtime-cached only after
    it has actually been fetched. Bump V when the shell changes. */
-var V = 'eto-mat101-v26';
+var V = 'eto-mat101-v31';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
 var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './ui.js', './chrome.css', './search-index.js', './exam-paper.js', './exam-paper.css', './assets/katex/katex.min.js', './assets/katex/auto-render.min.js', './tools.html', './tools-list.js', './tool-functions.html', './tool-equations.html', './tool-limits.html',
@@ -11,6 +11,12 @@ var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js',
   './assets/tools/share-functions.png', './assets/tools/share-equations.png',
   './assets/tools/art-limits.svg', './assets/tools/share-limits.png', './assets/tools/math.min.js', './assets/tools/nerdamer.core.min.js', './assets/tools/nerdamer-calculus.min.js',
   './assets/tools/nerdamer-algebra.min.js', './assets/tools/nerdamer-solve.min.js',
+  './tool-derivative.html', './tool-continuity.html', './tool-asymptotes.html',
+  './assets/tools/art-derivative.svg', './assets/tools/art-continuity.svg', './assets/tools/art-asymptotes.svg',
+  './assets/tools/share-derivative.png', './assets/tools/share-continuity.png', './assets/tools/share-asymptotes.png',
+  './tool-sketch.html', './tool-domain.html', './tool-symmetry.html', './tool-inverse.html', './tool-expolog.html', './tool-trig.html', './tool-lhopital.html', './tool-implicit.html', './tool-tangent.html', './tool-extrema.html', './tool-curve.html', './tool-rates.html', './tool-taylor.html', './tool-integral.html', './assets/tools/art-extrema.svg', './assets/tools/art-curve.svg', './assets/tools/art-rates.svg', './assets/tools/art-taylor.svg', './assets/tools/art-integral.svg', './assets/tools/art-lhopital.svg', './assets/tools/art-implicit.svg', './assets/tools/art-tangent.svg', './assets/tools/art-inverse.svg', './assets/tools/art-expolog.svg', './assets/tools/art-trig.svg',
+  './assets/tools/art-sketch.svg', './assets/tools/art-domain.svg', './assets/tools/art-symmetry.svg',
+  './assets/tools/share-sketch.png', './assets/tools/share-domain.png', './assets/tools/share-symmetry.png',
   './favicon.ico', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './site.webmanifest',
   './assets/katex/katex.min.css',
   './img/hero-1.webp', './img/course-1.webp', './img/course-2.webp'];
