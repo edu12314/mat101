@@ -49,3 +49,99 @@ html.m101cardvt::view-transition-new(root){animation-duration:.16s}
 @media print{
   #m101pb{display:none}
 }
+
+/* ------------------------------------------------------------------ contents
+   One strip per long page. On a reading page it sticks under the top bar and the
+   current section is marked as you scroll; on a lesson it sits along the bottom of
+   the board, where nothing else lives, and marks the scene being played. */
+.m101toc{
+  position:sticky;
+  top:0;
+  z-index:420;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 var(--s4,16px);
+  padding:8px 0;
+  background:color-mix(in srgb,var(--paper,#F6F3EC) 93%,transparent);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line,#E2DCCD);
+}
+.m101toc-lab{
+  flex:none;
+  font:800 10.5px/1 Cairo,system-ui,sans-serif;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--mute,#6B6558);
+  padding-inline-start:2px;
+}
+.m101toc-list{
+  display:flex;
+  gap:6px;
+  min-width:0;
+  overflow-x:auto;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  padding-block:2px;
+}
+.m101toc-list::-webkit-scrollbar{display:none}
+.m101toc-chip{
+  flex:none;
+  font:700 12.5px/1 Cairo,system-ui,sans-serif;
+  color:var(--mute,#6B6558);
+  background:none;
+  border:1px solid var(--line,#E2DCCD);
+  border-radius:999px;
+  padding:7px 12px;
+  white-space:nowrap;
+  text-decoration:none;
+  cursor:pointer;
+  transition:color .16s ease,background .16s ease,border-color .16s ease;
+}
+.m101toc-chip:hover{color:var(--ink,#1C2430);border-color:var(--axis,#C9BFAB)}
+.m101toc-chip.on{
+  color:var(--paper,#F6F3EC);
+  background:var(--ink,#1C2430);
+  border-color:var(--ink,#1C2430);
+}
+
+/* the lesson strip: inside the board, along its bottom edge */
+.m101toc-player{
+  position:absolute;
+  top:auto;
+  inset-inline:10px;
+  bottom:8px;
+  height:auto;
+  margin:0;
+  padding:6px 8px;
+  border:1px solid color-mix(in srgb,var(--line,#DDD6C8) 60%,transparent);
+  border-radius:12px;
+  background:color-mix(in srgb,var(--paper,#F5F2EA) 82%,transparent);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  z-index:5;
+}
+.m101toc-player .m101toc-lab{font-size:9.5px}
+.m101toc-player .m101toc-chip{font-size:11px;padding:5px 9px}
+
+/* ------------------------------------------------------- the chapter numeral
+   The chapter's own number, ghosted into the board behind the scene. */
+#m101chnum{
+  position:absolute;
+  inset-inline-start:1.5vw;
+  bottom:-.14em;
+  z-index:0;
+  font:800 min(30vw,34vh)/1 'Noto Kufi Arabic',Cairo,system-ui,sans-serif;
+  letter-spacing:-.04em;
+  color:color-mix(in srgb,var(--ink,#1C2430) 7%,transparent);
+  pointer-events:none;
+  user-select:none;
+}
+
+@media (prefers-reduced-motion:reduce){
+  .m101toc-chip{transition:none}
+}
+@media print{
+  .m101toc,#m101chnum{display:none!important}
+}

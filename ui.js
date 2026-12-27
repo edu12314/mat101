@@ -39,6 +39,9 @@
     '#m101back.on{opacity:1;transform:none;pointer-events:auto}',
     '#m101back.away{opacity:0;transform:translateY(6px);pointer-events:none}',
     '#m101back:hover{border-color:#C9BFAB}',
+    /* the lesson player carries its own home control in the control bar, and a floating
+       back button lands on top of it at phone widths: there it stays out of the way */
+    'body.player #m101back{display:none}',
     '#m101back:focus-visible{outline:2px solid #2446D6;outline-offset:3px}',
     'html[data-theme="dark"] #m101back{background:#191E26;border-color:#2B313B;color:#ECE8DF}',
     'html[data-theme="dark"] #m101back:hover{border-color:#3A414D}',

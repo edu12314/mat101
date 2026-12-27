@@ -86,6 +86,34 @@
     update();
   }
 
+
+  /* ------------------------------------------------- rows that cannot fit
+     A formula row is one nowrap line: on a tablet the widest of them are wider than
+     the column and the last term is simply cut off. A row that does not fit shrinks
+     until it does, down to a floor, instead of hiding its own end. Print keeps the
+     sheet's own sizes, so the sizes are cleared before the sheet is printed. */
+  function fitRows() {
+    var rows = document.querySelectorAll('.f');
+    for (var i = 0; i < rows.length; i++) {
+      var el = rows[i];
+      el.style.fontSize = '';
+      var guard = 0;
+      while (el.scrollWidth > el.clientWidth + 1 && guard++ < 4) {
+        var base = parseFloat(getComputedStyle(el).fontSize);
+        if (!base) break;
+        var k = el.clientWidth / el.scrollWidth;
+        if (k >= 0.995) break;
+        var next = Math.max(base * 0.9, base * k);
+        if (next < 8) break;
+        el.style.fontSize = next.toFixed(2) + 'px';
+      }
+    }
+  }
+  function clearRows() {
+    var rows = document.querySelectorAll('.f');
+    for (var i = 0; i < rows.length; i++) rows[i].style.fontSize = '';
+  }
+
   /* ------------------------------------------------- card into page, in place
      The card that was clicked is given the name the destination page gives its own
      figure, so the browser can carry the one into the other. Only the clicked card is
@@ -148,11 +176,164 @@
      than as soon as this file runs, is what puts the line on the lesson the page has
      already assembled. */
   var booted = false;
+
+  /* ------------------------------------------------------------- contents
+     One strip, built from the page it sits on: the sections of a long reading page,
+     or the scenes of a lesson. The current one is marked as you go. */
+  var tocNav = null, tocChips = [], tocItems = [];
+
+  function buildToc() {
+    if (tocNav) return;
+    var isPlayer = document.body.classList.contains('player');
+    /* the player builds its own chrome on the same event: wait for the board */
+    if (isPlayer && !document.getElementById('stage')) return;
+    var items = [];
+    if (isPlayer) {
+      var L = window.__L;
+      if (!L || !L.scenes) return;
+      var en = !!(window.M101I18N && window.M101I18N.lang && window.M101I18N.lang() === 'en');
+      for (var i = 0; i < L.scenes.length; i++) {
+        var t = L.scenes[i].title;
+        items.push({ label: (t && (en ? (t.en || t.ar) : (t.ar || t.en))) || L.scenes[i].label || String(i + 1), i: i });
+      }
+    } else {
+      var secs = document.querySelectorAll('section[id]');
+      for (var j = 0; j < secs.length; j++) {
+        var h = secs[j].querySelector('h2');
+        if (!h) continue;
+        var copy = h.cloneNode(true);
+        var em = copy.querySelector('em');
+        if (em) em.remove();
+        items.push({ label: copy.textContent.replace(/\s+/g, ' ').trim(), el: secs[j] });
+      }
+      if (items.length < 2) return;
+    }
+    if (!items.length) return;
+
+    tocNav = document.createElement('nav');
+    tocNav.className = 'm101toc' + (isPlayer ? ' m101toc-player' : '');
+    tocNav.setAttribute('aria-label', isPlayer ? 'محتوى الفصل' : 'محتويات الصفحة');
+    var head = document.createElement('b');
+    head.className = 'm101toc-lab';
+    head.textContent = isPlayer ? 'المحتوى' : 'المحتويات';
+    tocNav.appendChild(head);
+    var list = document.createElement('div');
+    list.className = 'm101toc-list';
+    for (var k = 0; k < items.length; k++) {
+      var a = document.createElement(isPlayer ? 'button' : 'a');
+      a.className = 'm101toc-chip';
+      a.textContent = items[k].label;
+      if (isPlayer) {
+        a.type = 'button';
+        a.setAttribute('data-scene', items[k].i);
+        a.addEventListener('click', jumpToScene(items[k].i));
+      } else {
+        a.href = '#' + items[k].el.id;
+        (function (el) {
+          a.addEventListener('click', function (e) {
+            e.preventDefault();
+            var y = el.getBoundingClientRect().top + window.pageYOffset - 62;
+            window.scrollTo({ top: y, behavior: calm() ? 'auto' : 'smooth' });
+          });
+        })(items[k].el);
+      }
+      list.appendChild(a);
+      tocChips.push(a);
+    }
+    tocNav.appendChild(list);
+    tocItems = items;
+
+    if (isPlayer) {
+      (document.getElementById('stage') || document.body).appendChild(tocNav);
+      setInterval(markScene, 500);
+      markScene();
+    } else {
+      var top = document.querySelector('.topbar') || document.querySelector('.wrap');
+      if (top && top.parentNode) top.parentNode.insertBefore(tocNav, top.nextSibling);
+      else document.body.insertBefore(tocNav, document.body.firstChild);
+      spy();
+      if (tocChips[0]) { tocChips[0].classList.add('on'); tocChips[0].setAttribute('aria-current', 'true'); }
+    }
+  }
+
+  function jumpToScene(i) {
+    return function () {
+      var chip = document.getElementById('chip');
+      var guard = 0;
+      var step = function () {
+        var cur = parseInt((document.getElementById('chip') || {}).getAttribute ? document.getElementById('chip').getAttribute('data-si') : '0', 10) || 0;
+        if (cur === i || guard++ > 40) return;
+        var btn = document.getElementById(cur < i ? 'bNext' : 'bPrev');
+        if (!btn) return;
+        btn.click();
+        setTimeout(step, 60);
+      };
+      step();
+    };
+  }
+
+  function markScene() {
+    var chip = document.getElementById('chip');
+    if (!chip || !tocChips.length) return;
+    var i = parseInt(chip.getAttribute('data-si'), 10);
+    for (var k = 0; k < tocChips.length; k++) {
+      var on = k === i;
+      tocChips[k].classList.toggle('on', on);
+      if (on) tocChips[k].setAttribute('aria-current', 'true');
+      else tocChips[k].removeAttribute('aria-current');
+    }
+    var cur = tocChips[i];
+    if (cur && tocNav) {
+      var box = tocNav.querySelector('.m101toc-list');
+      var r = cur.getBoundingClientRect(), br = box.getBoundingClientRect();
+      if (r.left < br.left || r.right > br.right) {
+        box.scrollLeft += (r.left - br.left) - (br.width - r.width) / 2;
+      }
+    }
+  }
+
+  function spy() {
+    if (!tocItems.length || !('IntersectionObserver' in window)) return;
+    var seen = new Map();
+    var io = new IntersectionObserver(function (rows) {
+      for (var i = 0; i < rows.length; i++) seen.set(rows[i].target, rows[i].intersectionRatio);
+      var best = -1, bestR = 0;
+      tocItems.forEach(function (it, k) {
+        var r = seen.get(it.el) || 0;
+        if (r > bestR) { bestR = r; best = k; }
+      });
+      if (best < 0) return;
+      tocChips.forEach(function (c, k) {
+        c.classList.toggle('on', k === best);
+        if (k === best) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current');
+      });
+    }, { rootMargin: '-15% 0px -65% 0px', threshold: [0, .1, .5, 1] });
+    tocItems.forEach(function (it) { io.observe(it.el); });
+  }
+
+  /* the chapter's own number, ghosted into the board behind the scene */
+  function chapterNumeral() {
+    var m = /chapter-(\d)\.html/.exec(location.pathname);
+    if (!m || document.getElementById('m101chnum')) return;
+    var stage = document.getElementById('stage');
+    if (!stage) return;
+    var d = document.createElement('div');
+    d.id = 'm101chnum';
+    d.setAttribute('aria-hidden', 'true');
+    d.textContent = '0' + m[1];
+    stage.insertBefore(d, stage.firstChild);
+  }
+
   function boot() {
     wire();
+    buildToc(); chapterNumeral(); fitRows();
     if (booted) return;
     booted = true;
     wireTransitions(); wireArt();
+    window.addEventListener('beforeprint', clearRows);
+    window.addEventListener('afterprint', fitRows);
+    var rt;
+    window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(fitRows, 220); });
   }
   document.addEventListener('DOMContentLoaded', boot);
   window.addEventListener('load', boot);
