@@ -1,11 +1,13 @@
 /* Mathematics · Eto.Edu — track config, entry question, and audio routing.
-   One file, loaded by every page. To publish a لغات audio repo, fill its base in CFG.lg and set ready:true.
-   Nothing else in this file needs editing. */
+   One file, loaded by every page.
+   The لغات narration urls are not built here. Every scene of chapter-N.html and
+   problems-N.html carries its own لغات url in "audioLg" beside the Arabic "audio" one,
+   because the two repos are separate hosts and their layouts differ; nothing has to be
+   guessed from the other track's path. A scene without "audioLg" keeps the Arabic file. */
 (function () {
   'use strict';
 
   var KEY = 'mat101.track';        /* 'ar' | 'lg' */
-  var DOWN = 'mat101.lg.down';     /* set when a لغات base is selected but not answering */
   var DEF = 'ar';
   /* the question and the switch label come from the site dictionary when it is loaded,
      so a first visit in an English browser asks in English and لغات mode answers in English */
@@ -22,8 +24,9 @@
       ch4: 'https://edu12314.github.io/mat101-ch4-audio/',
       ch5: 'https://edu12314.github.io/mat101-ch5-audio/'
     },
-    /* لغات track: same internal layout as the Arabic repos, so only the repo name changes.
-       ready:false means the repo is not published yet and the Arabic base is served instead. */
+    /* لغات track. These bases are the published repos the page data points at; routing
+       reads the per-scene urls from the data, never a file name rebuilt from a base.
+       The ready flag is no longer consulted: a scene with no "audioLg" keeps Arabic. */
     lg: {
       ch1: { base: 'https://edu12314.github.io/mat101-ch1-audio-lg/', ready: true },
       ch2: { base: 'https://edu12314.github.io/mat101-ch2-audio-lg/', ready: true },
@@ -34,7 +37,7 @@
   };
 
   /* ----------------------------------------------------------------- storage */
-  var mem = null, downFlag = false, INIT = null;
+  var mem = null;
 
   function get() {
     if (mem) return mem;
@@ -48,94 +51,44 @@
     mem = v;
     try { localStorage.setItem(KEY, v); } catch (e) {}
   }
-  function down() {
-    if (downFlag) return true;
-    try { if (sessionStorage.getItem(DOWN) === '1') { downFlag = true; return true; } } catch (e) {}
-    return false;
-  }
-  function active() { return get() === 'lg' && !down(); }
+  /* the لغات track is on when it is the stored choice. There is no longer a
+     "the repo did not answer, serve Arabic for the whole visit" state: a file that is
+     missing or fails falls back per scene, in the player, so one gap never silences or
+     re-voices the rest of the lesson. */
+  function isLg() { return get() === 'lg'; }
 
   /* -------------------------------------------------------------- url routing */
-  function toLg(u) {
-    for (var ch in CFG.ar) {
-      var a = CFG.ar[ch];
-      if (u.indexOf(a) === 0) {
-        var e = CFG.lg[ch];
-        if (e && e.ready) return e.base + u.slice(a.length);
-      }
+  /* The لغات repos are separate hosts with their own layout, so no url here is derived
+     from the other track's path. Each scene carries both urls; this picks the one the
+     stored track calls for, and returns the Arabic url when the لغات file was never
+     published for that scene. The player keeps the Arabic url behind the لغات one as a
+     second chance, so a failed request plays Arabic rather than nothing. */
+  function audio(sc) {
+    if (!sc) return null;
+    if (isLg() && typeof sc.audioLg === 'string' && /^https?:\/\//i.test(sc.audioLg)) return sc.audioLg;
+    return sc.audio;
+  }
+
+  /* --------------------------------------------------------------- the switch
+     A lesson player changes its narration in place: it marks itself with __m101LiveTrack
+     and listens for m101:track, so the scene and the second it is on survive the change.
+     Every other page reloads, because its own Arabic wording is not re-derivable without
+     asking the server for the page again. */
+  function applyTrack(v) {
+    var was = get();
+    if (v === was) { labelSwitch(); return; }
+    set(v);
+    if (window.M101I18N) {
+      /* coming back to Arabic means putting back the words English replaced */
+      try { if (v === 'ar' && M101I18N.restore) M101I18N.restore(); } catch (e) {}
+      try { if (M101I18N.apply) M101I18N.apply(); } catch (e) {}
     }
-    return u;
-  }
-  function toAr(u) {
-    for (var ch in CFG.lg) {
-      var e = CFG.lg[ch];
-      if (e && u.indexOf(e.base) === 0) return CFG.ar[ch] + u.slice(e.base.length);
+    if (window.__m101LiveTrack) {
+      try { document.dispatchEvent(new CustomEvent('m101:track', { detail: { track: v, from: was } })); } catch (e) {}
+      labelSwitch();
+      return;
     }
-    return u;
-  }
-  function resolve(u) {
-    if (typeof u !== 'string' || u.indexOf('github.io/') < 0) return u;
-    return active() ? toLg(u) : toAr(u);
-  }
-
-  /* Every audio assignment on the site goes through HTMLMediaElement.src, so patching it once
-     covers the player's own element, any new Audio(), and anything added later. */
-  function patch(proto) {
-    try {
-      var d = Object.getOwnPropertyDescriptor(proto, 'src');
-      if (!d || !d.set) return;
-      Object.defineProperty(proto, 'src', {
-        configurable: true,
-        enumerable: d.enumerable,
-        get: d.get,
-        set: function (v) { d.set.call(this, resolve(v)); }
-      });
-    } catch (e) {}
-  }
-  try { patch(HTMLMediaElement.prototype); } catch (e) {}
-  try { patch(HTMLSourceElement.prototype); } catch (e) {}
-
-  /* The lesson pages keep their urls in COURSE.scenes[].audio. Rewrite them too, so the
-     player's own data matches whatever the audio element was told. */
-  function rewriteCourse() {
-    try {
-      if (window.COURSE && COURSE.scenes) {
-        for (var i = 0; i < COURSE.scenes.length; i++) {
-          var s = COURSE.scenes[i];
-          if (!s) continue;
-          if (s.audio) s.audio = resolve(s.audio);
-          if (s.online) s.online = resolve(s.online);
-        }
-      }
-    } catch (e) {}
-  }
-
-  /* If a لغات base is marked ready but is not actually answering, fall back for this visit
-     rather than leaving the player silent. */
-  function markDown() {
-    if (downFlag) return;
-    downFlag = true;
-    try { sessionStorage.setItem(DOWN, '1'); } catch (e) {}
-    /* reload once with the Arabic bases; after this the flag keeps us on Arabic for the visit */
-    try { location.reload(); } catch (e) {}
-  }
-  function probe() {
-    if (get() !== 'lg' || down()) return;
-    var url = null;
-    try {
-      if (window.COURSE && COURSE.scenes && COURSE.scenes[0]) url = COURSE.scenes[0].audio;
-    } catch (e) {}
-    if (!url || url.indexOf('-lg/') < 0) return;
-    var done = false;
-    var t = setTimeout(fail, 8000);
-    function fail() { if (done) return; done = true; clearTimeout(t); markDown(); }
-    try {
-      fetch(url, { method: 'HEAD', cache: 'no-store' }).then(function (r) {
-        if (done) return;
-        done = true; clearTimeout(t);
-        if (!r.ok && r.status !== 405) markDown();
-      }).catch(fail);
-    } catch (e) { fail(); }
+    location.reload();
   }
 
   /* ------------------------------------------------------------------- styles */
@@ -230,15 +183,9 @@
 
     function pick(e) {
       var v = e.currentTarget.getAttribute('data-t');
-      var was = get();
-      downFlag = false;
-      try { sessionStorage.removeItem(DOWN); } catch (e2) {}
-      set(v);
       if (el.parentNode) el.parentNode.removeChild(el);
       document.documentElement.style.overflow = prev || '';
-      if (v !== INIT) { location.reload(); return; }
-      labelSwitch();
-      rewriteCourse();
+      applyTrack(v);
     }
   }
 
@@ -296,15 +243,12 @@
 
   /* --------------------------------------------------------------------- boot */
   style();
-  INIT = get();
-  if (!INIT) gate();
+  if (!get()) gate();
 
   function ready() {
-    rewriteCourse();
     labelSwitch();
     mountSwitch();
-    document.addEventListener('m101:lang', function () { labelSwitch(); rewriteCourse(); });
-    probe();
+    document.addEventListener('m101:lang', function () { labelSwitch(); });
     if (!document.getElementById('m101sw')) {
       var n = 0;
       var t = setInterval(function () {
@@ -318,9 +262,10 @@
 
   window.MAT101Track = {
     get: get,
-    set: function (v) { set(v); location.reload(); },
-    config: CFG,
-    resolve: resolve
+    set: applyTrack,
+    isLg: isLg,
+    audio: audio,
+    config: CFG
   };
 })();
 

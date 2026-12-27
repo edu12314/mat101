@@ -497,6 +497,26 @@
     if (vars) { for (var k in vars) s = s.split('{' + k + '}').join(vars[k]); }
     return s;
   }
+  /* The lesson player swaps narration in place instead of reloading, so the English it
+     paints has to be able to come back to Arabic. What was replaced is kept here, once per
+     element, the first time a translation overwrites it; restore() puts it back. Nothing
+     is kept on the Arabic track, where apply() writes nothing. */
+  var kept = [];
+  function keep(el, kind, val) {
+    if (!el.__m101o) { el.__m101o = {}; kept.push(el); }
+    if (!(kind in el.__m101o)) el.__m101o[kind] = val;
+  }
+  function restore() {
+    for (var i = 0; i < kept.length; i++) {
+      var el = kept[i], o = el.__m101o;
+      if ('text' in o) { el.textContent = o.text; if ('hidden' in o) el.hidden = o.hidden; }
+      if ('dir' in o) el.style.direction = o.dir;
+      var attrs = ['aria-label', 'title', 'placeholder', 'alt', 'content'];
+      for (var a = 0; a < attrs.length; a++) {
+        if (attrs[a] in o) el.setAttribute(attrs[a], o[attrs[a]]);
+      }
+    }
+  }
   function each(sel, fn) {
     var n = document.querySelectorAll(sel);
     for (var i = 0; i < n.length; i++) fn(n[i]);
@@ -512,20 +532,22 @@
     if (L === 'en') {
       each('body [data-i18n]', function (el) {
         var v = t(el.getAttribute('data-i18n'));
+        keep(el, 'text', el.textContent); keep(el, 'hidden', el.hidden);
         el.textContent = v;
         if (v === '') el.hidden = true;
         /* an element marked .ar is laid out right-to-left by the page stylesheet; once it
            carries English it has to run the other way, and only an inline style beats that rule */
-        if (v !== '' && el.classList && el.classList.contains('ar')) el.style.direction = 'ltr';
+        if (v !== '' && el.classList && el.classList.contains('ar')) { keep(el, 'dir', el.style.direction); el.style.direction = 'ltr'; }
       });
-      each('[data-i18n-aria]', function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
-      each('[data-i18n-title]', function (el) { el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
-      each('[data-i18n-ph]', function (el) { el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
-      each('[data-i18n-alt]', function (el) { el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
-      each('[data-i18n-meta]', function (el) { el.setAttribute('content', t(el.getAttribute('data-i18n-meta'))); });
+      each('[data-i18n-aria]', function (el) { keep(el, 'aria-label', el.getAttribute('aria-label') || ''); el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
+      each('[data-i18n-title]', function (el) { keep(el, 'title', el.getAttribute('title') || ''); el.setAttribute('title', t(el.getAttribute('data-i18n-title'))); });
+      each('[data-i18n-ph]', function (el) { keep(el, 'placeholder', el.getAttribute('placeholder') || ''); el.setAttribute('placeholder', t(el.getAttribute('data-i18n-ph'))); });
+      each('[data-i18n-alt]', function (el) { keep(el, 'alt', el.getAttribute('alt') || ''); el.setAttribute('alt', t(el.getAttribute('data-i18n-alt'))); });
+      each('[data-i18n-meta]', function (el) { keep(el, 'content', el.getAttribute('content') || ''); el.setAttribute('content', t(el.getAttribute('data-i18n-meta'))); });
       /* some headings carry their own English twin inside the element ("Arabic<span>English</span>").
          Marked with data-en-twin, the element keeps the English and drops the Arabic. */
       each('[data-en-twin]', function (el) {
+        keep(el, 'text', el.textContent);
         var sp = el.querySelector('span'), v = '';
         if (sp) v = sp.textContent;
         else {
@@ -539,7 +561,7 @@
       /* the rail's step counter is painted by progress.js where that file is loaded; on the
          pages without it the markup keeps the Arabic unit, so swap the unit here */
       var pd = document.getElementById('rpd');
-      if (pd) pd.textContent = pd.textContent.replace(/\s*خطوة\s*$/, ' steps');
+      if (pd) { keep(pd, 'text', pd.textContent); pd.textContent = pd.textContent.replace(/\s*خطوة\s*$/, ' steps'); }
       if (document.title) document.title = t(h.getAttribute('data-title-key') || 'meta.title');
     }
     h.removeAttribute('data-i18n-pending');
@@ -562,7 +584,7 @@
     try { n = navigator.language || (navigator.languages && navigator.languages[0]) || ''; } catch (e) {}
     return /^en/i.test(n) ? 'en' : 'ar';
   }
-  window.M101I18N = { t: t, tIn: tIn, lang: lang, gateLang: gateLang, apply: apply, dict: D, track: track };
+  window.M101I18N = { t: t, tIn: tIn, lang: lang, gateLang: gateLang, apply: apply, restore: restore, dict: D, track: track };
   if (lang() === 'en') document.documentElement.setAttribute('data-i18n-pending', '1');
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
   else apply();

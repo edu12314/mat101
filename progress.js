@@ -167,16 +167,18 @@
 
   /* ---------------------------------------------------------------- tracking */
   function track() {
-    var L = window.__L;
-    if (!L || !L.scenes) return;
+    /* LS, not L: L is the dictionary helper this file uses two lines further down, and a
+       local L here shadowed it, so drawing the resume button threw */
+    var LS = window.__L;
+    if (!LS || !LS.scenes) return;
     var kind = null, n = 0, m;
     if ((m = /chapter-(\d)\.html$/.exec(location.pathname))) { kind = 'ch'; n = +m[1]; }
     else if ((m = /problems-(\d)\.html$/.exec(location.pathname))) { kind = 'pr'; n = +m[1]; }
     if (!kind) return;
 
     var byTitle = {}, titles = [];
-    for (var i = 0; i < L.scenes.length; i++) {
-      var t = L.scenes[i].title || {};
+    for (var i = 0; i < LS.scenes.length; i++) {
+      var t = LS.scenes[i].title || {};
       titles[i] = (t.ar || '') + ' | ' + (t.en || '');
       byTitle[titles[i]] = i;
     }

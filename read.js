@@ -180,7 +180,7 @@
   /* ------------------------------------------------------------- contents
      One strip, built from the page it sits on: the sections of a long reading page,
      or the scenes of a lesson. The current one is marked as you go. */
-  var tocNav = null, tocChips = [], tocItems = [], tocCount = null;
+  var tocNav = null, tocChips = [], tocItems = [], tocCount = null, markTimer = null;
 
   function buildToc() {
     if (tocNav) return;
@@ -260,7 +260,7 @@
 
     if (isPlayer) {
       (document.getElementById('stage') || document.body).appendChild(tocNav);
-      setInterval(markScene, 500);
+      if (!markTimer) markTimer = setInterval(markScene, 500);
       markScene();
     } else {
       var top = document.querySelector('.topbar') || document.querySelector('.wrap');
@@ -269,6 +269,15 @@
       spy();
       if (tocChips[0]) { tocChips[0].classList.add('on'); tocChips[0].setAttribute('aria-current', 'true'); }
     }
+  }
+
+  /* a lesson that changes narration track in place keeps its strip, but the labels were
+     built in the language the page loaded in: rebuild it so they follow the track */
+  function rebuildToc() {
+    if (!tocNav) return;
+    if (tocNav.parentNode) tocNav.parentNode.removeChild(tocNav);
+    tocNav = null; tocChips = []; tocItems = []; tocCount = null;
+    buildToc();
   }
 
   function jumpToScene(i) {
@@ -352,6 +361,7 @@
     buildToc(); chapterNumeral(); fitRows();
     if (booted) return;
     booted = true;
+    document.addEventListener('m101:track', rebuildToc);
     wireTransitions(); wireArt();
     window.addEventListener('beforeprint', clearRows);
     window.addEventListener('afterprint', fitRows);
