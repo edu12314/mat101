@@ -145,3 +145,28 @@ html.m101cardvt::view-transition-new(root){animation-duration:.16s}
 @media print{
   .m101toc,#m101chnum{display:none!important}
 }
+
+/* ------------------------------------------- the problem-set strip, numeric
+   A problem set is fifty scenes. Named chips at that count smear at 390, so
+   the strip is numeric there: square number chips, the current one filled, the
+   strip scrolling with the current chip kept centred, and a counter at the
+   inline end saying where the student is. */
+.m101toc-player .m101toc-chip.m101toc-num{
+  min-width:26px;
+  padding:5px 0;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+  font-weight:600;
+}
+.m101toc-count{
+  flex:none;
+  font:700 10.5px/1 Cairo,system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--mute,#6B6558);
+  padding-inline-end:2px;
+  letter-spacing:.02em;
+}
+@media (max-width:430px){
+  .m101toc-player .m101toc-chip.m101toc-num{min-width:24px;font-size:10.5px;padding:5px 0}
+  .m101toc-player .m101toc-lab{font-size:9px;letter-spacing:.08em}
+}

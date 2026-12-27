@@ -180,21 +180,27 @@
   /* ------------------------------------------------------------- contents
      One strip, built from the page it sits on: the sections of a long reading page,
      or the scenes of a lesson. The current one is marked as you go. */
-  var tocNav = null, tocChips = [], tocItems = [];
+  var tocNav = null, tocChips = [], tocItems = [], tocCount = null;
 
   function buildToc() {
     if (tocNav) return;
     var isPlayer = document.body.classList.contains('player');
     /* the player builds its own chrome on the same event: wait for the board */
     if (isPlayer && !document.getElementById('stage')) return;
+    var numeric = false;
     var items = [];
     if (isPlayer) {
       var L = window.__L;
       if (!L || !L.scenes) return;
       var en = !!(window.M101I18N && window.M101I18N.lang && window.M101I18N.lang() === 'en');
+      /* A problem set is one scene per problem, fifty of them. Named chips at
+         that count smear at 390, so the strip goes numeric there and each chip
+         carries its problem's topic as the tooltip. */
+      numeric = /problems-\d+\.html/.test(location.pathname);
       for (var i = 0; i < L.scenes.length; i++) {
         var t = L.scenes[i].title;
-        items.push({ label: (t && (en ? (t.en || t.ar) : (t.ar || t.en))) || L.scenes[i].label || String(i + 1), i: i });
+        var topic = (t && (en ? (t.en || t.ar) : (t.ar || t.en))) || L.scenes[i].label || '';
+        items.push({ label: numeric ? String(i + 1) : (topic || String(i + 1)), tip: topic, i: i });
       }
     } else {
       var secs = document.querySelectorAll('section[id]');
@@ -212,10 +218,10 @@
 
     tocNav = document.createElement('nav');
     tocNav.className = 'm101toc' + (isPlayer ? ' m101toc-player' : '');
-    tocNav.setAttribute('aria-label', isPlayer ? 'محتوى الفصل' : 'محتويات الصفحة');
+    tocNav.setAttribute('aria-label', isPlayer ? (numeric ? 'مسائل الفصل' : 'محتوى الفصل') : 'محتويات الصفحة');
     var head = document.createElement('b');
     head.className = 'm101toc-lab';
-    head.textContent = isPlayer ? 'المحتوى' : 'المحتويات';
+    head.textContent = isPlayer ? (numeric ? 'المسائل' : 'المحتوى') : 'المحتويات';
     tocNav.appendChild(head);
     var list = document.createElement('div');
     list.className = 'm101toc-list';
@@ -223,6 +229,10 @@
       var a = document.createElement(isPlayer ? 'button' : 'a');
       a.className = 'm101toc-chip';
       a.textContent = items[k].label;
+      if (isPlayer && numeric) {
+        a.className += ' m101toc-num';
+        if (items[k].tip) a.title = items[k].label + ' · ' + items[k].tip;
+      }
       if (isPlayer) {
         a.type = 'button';
         a.setAttribute('data-scene', items[k].i);
@@ -241,6 +251,11 @@
       tocChips.push(a);
     }
     tocNav.appendChild(list);
+    if (isPlayer && numeric) {
+      tocCount = document.createElement('i');
+      tocCount.className = 'm101toc-count';
+      tocNav.appendChild(tocCount);
+    }
     tocItems = items;
 
     if (isPlayer) {
@@ -258,6 +273,13 @@
 
   function jumpToScene(i) {
     return function () {
+      /* the problem player already exposes __seek for its #p<n> deep links:
+         use it rather than clicking next fifty times */
+      if (typeof window.__seek === 'function' && /problems-\d+\.html/.test(location.pathname)) {
+        try { window.__seek(i, 0); } catch (e) {}
+        setTimeout(markScene, 160);
+        return;
+      }
       var chip = document.getElementById('chip');
       var guard = 0;
       var step = function () {
@@ -282,6 +304,7 @@
       if (on) tocChips[k].setAttribute('aria-current', 'true');
       else tocChips[k].removeAttribute('aria-current');
     }
+    if (tocCount) tocCount.textContent = (i + 1) + '/' + tocChips.length;
     var cur = tocChips[i];
     if (cur && tocNav) {
       var box = tocNav.querySelector('.m101toc-list');
