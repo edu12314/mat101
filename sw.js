@@ -3,7 +3,7 @@
    network-first too (an online visitor must never get yesterday's track.js next to
    today's page), images and icons stay cache-first, audio is runtime-cached only after
    it has actually been fetched. Bump V when the shell changes. */
-var V = 'eto-mat101-v32';
+var V = 'eto-mat101-v33';
 var CORE = V + '-core';
 var AUDIO = V + '-audio';
 var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js', './i18n.js', './cursor.js', './ui.js', './chrome.css', './theme.css', './eqbuild.js', './search-index.js', './exam-paper.js', './exam-paper.css', './assets/katex/katex.min.js', './assets/katex/auto-render.min.js', './tools.html', './tools-list.js', './tool-functions.html', './tool-equations.html', './tool-limits.html',
@@ -19,7 +19,10 @@ var SHELL = ['./offline.html', './track.js', './progress.js', './site-tools.js',
   './assets/tools/share-sketch.png', './assets/tools/share-domain.png', './assets/tools/share-symmetry.png',
   './favicon.ico', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './site.webmanifest',
   './assets/katex/katex.min.css',
-  './img/hero-1.webp', './img/course-1.webp', './img/course-2.webp'];
+  './img/hero-1.webp', './img/course-1.webp', './img/course-2.webp',
+  './read.css', './read.js', './assets/tools/art.css', './assets/tools/art-inline.js',
+  './thumbs/ch1.png', './thumbs/ch2.png', './thumbs/ch3.png', './thumbs/ch4.png', './thumbs/ch5.png',
+  './thumbs/p1.png', './thumbs/p2.png', './thumbs/p3.png', './thumbs/p4.png', './thumbs/p5.png'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CORE).then(function (c) {
