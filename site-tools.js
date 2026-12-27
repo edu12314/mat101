@@ -24,6 +24,62 @@
       b.title = t === 'dark' ? 'Switch to light' : 'Switch to dark';
     }
   }
+  /* --------------------------------------------------------------- the veil
+     Switching theme is covered rather than flipped. One opaque sheet in the
+     OUTGOING paper colour sweeps across the page; the theme changes while the
+     sheet fully covers it, and the sheet carries on out the other side, so what
+     is behind it when it lifts is already the new theme. Its colour is read
+     once, before the flip, so nothing changes colour mid-wipe and there is no
+     flash of the old theme afterwards.
+
+     It is a plain fixed element, not part of any view transition: the
+     cross-document transition from the hub paints its own snapshot above the
+     document, so when one is running the veil stands down and the switch is
+     immediate instead of the two fighting. */
+  var veilBusy = false, veilNext = null;
+  function calm() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function paperNow() {
+    var v = '';
+    try { v = getComputedStyle(document.documentElement).getPropertyValue('--paper'); } catch (e) {}
+    return (v && v.trim()) || '#F6F3EC';
+  }
+  function veil(flip) {
+    if (calm() || (document.activeViewTransition)) { flip(); return; }
+    if (veilBusy) { veilNext = flip; return; }
+    veilBusy = true;
+    var v = document.getElementById('m101veil');
+    if (!v) {
+      v = document.createElement('div');
+      v.id = 'm101veil';
+      v.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(v);
+    }
+    var rtl = false;
+    try { rtl = getComputedStyle(document.documentElement).direction === 'rtl'; } catch (e) {}
+    var off = rtl ? '101%' : '-101%', out = rtl ? '-101%' : '101%';
+    var IN = 210, OUT = 250;
+    v.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none;' +
+      'background:' + paperNow() + ';will-change:transform;transition:none;' +
+      'box-shadow:0 0 70px 6px rgba(20,25,35,.26);' +
+      'transform:translate3d(' + off + ',0,0)';
+    void v.offsetWidth;
+    v.style.transition = 'transform ' + IN + 'ms cubic-bezier(.4,0,.2,1)';
+    v.style.transform = 'translate3d(0,0,0)';
+    setTimeout(function () {
+      flip();
+      void v.offsetWidth;
+      v.style.transition = 'transform ' + OUT + 'ms cubic-bezier(.4,0,.2,1)';
+      v.style.transform = 'translate3d(' + out + ',0,0)';
+      setTimeout(function () {
+        if (v.parentNode) v.parentNode.removeChild(v);
+        veilBusy = false;
+        if (veilNext) { var f = veilNext; veilNext = null; veil(f); }
+      }, OUT + 40);
+    }, IN);
+  }
+
   function current() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'; }
   apply(stored() || (mq && mq.matches ? 'dark' : 'light'));
   if (mq && mq.addEventListener) {
@@ -152,7 +208,9 @@
       b.onclick = function () {
         var t = current() === 'dark' ? 'light' : 'dark';
         try { localStorage.setItem(TKEY, t); } catch (e) {}
-        apply(t);
+        /* the pill answers the tap in the same frame; the veil only covers the repaint */
+        b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+        veil(function () { apply(t); });
       };
     }
     apply(current());
